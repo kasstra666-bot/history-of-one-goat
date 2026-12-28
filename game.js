@@ -298,6 +298,41 @@
   const storyCollections={klyuchi:klyuchiMoments,arena:arenaMoments,dk:dkMoments,rink:rinkMoments,lenin:leninMoments,iris:irisMoments,studio:studioMoments,home:homeMoments};
   const storyIndices={klyuchi:0,arena:0,dk:0,rink:0,lenin:0,iris:0,studio:0,home:0};
   let activeStoryId=null;
+  const sceneInteractions={
+    iris:[
+      {label:"Рассмотреть фотографии",moment:"iris-session",caption:"Две фотографии радужек",text:"Вы отфотографировали глаза и получили две фотографии. Это память о сюрпризе, который так её порадовал."},
+      {label:"Посмотреть на кулоны",moment:"iris-gift",caption:"Два кулона для вас двоих",text:"Для вас изготовили два кулона. Их внешний вид здесь не придумывается — важен сам памятный подарок."}
+    ],
+    studio:[
+      {label:"Выставить свет",moment:"studio-setup",caption:"Вы сами настраиваете свет",text:"Вы вместе выставляли свет, чтобы подготовить фотостудию к съёмке."},
+      {label:"Настроить камеру",moment:"studio-setup",caption:"Ищете подходящий ракурс",text:"Вы сами ставили камеру и подбирали ракурс — не ждали готовой постановки, а делали всё вместе."},
+      {label:"Снять TikTok",moment:"studio-fun",caption:"Съёмка превращается в веселье",text:"Между фотографиями вы снимали TikTok, шутили и смеялись."}
+    ],
+    home:[
+      {label:"Акварельные шалости",moment:"home-watercolor",caption:"Цветные следы ваших проделок",text:"Вы красили друг друга акварелью и вместе дурачились."},
+      {label:"Приготовить что-нибудь",moment:"home-everyday",caption:"Обычный вечер на кухне",text:"Вы вместе готовили. Важна не конкретная еда, а то, что даже обычные дела становились общим временем."},
+      {label:"Навести порядок",moment:"home-everyday",caption:"Уборка вдвоём",text:"Вы вместе убирались — ещё одна часть вашей повседневной жизни в однокомнатной квартире."},
+      {label:"Вспомнить праздники",moment:"home-holidays",caption:"Праздники в вашем гнёздышке",text:"Вы отмечали праздники дома. Квартира была вашим уютным местом, потому что вы были там вместе."}
+    ]
+  };
+  function renderSceneInteractions(id){
+    const root=document.getElementById("scene-interactions");
+    root.replaceChildren();
+    const actions=sceneInteractions[id]||[];
+    root.hidden=actions.length===0;
+    actions.forEach(action=>{
+      const button=document.createElement("button");
+      button.type="button";button.className="scene-interaction";button.textContent=action.label;
+      button.addEventListener("click",()=>{
+        const art=document.getElementById("dialog-art");
+        art.dataset.moment=action.moment;
+        document.getElementById("dialog-art-caption").textContent=action.caption;
+        document.getElementById("dialog-text").textContent=action.text;
+        root.querySelectorAll("button").forEach(item=>item.classList.toggle("selected",item===button));
+      });
+      root.appendChild(button);
+    });
+  }
   function renderStoryMoment(){
     const moments=storyCollections[activeStoryId];
     const index=storyIndices[activeStoryId];
@@ -321,6 +356,7 @@
     art.dataset.moment="";
     document.getElementById("dialog-art-caption").textContent=sceneCaptions[p.id]||"Фрагмент вашей истории";
     const step=document.getElementById("dialog-step"),next=document.getElementById("dialog-next");
+    renderSceneInteractions(p.id);
     if(storyCollections[p.id]){activeStoryId=p.id;storyIndices[p.id]=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
     else{activeStoryId=null;document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;}
     document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
@@ -331,7 +367,7 @@
     document.getElementById("dialog-done").onclick=()=>{const currentIndex=storyMoments?storyIndices[p.id]:0;if(storyMoments&&currentIndex<storyMoments.length-1){closeDialog();return;}if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
   }
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
-  function closeDialog(){const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}
+  function closeDialog(){document.getElementById("scene-interactions").replaceChildren();document.getElementById("scene-interactions").hidden=true;const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}
   function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%"}
   function renderAlbum(){
     const root=document.getElementById("album-list"),empty=document.getElementById("album-empty");

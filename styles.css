@@ -200,3 +200,13 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 .dialog-art[data-moment="home-holidays"]{background:radial-gradient(ellipse at 50% 22%,#f3d39a88,transparent 40%),linear-gradient(180deg,#344b55,#9a8370 70%,#443c37)}
 .dialog-art[data-moment="home-holidays"] .art-landmark{width:62%;height:18px;bottom:28px;border-radius:50%;background:#d1ae7b;box-shadow:0 0 28px #f2d39a}
 .dialog-art[data-moment="home-holidays"] .art-detail{width:5px;height:80px;bottom:50px;background:#e9d39f;box-shadow:-78px 0 0 #d9a18f,78px 0 0 #a9c4b4,0 0 20px #f4dcae}
+
+
+/* Small scene-specific actions turn memory illustrations into playable moments. */
+.scene-interactions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.scene-interactions[hidden]{display:none}
+.scene-interaction{border:1px solid #9aafaa66;background:#e9e1d2;color:#34484a;border-radius:999px;padding:9px 13px;font:inherit;font-size:.84rem;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.scene-interaction:hover{background:#f4ead6;transform:translateY(-1px)}
+.scene-interaction:focus-visible{outline:3px solid #b18b56;outline-offset:2px}
+.scene-interaction.selected{background:#526d70;color:#fff;border-color:#526d70}
+@media(max-width:560px){.scene-interactions{gap:6px}.scene-interaction{font-size:.78rem;padding:8px 11px}}

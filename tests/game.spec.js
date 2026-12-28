@@ -413,3 +413,44 @@ test("the home chapter treats the apartment as a shared lived-in nest, not a lux
   await page.locator("#dialog-done").click();
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("home");
 });
+
+
+test("the iris keepsake scene has working photo and pendant interactions", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(145, 445));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "iris");
+  await page.keyboard.press("e");
+  await expect(page.locator("#scene-interactions button")).toHaveCount(2);
+  await page.getByRole("button", { name: "Рассмотреть фотографии" }).click();
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "iris-session");
+  await expect(page.locator("#dialog-text")).toContainText("две фотографии");
+  await page.getByRole("button", { name: "Посмотреть на кулоны" }).click();
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "iris-gift");
+  await expect(page.locator("#dialog-text")).toContainText("два кулона");
+});
+
+test("the studio scene lets the player set up the shoot and revisit the TikTok moment", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(285, 520));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "studio");
+  await page.keyboard.press("e");
+  await expect(page.locator("#scene-interactions button")).toHaveCount(3);
+  await page.getByRole("button", { name: "Выставить свет" }).click();
+  await expect(page.locator("#dialog-art-caption")).toHaveText("Вы сами настраиваете свет");
+  await page.getByRole("button", { name: "Снять TikTok" }).click();
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "studio-fun");
+  await expect(page.locator("#dialog-text")).toContainText("шутили и смеялись");
+});
+
+test("the home scene offers interactive watercolor, cooking, cleaning and holiday moments", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(855, 500));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "home");
+  await page.keyboard.press("e");
+  await expect(page.locator("#scene-interactions button")).toHaveCount(4);
+  await page.getByRole("button", { name: "Акварельные шалости" }).click();
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "home-watercolor");
+  await page.getByRole("button", { name: "Приготовить что-нибудь" }).click();
+  await expect(page.locator("#dialog-art-caption")).toHaveText("Обычный вечер на кухне");
+  await page.getByRole("button", { name: "Навести порядок" }).click();
+  await expect(page.locator("#dialog-text")).toContainText("вместе убирались");
+  await page.getByRole("button", { name: "Вспомнить праздники" }).click();
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "home-holidays");
+});

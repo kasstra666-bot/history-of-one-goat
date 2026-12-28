@@ -38,3 +38,5 @@
 @media(prefers-reduced-motion:reduce){.room-window i{animation:none}}
 
 .game-shell[hidden]{display:none}
+
+.hotspot-af{left:50%;top:53%;transform:translateX(-50%);border-color:#e5b1a8;color:#ffe2d9;box-shadow:0 0 22px #e9a69b55}

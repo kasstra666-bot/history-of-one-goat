@@ -130,3 +130,20 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 .dialog-art[data-moment="arena-kiss"] .art-detail{width:12px;height:12px;bottom:82px;border-radius:50%;background:#e9b6a8;box-shadow:0 0 0 8px #f3d7c122,0 0 24px #f6d8c7}
 @media(prefers-reduced-motion:no-preference){.dialog-art[data-moment="arena-kiss"] .art-detail{animation:arena-kiss-glow 2.8s ease-in-out infinite}}
 @keyframes arena-kiss-glow{50%{box-shadow:0 0 0 14px #f3d7c122,0 0 32px #f6d8c7}}
+
+
+/* New Year's party at the Klyuchi culture house: satin-blue roses, reunion hug and first kiss on the lips. */
+.dialog-art[data-moment="dk-roses"]{background:radial-gradient(ellipse at 50% 34%,#8daecb66,transparent 36%),linear-gradient(180deg,#182d43 0%,#52677b 58%,#9b8776 59%,#3a3031 100%)}
+.dialog-art[data-moment="dk-roses"] .art-landmark{left:50%;bottom:24px;width:38%;height:75px;border:3px solid #d5b98d;border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#475a69,#7b8d92 50%,#475a69);box-shadow:-120px 18px 0 -20px #c2a77b,120px 18px 0 -20px #c2a77b}
+.dialog-art[data-moment="dk-roses"] .art-detail{left:50%;bottom:45px;width:8px;height:8px;border-radius:50%;background:#8bb7dc;box-shadow:-10px -7px 0 #8bb7dc,10px -7px 0 #8bb7dc,0 10px 0 #8bb7dc,0 0 18px #9fc7eb}
+.dialog-art[data-moment="dk-hug"]{background:radial-gradient(ellipse at 50% 42%,#f4d9bb88,transparent 34%),linear-gradient(180deg,#293746 0%,#876b61 58%,#b89b78 59%,#443530 100%)}
+.dialog-art[data-moment="dk-hug"] .art-landmark{left:50%;bottom:25px;width:48%;height:80px;border:4px solid #cdb38d;border-bottom:0;border-radius:9px 9px 0 0;background:linear-gradient(90deg,#55433e,#92735f 50%,#55433e);box-shadow:0 0 26px #f1d4aa55}
+.dialog-art[data-moment="dk-hug"] .art-detail{left:50%;bottom:70px;width:17px;height:17px;border-radius:50%;background:#e7c5a5;box-shadow:0 0 0 7px #d9a58b33,0 0 28px #ffe0bf}
+.dialog-art[data-moment="dk-dance"]{background:radial-gradient(ellipse at 50% 18%,#f2d59a88,transparent 30%),linear-gradient(180deg,#26364a 0%,#78665e 58%,#9e8369 59%,#382f31 100%)}
+.dialog-art[data-moment="dk-dance"] .art-landmark{left:50%;bottom:24px;width:65%;height:35px;border:0;border-radius:50%;background:#d7b987;box-shadow:0 0 24px #e9c88a66}
+.dialog-art[data-moment="dk-dance"] .art-detail{left:50%;bottom:57px;width:6px;height:56px;background:#e7c98d;box-shadow:-75px 0 0 #e7c98d,75px 0 0 #e7c98d,0 0 22px #f6d99c}
+.dialog-art[data-moment="dk-first-kiss"]{background:radial-gradient(ellipse at 50% 45%,#e5a99b88 0%,#e5a99b00 34%),linear-gradient(180deg,#26364a 0%,#78665e 58%,#9e8369 59%,#382f31 100%)}
+.dialog-art[data-moment="dk-first-kiss"] .art-landmark{left:50%;bottom:24px;width:62%;height:36px;border:0;border-radius:50%;background:#d7b987;box-shadow:0 0 26px #e9c88a77}
+.dialog-art[data-moment="dk-first-kiss"] .art-detail{left:50%;bottom:84px;width:12px;height:12px;border-radius:50%;background:#f1c2b1;box-shadow:0 0 0 10px #f3c8b522,0 0 30px #ffd9c8}
+@media(prefers-reduced-motion:no-preference){.dialog-art[data-moment="dk-first-kiss"] .art-detail{animation:dk-kiss-glow 2.6s ease-in-out infinite}}
+@keyframes dk-kiss-glow{50%{box-shadow:0 0 0 16px #f3c8b522,0 0 38px #ffd9c8}}

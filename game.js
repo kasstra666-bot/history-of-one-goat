@@ -259,10 +259,16 @@
     {title:"Я смотрел только на неё",caption:"Она смотрит на лёд, а ты — на неё",text:"Пока она смотрела на лёд, ты смотрел только на неё. Само представление отошло на второй план.",moment:"arena-look"},
     {title:"Первый поцелуй",caption:"Тот самый первый поцелуй — в щёчку",text:"Именно там она впервые поцеловала тебя — в щёчку. Маленький жест, который стал вашим первым поцелуем и остался особенным воспоминанием.",moment:"arena-kiss"}
   ];
-  let klyuchiMomentIndex=0,arenaMomentIndex=0,activeStoryId=null;
+  const dkMoments=[
+    {title:"Сюрприз и голубые розы",caption:"Ты приехал, хотя она думала, что тебя не будет",text:"Ты решил сделать ей сюрприз и приехать на новогоднюю ёлку в ДК. С собой ты привёз букет голубых роз из атласной ленты.",moment:"dk-roses"},
+    {title:"Самое главное объятие",caption:"Ты ещё даже не успел переодеться",text:"Ты только вошёл в Дом культуры и ещё не успел переодеться, как она прибежала к тебе и обняла. Ты считаешь этот момент самым главным в ваших отношениях.",moment:"dk-hug"},
+    {title:"Танцы и праздник",caption:"Вы танцевали и немного выпивали",text:"После этого вы танцевали, немного выпивали и просто классно проводили время вместе.",moment:"dk-dance"},
+    {title:"Ваш первый поцелуй в губы",caption:"Она сама поцеловала тебя во время танца",text:"Во время танца она взяла и поцеловала тебя в губы. Это был ваш первый поцелуй в губы. После вы продолжили танцевать и прекрасно провели время.",moment:"dk-first-kiss"}
+  ];
+  let klyuchiMomentIndex=0,arenaMomentIndex=0,dkMomentIndex=0,activeStoryId=null;
   function renderStoryMoment(){
-    const moments=activeStoryId==="arena"?arenaMoments:klyuchiMoments;
-    const index=activeStoryId==="arena"?arenaMomentIndex:klyuchiMomentIndex;
+    const moments=activeStoryId==="arena"?arenaMoments:(activeStoryId==="dk"?dkMoments:klyuchiMoments);
+    const index=activeStoryId==="arena"?arenaMomentIndex:(activeStoryId==="dk"?dkMomentIndex:klyuchiMomentIndex);
     const moment=moments[index];
     document.getElementById("dialog-title").textContent=moment.title;
     document.getElementById("dialog-text").textContent=moment.text;
@@ -274,6 +280,7 @@
   }
   document.getElementById("dialog-next").addEventListener("click",()=>{
     if(activeStoryId==="arena"&&arenaMomentIndex<arenaMoments.length-1){arenaMomentIndex++;renderStoryMoment();}
+    else if(activeStoryId==="dk"&&dkMomentIndex<dkMoments.length-1){dkMomentIndex++;renderStoryMoment();}
     else if(activeStoryId==="klyuchi"&&klyuchiMomentIndex<klyuchiMoments.length-1){klyuchiMomentIndex++;renderStoryMoment();}
   });
   function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}
@@ -283,14 +290,14 @@
     art.dataset.moment="";
     document.getElementById("dialog-art-caption").textContent=sceneCaptions[p.id]||"Фрагмент вашей истории";
     const step=document.getElementById("dialog-step"),next=document.getElementById("dialog-next");
-    if(p.id==="klyuchi"||p.id==="arena"){activeStoryId=p.id;klyuchiMomentIndex=0;arenaMomentIndex=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
+    if(p.id==="klyuchi"||p.id==="arena"||p.id==="dk"){activeStoryId=p.id;klyuchiMomentIndex=0;arenaMomentIndex=0;dkMomentIndex=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
     else{activeStoryId=null;document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;}
     document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
     dialogReturnFocus=document.activeElement;const dialog=document.getElementById("dialog");const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};dialog.addEventListener("transitionend",focusClose,{once:true});dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");setTimeout(focusClose,260);
-    const storyMoments=p.id==="arena"?arenaMoments:(p.id==="klyuchi"?klyuchiMoments:null);
-    const storyIndex=p.id==="arena"?arenaMomentIndex:klyuchiMomentIndex;
+    const storyMoments=p.id==="arena"?arenaMoments:(p.id==="dk"?dkMoments:(p.id==="klyuchi"?klyuchiMoments:null));
+    const storyIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:klyuchiMomentIndex);
     document.getElementById("dialog-done").textContent=storyMoments&&storyIndex<storyMoments.length-1?"Закрыть главу":(saved.has(p.id)?"Закрыть":"Сохранить в альбом");
-    document.getElementById("dialog-done").onclick=()=>{const currentIndex=p.id==="arena"?arenaMomentIndex:klyuchiMomentIndex;if(storyMoments&&currentIndex<storyMoments.length-1){closeDialog();return;}if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
+    document.getElementById("dialog-done").onclick=()=>{const currentIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:klyuchiMomentIndex);if(storyMoments&&currentIndex<storyMoments.length-1){closeDialog();return;}if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
   }
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
   function closeDialog(){const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}

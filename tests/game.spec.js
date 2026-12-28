@@ -279,3 +279,31 @@ test("the G-Drive Arena chapter preserves the first cheek kiss as its final mome
   await page.locator("#dialog-done").click();
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("arena");
 });
+
+
+test("the New Year's Eve chapter preserves the surprise, satin-blue roses, defining hug and first kiss on the lips", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(825, 190));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "dk");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog")).toHaveClass(/open/);
+  await expect(page.locator("#dialog-title")).toHaveText("Сюрприз и голубые розы");
+  await expect(page.locator("#dialog-text")).toContainText("думала, что тебя не будет");
+  await expect(page.locator("#dialog-text")).toContainText("голубых роз из атласной ленты");
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "dk-roses");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Самое главное объятие");
+  await expect(page.locator("#dialog-text")).toContainText("ещё не успел переодеться");
+  await expect(page.locator("#dialog-text")).toContainText("самым главным в ваших отношениях");
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "dk-hug");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Танцы и праздник");
+  await expect(page.locator("#dialog-text")).toContainText("немного выпивали");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Ваш первый поцелуй в губы");
+  await expect(page.locator("#dialog-text")).toContainText("первый поцелуй в губы");
+  await expect(page.locator("#dialog-text")).not.toContainText("в щёчку");
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "dk-first-kiss");
+  await expect(page.locator("#dialog-next")).toBeHidden();
+  await page.locator("#dialog-done").click();
+  expect(await page.evaluate(() => window.__goatTest.saved())).toContain("dk");
+});

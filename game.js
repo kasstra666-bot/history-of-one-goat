@@ -312,7 +312,39 @@
   const clearMovement=()=>keys.clear();
   window.addEventListener("blur",clearMovement);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)clearMovement()});
-  document.getElementById("sound-toggle").onclick=()=>{document.getElementById("sound-toggle").textContent="♪";document.getElementById("sound-toggle").title="Звуковое сопровождение пока не подключено"};
+  // Optional, quiet winter ambience. Audio starts only after the player opts in.
+  let ambientAudio=null,ambientEnabled=false;
+  function toggleAmbientAudio(){
+    const button=document.getElementById("sound-toggle");
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+    if(!ambientEnabled){
+      if(!AudioContextClass){button.title="Звук не поддерживается этим браузером";return;}
+      if(!ambientAudio){
+        const audio=new AudioContextClass();
+        const master=audio.createGain();master.gain.value=0;master.connect(audio.destination);
+        [174.61,220,261.63].forEach((frequency,index)=>{
+          const oscillator=audio.createOscillator(),voiceGain=audio.createGain();
+          oscillator.type="sine";oscillator.frequency.value=frequency;
+          voiceGain.gain.value=[.19,.12,.08][index];
+          oscillator.connect(voiceGain);voiceGain.connect(master);oscillator.start();
+        });
+        ambientAudio={audio,master};
+      }
+      ambientAudio.audio.resume();
+      ambientAudio.master.gain.cancelScheduledValues(ambientAudio.audio.currentTime);
+      ambientAudio.master.gain.setValueAtTime(ambientAudio.master.gain.value,ambientAudio.audio.currentTime);
+      ambientAudio.master.gain.linearRampToValueAtTime(.035,ambientAudio.audio.currentTime+1.2);
+      ambientEnabled=true;
+      button.textContent="♫";button.title="Выключить тихую зимнюю музыку";button.setAttribute("aria-pressed","true");
+    }else{
+      ambientAudio.master.gain.cancelScheduledValues(ambientAudio.audio.currentTime);
+      ambientAudio.master.gain.setValueAtTime(ambientAudio.master.gain.value,ambientAudio.audio.currentTime);
+      ambientAudio.master.gain.linearRampToValueAtTime(0,ambientAudio.audio.currentTime+.35);
+      ambientEnabled=false;
+      button.textContent="♪";button.title="Включить тихую зимнюю музыку";button.setAttribute("aria-pressed","false");
+    }
+  }
+  document.getElementById("sound-toggle").onclick=toggleAmbientAudio;
   // A tiny opt-in state bridge lets automated browser tests verify real movement and interactions.
   // It is absent during normal play unless the page is opened with ?test=1.
   if(new URLSearchParams(location.search).has("test")){
@@ -326,7 +358,7 @@
       routeRemaining:()=>routeRemaining,
       arrival:()=>arrivalName,
       affection:()=>affectionLine,
-      movementActive:()=>player.moving,
+      movementActive:()=>player.moving,\n      audioEnabled:()=>ambientEnabled,
       saved:()=>[...saved],
       nearby:()=>nearby?.id||null,
       locations:()=>locations.map(({id,x,y})=>({id,x,y}))

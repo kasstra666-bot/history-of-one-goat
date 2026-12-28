@@ -7,6 +7,17 @@ test.beforeEach(async ({ page }) => {
   await page.waitForFunction(() => Boolean(window.__goatTest));
 });
 
+test("sound control toggles optional winter ambience and exposes its state", async ({ page }) => {
+  const sound = page.locator("#sound-toggle");
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
+  await sound.click();
+  await expect(sound).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => window.__goatTest.audioEnabled())).toBe(true);
+  await sound.click();
+  await expect(sound).toHaveAttribute("aria-pressed", "false");
+  expect(await page.evaluate(() => window.__goatTest.audioEnabled())).toBe(false);
+});
+
 test("map panel receives keyboard focus and Escape returns it to the opener", async ({ page }) => {
   await page.locator("#map-toggle").click();
   await expect(page.locator("#close-panel")).toBeFocused();

@@ -25,7 +25,7 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...saved])); }
     catch { document.getElementById("progress-label").textContent = "Не удалось сохранить"; }
   }
-  const player = {x:150,y:330,r:13,speed:190,face:1,faceY:0,moving:false,walkPhase:0};
+  const player = {x:150,y:330,r:13,speed:190,face:1,faceY:0,moving:false,walkPhase:0,moveX:0,moveY:0};
   // Her boyfriend is a real companion on the walk: he follows with a gentle delay.
   const boyfriend = {x:116,y:365,face:1,faceY:0,moving:false,walkPhase:0};
   const keys = new Set();
@@ -85,10 +85,16 @@
     ctx.beginPath();ctx.moveTo(-4,16);ctx.lineTo(-5-companionStride,23);ctx.moveTo(4,16);ctx.lineTo(5+companionStride,23);ctx.stroke();
     ctx.fillStyle="#d9e0df";ctx.beginPath();ctx.ellipse(-5-companionStride,24,4,2.5,0,0,Math.PI*2);ctx.ellipse(5+companionStride,24,4,2.5,0,0,Math.PI*2);ctx.fill();
     ctx.fillStyle="#496b78";ctx.beginPath();ctx.roundRect(-10,2,20,19,7);ctx.fill();
+    // A warm knitted scarf makes the companion's winter outfit more distinctive.
+    ctx.fillStyle="#c77e69";ctx.beginPath();ctx.roundRect(-8,1,16,5,2);ctx.fill();ctx.fillRect(4,3,4,9);
     ctx.strokeStyle="#d5b58b";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-9,7);ctx.lineTo(-11-companionStride*.35,15);ctx.moveTo(9,7);ctx.lineTo(11+companionStride*.35,15);ctx.stroke();
     ctx.fillStyle="#e5c6a5";ctx.beginPath();ctx.arc(0,-6,8,0,Math.PI*2);ctx.fill();
     ctx.fillStyle="#59463e";ctx.beginPath();ctx.arc(0,-9,8.5,Math.PI,Math.PI*2);ctx.lineTo(8,-5);ctx.quadraticCurveTo(4,-1,1,-3);ctx.lineTo(-7,-4);ctx.closePath();ctx.fill();
-    ctx.fillStyle="#473a35";ctx.beginPath();ctx.arc(boyfriend.face*3,-6,1.1,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#34434b";ctx.beginPath();ctx.roundRect(-9,-15,18,5,2);ctx.fill();
+    ctx.fillStyle="#473a35";ctx.beginPath();
+    if(Math.abs(boyfriend.faceY)>0)ctx.arc(0,boyfriend.faceY<0?-7:-3,1.1,0,Math.PI*2);
+    else ctx.arc(boyfriend.face*3,-6,1.1,0,Math.PI*2);
+    ctx.fill();
     ctx.restore();
     // player marker: a soft ring keeps the heroine easy to find among the snowy streets
     ctx.save();ctx.translate(player.x,player.y);ctx.strokeStyle="#fff4dc";ctx.lineWidth=2;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(0,0,20+Math.sin(elapsed*3)*1.5,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore();
@@ -145,11 +151,16 @@
       player.x=Math.max(20,Math.min(W-20,player.x+dx/len*player.speed*dt));
       player.y=Math.max(20,Math.min(H-20,player.y+dy/len*player.speed*dt));
       player.walkPhase+=dt*12;
+      player.moveX=dx/len;player.moveY=dy/len;
       if(dx)player.face=Math.sign(dx);
       if(dy)player.faceY=Math.sign(dy);
-    }else{player.walkPhase=0;}
-    const followX=player.x-(player.face*27)-(player.faceY===0?0:player.faceY*8);
-    const followY=player.y-(player.faceY*25)+(player.face===0?0:-player.face*5);
+    }else{player.walkPhase=0;player.moveX=0;player.moveY=0;}
+    // Keep him behind the heroine's actual travel direction, with a calm idle offset.
+    const travelLength=Math.hypot(dx,dy);
+    const trailX=travelLength?dx/travelLength:player.face;
+    const trailY=travelLength?dy/travelLength:player.faceY;
+    const followX=player.x-trailX*34;
+    const followY=player.y-trailY*34+8;
     const oldBX=boyfriend.x,oldBY=boyfriend.y;
     boyfriend.x+=(followX-boyfriend.x)*Math.min(1,dt*3.2);
     boyfriend.y+=(followY-boyfriend.y)*Math.min(1,dt*3.2);

@@ -4,12 +4,12 @@
   const ctx = canvas.getContext("2d");
   const W = 960, H = 600;
   const locations = [
-    {id:"japan",name:"Японский домик",short:"Первая личная встреча",x:210,y:210,known:true,detail:"Омск, улица Химиков, 7. Здесь состоялась ваша первая личная встреча. Это место отмечено как начало вашей общей истории."},
-    {id:"klyuchi",name:"Посёлок Ключи",short:"Вторая встреча",x:745,y:120,known:true,detail:"Вторая встреча произошла у неё в посёлке Ключи. Точная точка на карте ещё уточняется — сейчас это условная игровая отметка."},
-    {id:"arena",name:"G-Drive Арена",short:"«Щелкунчик» на льду",x:710,y:390,known:true,detail:"Вы вместе ходили на ледовый спектакль «Щелкунчик» в G-Drive Арене."},
-    {id:"dk",name:"ДК в посёлке Ключи",short:"Новогодняя ёлка",x:825,y:190,known:true,detail:"Воспоминание о новогодней ёлке в Доме культуры посёлка Ключи."},
-    {id:"rink",name:"Ледовый дворец имени Ирины Родниной",short:"Каток после Нового года",x:490,y:440,known:true,detail:"После Нового года вы вместе ходили на каток в Ледовый дворец имени Ирины Родниной."},
-    {id:"lenin",name:"Улица Ленина",short:"Прогулка и зеркала",x:390,y:160,known:true,detail:"Та самая прогулка по улице Ленина, во время которой вы не пропустили ни одного зеркала."}
+    {id:"japan",name:"Японский домик",short:"Первая личная встреча",x:210,y:210,detail:"Омск, улица Химиков, 7. Здесь состоялась ваша первая личная встреча. Это место отмечено как начало вашей общей истории."},
+    {id:"klyuchi",name:"Посёлок Ключи",short:"Вторая встреча",x:745,y:120,detail:"Вторая встреча произошла у неё в посёлке Ключи. Точная точка на карте ещё уточняется — сейчас это условная игровая отметка."},
+    {id:"arena",name:"G-Drive Арена",short:"«Щелкунчик» на льду",x:710,y:390,detail:"Вы вместе ходили на ледовый спектакль «Щелкунчик» в G-Drive Арене."},
+    {id:"dk",name:"ДК в посёлке Ключи",short:"Новогодняя ёлка",x:825,y:190,detail:"Воспоминание о новогодней ёлке в Доме культуры посёлка Ключи."},
+    {id:"rink",name:"Ледовый дворец имени Ирины Родниной",short:"Каток после Нового года",x:490,y:440,detail:"После Нового года вы вместе ходили на каток в Ледовый дворец имени Ирины Родниной."},
+    {id:"lenin",name:"Улица Ленина",short:"Прогулка и зеркала",x:390,y:160,detail:"Та самая прогулка по улице Ленина, во время которой вы не пропустили ни одного зеркала."}
   ];
   const saved = new Set(JSON.parse(localStorage.getItem("goat-memories") || "[]"));
   const player = {x:150,y:330,r:13,speed:190,face:1};
@@ -21,24 +21,47 @@
     const bx=35+x*112+(y%2)*9, by=35+y*105;
     if(!roads.some(r=>segmentNear(bx+32,by+27,r,58))) buildings.push({x:bx,y:by,w:52+(x%3)*8,h:38+(y%2)*9,t:(x+y)%4});
   }
+  const flakes=Array.from({length:145},(_,i)=>({x:(i*137)%W,y:(i*83)%H,r:1+(i%4)*.55,v:18+(i%7)*9,drift:Math.sin(i*2.1)*13,phase:i*0.7}));
   function segmentNear(x,y,r,p){const [x1,y1,x2,y2]=r;const dx=x2-x1,dy=y2-y1;const t=Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-(x1+t*dx),y-(y1+t*dy))<p}
   function roundedRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+  function drawTree(x,y,s=1){
+    ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+    ctx.fillStyle="#5c4637";ctx.fillRect(-3,9,6,13);
+    for(let i=0;i<3;i++){ctx.fillStyle=["#24483e","#1e4038","#19382f"][i];ctx.beginPath();ctx.moveTo(0,-24+i*12);ctx.lineTo(-15+i*3,8+i*8);ctx.lineTo(15-i*3,8+i*8);ctx.closePath();ctx.fill();ctx.strokeStyle="#e8eef0";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-11+i*2,5+i*8);ctx.quadraticCurveTo(0,9+i*8,11-i*2,5+i*8);ctx.stroke()}
+    ctx.restore();
+  }
   function draw(){
     ctx.clearRect(0,0,W,H);
-    ctx.fillStyle="#293b39";ctx.fillRect(0,0,W,H);
-    ctx.fillStyle="#30453e";for(let i=0;i<30;i++){const x=(i*173)%W,y=(i*97)%H;ctx.beginPath();ctx.arc(x,y,18+(i%4)*5,0,Math.PI*2);ctx.fill()}
-    ctx.strokeStyle="#6a7166";ctx.lineWidth=35;ctx.lineCap="round";roads.forEach(r=>{ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke()});
-    ctx.strokeStyle="#b8ad8e";ctx.lineWidth=2;ctx.setLineDash([12,14]);roads.forEach(r=>{ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke()});ctx.setLineDash([]);
-    buildings.forEach((b,i)=>{ctx.fillStyle=["#59635b","#6c6658","#4d5e5d","#746a59"][b.t];roundedRect(ctx,b.x,b.y,b.w,b.h,5);ctx.fill();ctx.fillStyle="#b8a77d";for(let wx=b.x+9;wx<b.x+b.w-4;wx+=17){ctx.fillRect(wx,b.y+9,5,6);ctx.fillRect(wx,b.y+b.h-15,5,6)}});
-    // park / small square
-    ctx.fillStyle="#48634b";roundedRect(ctx,360,320,155,95,18);ctx.fill();ctx.fillStyle="#78906b";for(let i=0;i<9;i++){ctx.beginPath();ctx.arc(378+(i%3)*55,338+Math.floor(i/3)*29,7,0,Math.PI*2);ctx.fill()}
-    // water and labels
-    ctx.fillStyle="#82918a";ctx.font="italic 15px Georgia";ctx.fillText("ОМСК",45,570);
-    locations.forEach((p,i)=>{const active=nearby===p;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle="#111a20aa";ctx.beginPath();ctx.ellipse(0,12,20,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=saved.has(p.id)?"#d7c59c":"#d9a95f";ctx.beginPath();ctx.arc(0,0,active?13:10,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#fff2d5";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#1d2526";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(saved.has(p.id)?"✓":String(i+1),0,0);ctx.restore();if(active){ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillStyle="#fff2d5";ctx.fillText(p.name,p.x,p.y-24)}});
-    // heroine placeholder, intentionally original and not a photo likeness
-    ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle="#11182088";ctx.beginPath();ctx.ellipse(0,15,13,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#e6c7a0";ctx.beginPath();ctx.arc(0,-3,8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#7c5361";ctx.beginPath();ctx.arc(0,-7,9,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle="#d9b17a";ctx.beginPath();ctx.roundRect(-9,4,18,17,7);ctx.fill();ctx.fillStyle="#f2dfc2";ctx.beginPath();ctx.arc(0,-3,2,0,Math.PI*2);ctx.fill();ctx.restore();
-    // subtle grain
-    ctx.fillStyle="#e9dfc0";for(let i=0;i<85;i++){const x=(i*137+Math.floor(elapsed*3))%W,y=(i*71)%H;ctx.globalAlpha=.045;ctx.fillRect(x,y,1,1)}ctx.globalAlpha=1;
+    const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#9eafba");bg.addColorStop(.55,"#c5d0d1");bg.addColorStop(1,"#8fa5a8");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    // snowy ground and quiet winter texture
+    ctx.fillStyle="#e3e9e7";for(let i=0;i<42;i++){const x=(i*173)%W,y=(i*97)%H;ctx.globalAlpha=.25;ctx.beginPath();ctx.ellipse(x,y,26+(i%4)*7,9+(i%3)*4,0,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+    // streets with snow banks
+    ctx.lineCap="round";ctx.strokeStyle="#eef1ed";ctx.lineWidth=43;roads.forEach(r=>{ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke()});
+    ctx.strokeStyle="#89999a";ctx.lineWidth=35;roads.forEach(r=>{ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke()});
+    ctx.strokeStyle="#d9cda9";ctx.lineWidth=2;ctx.setLineDash([12,14]);roads.forEach(r=>{ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke()});ctx.setLineDash([]);
+    // cozy buildings with snowy roofs and glowing windows
+    buildings.forEach((b,i)=>{
+      ctx.fillStyle="#788b8c";roundedRect(ctx,b.x,b.y+5,b.w,b.h,5);ctx.fill();
+      ctx.fillStyle=["#b9c6c3","#d0d2c8","#aebfbd","#d6d3c8"][b.t];roundedRect(ctx,b.x-3,b.y-1,b.w+6,b.h*.34,5);ctx.fill();
+      ctx.fillStyle="#fff8e2";for(let wx=b.x+9;wx<b.x+b.w-4;wx+=17){ctx.shadowColor="#ffd88b";ctx.shadowBlur=7;ctx.fillRect(wx,b.y+13,5,7);ctx.fillRect(wx,b.y+b.h-15,5,6)}ctx.shadowBlur=0;
+      ctx.strokeStyle="#eef4f1";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(b.x-2,b.y+5);ctx.lineTo(b.x+b.w+2,b.y+5);ctx.stroke();
+    });
+    // park and its decorated New Year tree
+    ctx.fillStyle="#9fb4a8";roundedRect(ctx,360,320,155,95,18);ctx.fill();
+    for(let i=0;i<9;i++){const x=378+(i%3)*55,y=338+Math.floor(i/3)*29;ctx.fillStyle="#eaf0ed";ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill();drawTree(x,y-7,.42)}
+    drawTree(438,359,1.35);
+    // festive lights over the central street
+    ctx.strokeStyle="#5d5149";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(55,70);ctx.quadraticCurveTo(470,145,905,65);ctx.stroke();
+    const bulbs=["#e7b96d","#d77f78","#d9e6d7","#9ebbc5"];for(let i=0;i<23;i++){const x=65+i*37,y=75+Math.sin(i/22*Math.PI)*55;ctx.fillStyle=bulbs[i%4];ctx.shadowColor=bulbs[i%4];ctx.shadowBlur=10;ctx.beginPath();ctx.arc(x,y,3.2,0,Math.PI*2);ctx.fill()}ctx.shadowBlur=0;
+    // location markers
+    locations.forEach((p,i)=>{const active=nearby===p;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle="#34464a55";ctx.beginPath();ctx.ellipse(0,12,20,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=saved.has(p.id)?"#d9bd84":"#bd806c";ctx.beginPath();ctx.arc(0,0,active?13:10,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#fff8e8";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#263438";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(saved.has(p.id)?"✓":String(i+1),0,0);ctx.restore();if(active){ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillStyle="#34474b";ctx.fillText(p.name,p.x,p.y-24)}});
+    // heroine placeholder: temporary original silhouette, not a photo likeness
+    ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle="#35474b55";ctx.beginPath();ctx.ellipse(0,15,13,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#e6c7a0";ctx.beginPath();ctx.arc(0,-3,8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#7c5361";ctx.beginPath();ctx.arc(0,-7,9,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle="#a94f4b";ctx.beginPath();ctx.roundRect(-9,4,18,17,7);ctx.fill();ctx.fillStyle="#f3eee2";ctx.beginPath();ctx.arc(0,-3,2,0,Math.PI*2);ctx.fill();ctx.restore();
+    // softly drifting snow in foreground
+    ctx.fillStyle="#fff";flakes.forEach(f=>{const x=(f.x+Math.sin(elapsed*.7+f.phase)*f.drift+W)%W,y=(f.y+elapsed*f.v)%(H+12);ctx.globalAlpha=.48+(f.r/8);ctx.beginPath();ctx.arc(x,y,f.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+    ctx.fillStyle="#52696d";ctx.font="italic 15px Georgia";ctx.fillText("ОМСК · ЗИМА",45,570);
+    // gentle frosty vignette
+    const vignette=ctx.createRadialGradient(W/2,H/2,180,W/2,H/2,590);vignette.addColorStop(0,"#ffffff00");vignette.addColorStop(1,"#29434a35");ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
   }
   function update(dt){
     let dx=(keys.has("ArrowRight")||keys.has("d")?1:0)-(keys.has("ArrowLeft")||keys.has("a")?1:0);
@@ -47,7 +70,7 @@
     nearby=locations.map(p=>({p,d:Math.hypot(player.x-p.x,player.y-p.y)})).filter(o=>o.d<52).sort((a,b)=>a.d-b.d)[0]?.p||null;
     document.getElementById("interact").disabled=!nearby;
     document.getElementById("interact").style.opacity=nearby?1:.65;
-    document.getElementById("current-location").textContent=nearby?nearby.name:"Омск · свободная прогулка";
+    document.getElementById("current-location").textContent=nearby?nearby.name:"Омск · зимняя прогулка";
     document.getElementById("hint").textContent=nearby?"E — открыть воспоминание":"WASD / стрелки — идти · E — осмотреться";
   }
   function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;update(dt);draw();requestAnimationFrame(frame)}

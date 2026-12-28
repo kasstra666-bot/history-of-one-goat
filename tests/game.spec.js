@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
+test.setTimeout(15000);
 test.beforeEach(async ({ page }) => {
   await page.goto("/?test=1");
   await expect(page.locator("#game")).toBeVisible();
@@ -39,7 +40,9 @@ test("physical E key opens the first-meeting scene when nearby", async ({ page }
 
 test("restaurant hotspot, save, return and album flow work", async ({ page }) => {
   await page.evaluate(() => window.__goatTest.setPlayer(210, 210));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "japan");
   await page.keyboard.press("e");
+  await expect(page.locator("#restaurant-scene")).toBeVisible();
   await page.locator('[data-object="af"]').click();
   await expect(page.locator("#object-title")).toHaveText("Ваш секретный язык");
   await page.locator("#restaurant-save").click();
@@ -47,6 +50,9 @@ test("restaurant hotspot, save, return and album flow work", async ({ page }) =>
   await page.locator("#restaurant-exit").click();
   await page.locator("#album-toggle").click();
   await expect(page.locator("#album-list")).toContainText("Японский домик");
+  expect(await page.evaluate(() => window.__goatTest.saved())).toContain("japan");
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("japan");
 });
 

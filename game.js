@@ -25,7 +25,7 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...saved])); }
     catch { document.getElementById("progress-label").textContent = "Не удалось сохранить"; }
   }
-  const player = {x:150,y:330,r:13,speed:190,face:1};
+  const player = {x:150,y:330,r:13,speed:190,face:1,faceY:0,moving:false,walkPhase:0};
   const keys = new Set();
   let nearby = null, last = performance.now(), elapsed = 0;
   const roads = [[70,275,900,275],[300,70,300,535],[590,60,590,540],[100,100,850,100],[120,490,870,490],[160,170,820,420],[170,420,800,150]];
@@ -75,8 +75,24 @@
     locations.forEach((p,i)=>{const active=nearby===p;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle="#34464a55";ctx.beginPath();ctx.ellipse(0,12,20,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=saved.has(p.id)?"#d9bd84":"#bd806c";ctx.shadowColor=saved.has(p.id)?"#f2d9a2":"#f2b69a";ctx.shadowBlur=active?18:7;ctx.beginPath();ctx.arc(0,0,active?13:10,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#fff8e8";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#263438";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(saved.has(p.id)?"✓":String(i+1),0,0);ctx.restore();if(active){ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillStyle="#34474b";ctx.fillText(p.name,p.x,p.y-24)}});
     // player marker: a soft ring keeps the heroine easy to find among the snowy streets
     ctx.save();ctx.translate(player.x,player.y);ctx.strokeStyle="#fff4dc";ctx.lineWidth=2;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(0,0,20+Math.sin(elapsed*3)*1.5,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore();
-    // heroine placeholder: temporary original silhouette, not a photo likeness
-    ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle="#35474b55";ctx.beginPath();ctx.ellipse(0,15,13,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#e6c7a0";ctx.beginPath();ctx.arc(0,-3,8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#7c5361";ctx.beginPath();ctx.arc(0,-7,9,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle="#a94f4b";ctx.beginPath();ctx.roundRect(-9,4,18,17,7);ctx.fill();ctx.fillStyle="#f3eee2";ctx.beginPath();ctx.arc(0,-3,2,0,Math.PI*2);ctx.fill();ctx.restore();
+    // heroine placeholder with a small walk cycle; still an original silhouette, not a photo likeness
+    ctx.save();
+    const stride=player.moving?Math.sin(player.walkPhase)*3.2:0;
+    const bob=player.moving?Math.abs(Math.sin(player.walkPhase))*1.8:0;
+    ctx.translate(player.x,player.y-bob);
+    ctx.fillStyle="#35474b55";ctx.beginPath();ctx.ellipse(0,15+bob,13,5,0,0,Math.PI*2);ctx.fill();
+    // legs and boots
+    ctx.strokeStyle="#493d43";ctx.lineWidth=4;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-4,17);ctx.lineTo(-5-stride,23);ctx.moveTo(4,17);ctx.lineTo(5+stride,23);ctx.stroke();
+    ctx.fillStyle="#f0e6d8";ctx.beginPath();ctx.ellipse(-5-stride,24,4,2.5,0,0,Math.PI*2);ctx.ellipse(5+stride,24,4,2.5,0,0,Math.PI*2);ctx.fill();
+    // coat, swinging arms, face and winter hair
+    ctx.fillStyle="#a94f4b";ctx.beginPath();ctx.roundRect(-9,3,18,17,7);ctx.fill();
+    ctx.strokeStyle="#e6c7a0";ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(-8,7);ctx.lineTo(-11+stride*.45,14);ctx.moveTo(8,7);ctx.lineTo(11-stride*.45,14);ctx.stroke();
+    ctx.fillStyle="#e6c7a0";ctx.beginPath();ctx.arc(0,-5,8,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#7c5361";ctx.beginPath();ctx.arc(-1,-8,9,Math.PI,Math.PI*2);ctx.lineTo(8,-2);ctx.quadraticCurveTo(5,4,3,1);ctx.lineTo(2,-5);ctx.quadraticCurveTo(-4,-1,-9,-3);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#f3eee2";ctx.beginPath();ctx.arc(player.face*3,-5,1.2,0,Math.PI*2);ctx.fill();
+    ctx.restore();
     // softly drifting snow in foreground
     ctx.fillStyle="#fff";flakes.forEach(f=>{const x=(f.x+Math.sin(elapsed*.7+f.phase)*f.drift+W)%W,y=(f.y+elapsed*f.v)%(H+12);ctx.globalAlpha=.48+(f.r/8);ctx.beginPath();ctx.arc(x,y,f.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
     ctx.fillStyle="#52696d";ctx.font="italic 15px Georgia";ctx.fillText("ОМСК · ЗИМА",45,570);
@@ -86,7 +102,15 @@
   function update(dt){
     let dx=(keys.has("ArrowRight")||keys.has("d")?1:0)-(keys.has("ArrowLeft")||keys.has("a")?1:0);
     let dy=(keys.has("ArrowDown")||keys.has("s")?1:0)-(keys.has("ArrowUp")||keys.has("w")?1:0);
-    const len=Math.hypot(dx,dy)||1;player.x=Math.max(20,Math.min(W-20,player.x+dx/len*player.speed*dt));player.y=Math.max(20,Math.min(H-20,player.y+dy/len*player.speed*dt));if(dx)player.face=Math.sign(dx);
+    const len=Math.hypot(dx,dy)||1;
+    player.moving=Boolean(dx||dy);
+    if(player.moving){
+      player.x=Math.max(20,Math.min(W-20,player.x+dx/len*player.speed*dt));
+      player.y=Math.max(20,Math.min(H-20,player.y+dy/len*player.speed*dt));
+      player.walkPhase+=dt*12;
+      if(dx)player.face=Math.sign(dx);
+      if(dy)player.faceY=Math.sign(dy);
+    }else{player.walkPhase=0;}
     nearby=locations.map(p=>({p,d:Math.hypot(player.x-p.x,player.y-p.y)})).filter(o=>o.d<52).sort((a,b)=>a.d-b.d)[0]?.p||null;
     document.getElementById("interact").disabled=!nearby;
     document.getElementById("interact").style.opacity=nearby?1:.65;

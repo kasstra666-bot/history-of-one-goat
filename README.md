@@ -48,3 +48,5 @@
 
 Публикация GitHub Pages выполняется только после успешного завершения тестового задания.
 Локально запустить проверки можно командами `npm install`, `npx playwright install chromium`, `npm test`.
+
+CI uses the supported Ubuntu 24.04 runner for Chromium browser checks.

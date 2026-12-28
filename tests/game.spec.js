@@ -47,7 +47,8 @@ test("Q and E work when the browser reports Russian key labels without physical 
   await page.evaluate(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "у", bubbles: true })));
   await expect(page.locator("#restaurant-scene")).toBeVisible();
 });
-\ntest("restaurant hotspot, save, return and album flow work", async ({ page }) => {
+
+test("restaurant hotspot, save, return and album flow work", async ({ page }) => {
   await page.evaluate(() => window.__goatTest.setPlayer(210, 210));
   await page.waitForFunction(() => window.__goatTest.nearby() === "japan");
   await page.keyboard.press("e");

@@ -110,3 +110,23 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 .dialog-art[data-moment="rails"] .art-sky{background:radial-gradient(circle at 78% 20%,#e7d5b277,transparent 3%),radial-gradient(circle at 18% 18%,#dce8ee88,transparent 1.5%),linear-gradient(120deg,#ffffff08,transparent 45%)}
 .dialog-art[data-moment="rails"] .art-landmark{left:50%;bottom:27px;width:78%;height:4px;border:0;border-radius:0;background:#b9c1bd;box-shadow:0 13px 0 #b9c1bd,0 0 0 1px #1b252b}
 .dialog-art[data-moment="rails"] .art-detail{left:50%;bottom:20px;width:3px;height:60px;background:#c2a77d;box-shadow:28px 0 0 #c2a77d,-28px 0 0 #c2a77d,0 0 12px #d8c39b}
+
+
+/* G-Drive Arena: four distinct visual beats ending on the first cheek kiss. */
+.dialog-art[data-moment="arena-tickets"]{background:linear-gradient(180deg,#1b2b43 0%,#536b80 56%,#dce8e8 57%,#a9c2c5 100%)}
+.dialog-art[data-moment="arena-tickets"] .art-sky{background:radial-gradient(ellipse at 50% 18%,#f1d69a66,transparent 38%),linear-gradient(90deg,#ffffff08,transparent)}
+.dialog-art[data-moment="arena-tickets"] .art-landmark{width:72%;height:54px;bottom:25px;border:4px solid #e8eeee;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(#637d8c,#344c5c);box-shadow:0 0 24px #e9d7ad44}
+.dialog-art[data-moment="arena-tickets"] .art-detail{width:4px;height:4px;bottom:100px;border-radius:50%;background:#f7d991;box-shadow:-125px 10px 0 #f7d991,-82px -3px 0 #f7d991,-40px 8px 0 #f7d991,40px 8px 0 #f7d991,82px -3px 0 #f7d991,125px 10px 0 #f7d991,0 0 18px #f7d991}
+.dialog-art[data-moment="arena-talk"]{background:linear-gradient(180deg,#26384a 0%,#718b9a 55%,#dce8e8 56%,#a9c2c5 100%)}
+.dialog-art[data-moment="arena-talk"] .art-landmark{width:76%;height:40px;bottom:27px;border:4px solid #e7efeb;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(#8099a1,#415c69)}
+.dialog-art[data-moment="arena-talk"] .art-detail{width:54%;height:8px;bottom:45px;border-radius:50%;background:#f1eee1;box-shadow:0 0 14px #e8f1ef}
+.dialog-art[data-moment="arena-look"]{background:linear-gradient(180deg,#172a40 0%,#607f91 55%,#e4eeee 56%,#a9c2c5 100%)}
+.dialog-art[data-moment="arena-look"] .art-sky{background:radial-gradient(ellipse at 75% 34%,#f8e3b655,transparent 32%),linear-gradient(115deg,#ffffff10,transparent 55%)}
+.dialog-art[data-moment="arena-look"] .art-landmark{width:78%;height:46px;bottom:26px;border:4px solid #e8f0eb;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(#8aa1a5,#3c5968)}
+.dialog-art[data-moment="arena-look"] .art-detail{width:60%;height:7px;bottom:45px;border-radius:50%;background:#f8f4df;box-shadow:0 0 20px #f8f4df}
+.dialog-art[data-moment="arena-kiss"]{background:radial-gradient(ellipse at 50% 42%,#f4d9c7 0%,#c18d83 28%,transparent 29%),linear-gradient(180deg,#1e3042 0%,#60798a 60%,#dce7e5 61%,#a9c2c5 100%)}
+.dialog-art[data-moment="arena-kiss"] .art-sky{background:radial-gradient(circle at 50% 38%,#ffe8c7aa,transparent 36%),linear-gradient(120deg,#ffffff10,transparent 55%)}
+.dialog-art[data-moment="arena-kiss"] .art-landmark{width:68%;height:38px;bottom:27px;border:3px solid #e7efeb;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(#7e98a0,#425b69);opacity:.72}
+.dialog-art[data-moment="arena-kiss"] .art-detail{width:12px;height:12px;bottom:82px;border-radius:50%;background:#e9b6a8;box-shadow:0 0 0 8px #f3d7c122,0 0 24px #f6d8c7}
+@media(prefers-reduced-motion:no-preference){.dialog-art[data-moment="arena-kiss"] .art-detail{animation:arena-kiss-glow 2.8s ease-in-out infinite}}
+@keyframes arena-kiss-glow{50%{box-shadow:0 0 0 14px #f3d7c122,0 0 32px #f6d8c7}}

@@ -254,3 +254,28 @@ test("the Klyuchi chapter unfolds the four confirmed moments in order", async ({
   await page.locator("#dialog-done").click();
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("klyuchi");
 });
+
+
+test("the G-Drive Arena chapter preserves the first cheek kiss as its final moment", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(710, 390));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "arena");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog")).toHaveClass(/open/);
+  await expect(page.locator("#dialog-title")).toHaveText("Два билета");
+  await expect(page.locator("#dialog-text")).toContainText("родители подарили ей два билета");
+  await expect(page.locator("#dialog-text")).toContainText("именно с тобой");
+  await expect(page.locator("#dialog-step")).toHaveText("Момент 1 из 4");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Не до Щелкунчика");
+  await expect(page.locator("#dialog-text")).toContainText("почти забыли про представление");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Я смотрел только на неё");
+  await expect(page.locator("#dialog-text")).toContainText("ты смотрел только на неё");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Первый поцелуй");
+  await expect(page.locator("#dialog-text")).toContainText("впервые поцеловала тебя — в щёчку");
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "arena-kiss");
+  await expect(page.locator("#dialog-next")).toBeHidden();
+  await page.locator("#dialog-done").click();
+  expect(await page.evaluate(() => window.__goatTest.saved())).toContain("arena");
+});

@@ -307,3 +307,22 @@ test("the New Year's Eve chapter preserves the surprise, satin-blue roses, defin
   await page.locator("#dialog-done").click();
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("dk");
 });
+
+test("the skating chapter preserves the falls and the handmade gift", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(490, 440));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "rink");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog")).toHaveClass(/open/);
+  await expect(page.locator("#dialog-title")).toHaveText("Она очень хотела на каток");
+  await expect(page.locator("#dialog-text")).toContainText("очень сильно просила");
+  await expect(page.locator("#dialog-step")).toHaveText("Момент 1 из 3");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Я не умел кататься");
+  await expect(page.locator("#dialog-text")).toContainText("пару раз упал");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Маленький подарок");
+  await expect(page.locator("#dialog-text")).toContainText("коробочке из-под «Скандика»");
+  await expect(page.locator("#dialog-next")).toBeHidden();
+  await page.locator("#dialog-done").click();
+  expect(await page.evaluate(() => window.__goatTest.saved())).toContain("rink");
+});

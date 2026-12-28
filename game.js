@@ -265,10 +265,15 @@
     {title:"Танцы и праздник",caption:"Вы танцевали и немного выпивали",text:"После этого вы танцевали, немного выпивали и просто классно проводили время вместе.",moment:"dk-dance"},
     {title:"Ваш первый поцелуй в губы",caption:"Она сама поцеловала тебя во время танца",text:"Во время танца она взяла и поцеловала тебя в губы. Это был ваш первый поцелуй в губы. После вы продолжили танцевать и прекрасно провели время.",moment:"dk-first-kiss"}
   ];
-  let klyuchiMomentIndex=0,arenaMomentIndex=0,dkMomentIndex=0,activeStoryId=null;
+  const rinkMoments=[
+    {title:"Она очень хотела на каток",caption:"Вы собрались и приехали вместе",text:"Она очень сильно просила тебя сводить её на каток. Вы собрались, приехали в Ледовый дворец имени Ирины Родниной, взяли билеты и пошли кататься.",moment:"rink-arrival"},
+    {title:"Я не умел кататься",caption:"А она уверенно скользила по льду",text:"Ты кататься не умел, а у неё получалось очень хорошо. Ты не мог оторвать от неё глаз — и из-за этого пару раз упал.",moment:"rink-skating"},
+    {title:"Маленький подарок",caption:"Самодельный подарок в коробочке из-под «Скандика»",text:"После катания она подарила тебе маленький самодельный подарок. Он был в коробочке из-под «Скандика». Что именно было внутри, пока останется частью вашей личной тайны.",moment:"rink-gift"}
+  ];
+  let klyuchiMomentIndex=0,arenaMomentIndex=0,dkMomentIndex=0,rinkMomentIndex=0,activeStoryId=null;
   function renderStoryMoment(){
-    const moments=activeStoryId==="arena"?arenaMoments:(activeStoryId==="dk"?dkMoments:klyuchiMoments);
-    const index=activeStoryId==="arena"?arenaMomentIndex:(activeStoryId==="dk"?dkMomentIndex:klyuchiMomentIndex);
+    const moments=activeStoryId==="arena"?arenaMoments:(activeStoryId==="dk"?dkMoments:(activeStoryId==="rink"?rinkMoments:klyuchiMoments));
+    const index=activeStoryId==="arena"?arenaMomentIndex:(activeStoryId==="dk"?dkMomentIndex:(activeStoryId==="rink"?rinkMomentIndex:klyuchiMomentIndex));
     const moment=moments[index];
     document.getElementById("dialog-title").textContent=moment.title;
     document.getElementById("dialog-text").textContent=moment.text;
@@ -282,6 +287,7 @@
     if(activeStoryId==="arena"&&arenaMomentIndex<arenaMoments.length-1){arenaMomentIndex++;renderStoryMoment();}
     else if(activeStoryId==="dk"&&dkMomentIndex<dkMoments.length-1){dkMomentIndex++;renderStoryMoment();}
     else if(activeStoryId==="klyuchi"&&klyuchiMomentIndex<klyuchiMoments.length-1){klyuchiMomentIndex++;renderStoryMoment();}
+    else if(activeStoryId==="rink"&&rinkMomentIndex<rinkMoments.length-1){rinkMomentIndex++;renderStoryMoment();}
   });
   function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}
     const sceneCaptions={klyuchi:"Вторая встреча · посёлок Ключи",arena:"Ледовый спектакль «Щелкунчик»",dk:"Новогодняя ёлка · ДК в Ключах",rink:"Каток · Ледовый дворец имени Ирины Родниной",lenin:"Прогулка и зеркала · улица Ленина"};
@@ -290,14 +296,14 @@
     art.dataset.moment="";
     document.getElementById("dialog-art-caption").textContent=sceneCaptions[p.id]||"Фрагмент вашей истории";
     const step=document.getElementById("dialog-step"),next=document.getElementById("dialog-next");
-    if(p.id==="klyuchi"||p.id==="arena"||p.id==="dk"){activeStoryId=p.id;klyuchiMomentIndex=0;arenaMomentIndex=0;dkMomentIndex=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
+    if(p.id==="klyuchi"||p.id==="arena"||p.id==="dk"||p.id==="rink"){activeStoryId=p.id;klyuchiMomentIndex=0;arenaMomentIndex=0;dkMomentIndex=0;rinkMomentIndex=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
     else{activeStoryId=null;document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;}
     document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
     dialogReturnFocus=document.activeElement;const dialog=document.getElementById("dialog");const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};dialog.addEventListener("transitionend",focusClose,{once:true});dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");setTimeout(focusClose,260);
-    const storyMoments=p.id==="arena"?arenaMoments:(p.id==="dk"?dkMoments:(p.id==="klyuchi"?klyuchiMoments:null));
-    const storyIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:klyuchiMomentIndex);
+    const storyMoments=p.id==="arena"?arenaMoments:(p.id==="dk"?dkMoments:(p.id==="rink"?rinkMoments:(p.id==="klyuchi"?klyuchiMoments:null)));
+    const storyIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:(p.id==="rink"?rinkMomentIndex:klyuchiMomentIndex));
     document.getElementById("dialog-done").textContent=storyMoments&&storyIndex<storyMoments.length-1?"Закрыть главу":(saved.has(p.id)?"Закрыть":"Сохранить в альбом");
-    document.getElementById("dialog-done").onclick=()=>{const currentIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:klyuchiMomentIndex);if(storyMoments&&currentIndex<storyMoments.length-1){closeDialog();return;}if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
+    document.getElementById("dialog-done").onclick=()=>{const currentIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:(p.id==="rink"?rinkMomentIndex:klyuchiMomentIndex));if(storyMoments&&currentIndex<storyMoments.length-1){closeDialog();return;}if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
   }
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
   function closeDialog(){const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}

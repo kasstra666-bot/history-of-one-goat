@@ -79,19 +79,39 @@
     ctx.save();
     const stride=player.moving?Math.sin(player.walkPhase)*3.2:0;
     const bob=player.moving?Math.abs(Math.sin(player.walkPhase))*1.8:0;
+    const vertical=Math.abs(player.faceY)>Math.abs(player.face);
+    const stepX=vertical?stride*.32:stride;
+    const stepY=vertical?stride:stride*.32;
+    const armX=vertical?stride*.18:stride*.45;
+    const armY=vertical?stride*.45:stride*.18;
     ctx.translate(player.x,player.y-bob);
     ctx.fillStyle="#35474b55";ctx.beginPath();ctx.ellipse(0,15+bob,13,5,0,0,Math.PI*2);ctx.fill();
-    // legs and boots
+    // Direction-aware feet: the gait follows the direction of travel.
     ctx.strokeStyle="#493d43";ctx.lineWidth=4;ctx.lineCap="round";
-    ctx.beginPath();ctx.moveTo(-4,17);ctx.lineTo(-5-stride,23);ctx.moveTo(4,17);ctx.lineTo(5+stride,23);ctx.stroke();
-    ctx.fillStyle="#f0e6d8";ctx.beginPath();ctx.ellipse(-5-stride,24,4,2.5,0,0,Math.PI*2);ctx.ellipse(5+stride,24,4,2.5,0,0,Math.PI*2);ctx.fill();
-    // coat, swinging arms, face and winter hair
+    ctx.beginPath();
+    ctx.moveTo(-4,17);ctx.lineTo(-5-stepX,23+stepY*.35);
+    ctx.moveTo(4,17);ctx.lineTo(5+stepX,23-stepY*.35);ctx.stroke();
+    ctx.fillStyle="#f0e6d8";ctx.beginPath();
+    ctx.ellipse(-5-stepX,24+stepY*.35,4,2.5,0,0,Math.PI*2);
+    ctx.ellipse(5+stepX,24-stepY*.35,4,2.5,0,0,Math.PI*2);ctx.fill();
+    // Coat and arms sway with the same direction-aware walk cycle.
     ctx.fillStyle="#a94f4b";ctx.beginPath();ctx.roundRect(-9,3,18,17,7);ctx.fill();
     ctx.strokeStyle="#e6c7a0";ctx.lineWidth=3;
-    ctx.beginPath();ctx.moveTo(-8,7);ctx.lineTo(-11+stride*.45,14);ctx.moveTo(8,7);ctx.lineTo(11-stride*.45,14);ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-8,7);ctx.lineTo(-11+armX,14+armY);
+    ctx.moveTo(8,7);ctx.lineTo(11-armX,14-armY);ctx.stroke();
     ctx.fillStyle="#e6c7a0";ctx.beginPath();ctx.arc(0,-5,8,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#7c5361";ctx.beginPath();ctx.arc(-1,-8,9,Math.PI,Math.PI*2);ctx.lineTo(8,-2);ctx.quadraticCurveTo(5,4,3,1);ctx.lineTo(2,-5);ctx.quadraticCurveTo(-4,-1,-9,-3);ctx.closePath();ctx.fill();
-    ctx.fillStyle="#f3eee2";ctx.beginPath();ctx.arc(player.face*3,-5,1.2,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#7c5361";ctx.beginPath();
+    ctx.arc(-1,-8,9,Math.PI,Math.PI*2);
+    ctx.lineTo(8,-2);ctx.quadraticCurveTo(5,4,3,1);
+    ctx.lineTo(2,-5);ctx.quadraticCurveTo(-4,-1,-9,-3);
+    ctx.closePath();ctx.fill();
+    // The small eye shifts to match the last horizontal or vertical facing.
+    ctx.fillStyle="#f3eee2";ctx.beginPath();
+    if(vertical&&player.faceY<0)ctx.arc(0,-7,1.2,0,Math.PI*2);
+    else if(vertical&&player.faceY>0)ctx.arc(0,-3,1,0,Math.PI*2);
+    else ctx.arc(player.face*3,-5,1.2,0,Math.PI*2);
+    ctx.fill();
     ctx.restore();
     // softly drifting snow in foreground
     ctx.fillStyle="#fff";flakes.forEach(f=>{const x=(f.x+Math.sin(elapsed*.7+f.phase)*f.drift+W)%W,y=(f.y+elapsed*f.v)%(H+12);ctx.globalAlpha=.48+(f.r/8);ctx.beginPath();ctx.arc(x,y,f.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;

@@ -56,6 +56,20 @@ test("restaurant hotspot, save, return and album flow work", async ({ page }) =>
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("japan");
 });
 
+
+test("each confirmed city memory opens its own illustrated chapter", async ({ page }) => {
+  const places = await page.evaluate(() => window.__goatTest.locations().filter(p => p.id !== "japan"));
+  for (const place of places) {
+    await page.evaluate(({ x, y }) => window.__goatTest.setPlayer(x, y), place);
+    await page.waitForFunction(id => window.__goatTest.nearby() === id, place.id);
+    await page.keyboard.press("e");
+    await expect(page.locator("#dialog")).toHaveClass(/open/);
+    await expect(page.locator("#dialog-art")).toHaveAttribute("data-scene", place.id);
+    await expect(page.locator("#dialog-art-caption")).not.toBeEmpty();
+    await page.locator("#dialog-close").click();
+  }
+});
+
 test("mobile directional controls move the heroine", async ({ page, isMobile }) => {
   test.skip(!isMobile, "This control is only displayed in the mobile layout");
   const before = await page.evaluate(() => window.__goatTest.player());

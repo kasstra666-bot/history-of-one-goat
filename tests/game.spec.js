@@ -108,6 +108,21 @@ test("hovering a map marker highlights it and explains the click action", async 
   expect(await page.evaluate(() => window.__goatTest.hoveredLocation())).toBeNull();
 });
 
+test("tapping a map marker on mobile starts a walk to that place", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "This interaction is verified in the mobile browser project");
+  const marker = await page.evaluate(() => {
+    const rect = document.querySelector("#game").getBoundingClientRect();
+    return { x: rect.left + 710 / 960 * rect.width, y: rect.top + 390 / 600 * rect.height };
+  });
+  await page.touchscreen.tap(marker.x, marker.y);
+  expect(await page.evaluate(() => window.__goatTest.destination())).toBe("arena");
+  const before = await page.evaluate(() => window.__goatTest.player());
+  await page.waitForTimeout(260);
+  const after = await page.evaluate(() => window.__goatTest.player());
+  expect(after.x).toBeGreaterThan(before.x + 10);
+  expect(after.y).toBeGreaterThan(before.y + 5);
+});
+
 test("clicking a map marker starts a walk to that place", async ({ page }) => {
   const marker = await page.evaluate(() => {
     const rect = document.querySelector("#game").getBoundingClientRect();

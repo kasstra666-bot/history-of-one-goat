@@ -326,3 +326,35 @@ test("the skating chapter preserves the falls and the handmade gift", async ({ p
   await page.locator("#dialog-done").click();
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("rink");
 });
+
+
+test("the Lenin Street memory is a summer-long montage, not a single event", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(390, 160));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "lenin");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog")).toHaveClass(/open/);
+  await expect(page.locator("#dialog-title")).toHaveText("Лето на Ленина");
+  await expect(page.locator("#dialog-text")).toContainText("целый летний период");
+  await expect(page.locator("#dialog-step")).toHaveText("Момент 1 из 4");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Концерты и фестивали");
+  await expect(page.locator("#dialog-text")).toContainText("концерты, фестивали");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Ни одного зеркала");
+  await expect(page.locator("#dialog-text")).toContainText("не пропустили ни одного зеркала");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Танцы, песни и смех");
+  await expect(page.locator("#dialog-text")).toContainText("танцевали, смеялись, шутили, пели");
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "lenin-joy");
+  await expect(page.locator("#dialog-next")).toBeHidden();
+  await page.locator("#dialog-done").click();
+  expect(await page.evaluate(() => window.__goatTest.saved())).toContain("lenin");
+});
+
+test("the Lenin summer memory is not saved before its final montage moment", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(390, 160));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "lenin");
+  await page.keyboard.press("e");
+  await page.locator("#dialog-done").click();
+  expect(await page.evaluate(() => window.__goatTest.saved())).not.toContain("lenin");
+});

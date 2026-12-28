@@ -251,7 +251,7 @@
   // Keyboard input uses physical key codes so WASD works with any keyboard layout.
   // Clear held keys when the tab loses focus to prevent characters getting stuck.
   function movementKey(e){
-    const codeMap={KeyW:"w",KeyA:"a",KeyS:"s",KeyD:"d",ArrowUp:"ArrowUp",ArrowDown:"ArrowDown",ArrowLeft:"ArrowLeft",ArrowRight:"ArrowRight"};
+    const codeMap={KeyW:"w",KeyA:"a",KeyS:"s",KeyD:"d",KeyE:"e",KeyQ:"q",ArrowUp:"ArrowUp",ArrowDown:"ArrowDown",ArrowLeft:"ArrowLeft",ArrowRight:"ArrowRight"};
     return codeMap[e.code] || (e.key.length===1?e.key.toLowerCase():e.key);
   }
   window.addEventListener("keydown",e=>{
@@ -277,5 +277,17 @@
   document.getElementById("dialog").addEventListener("click",e=>{if(e.target.id==="dialog")closeDialog()});
   document.querySelectorAll("[data-dir]").forEach(b=>{const map={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"};const k=map[b.dataset.dir];b.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(k);b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys.delete(k)))});
   document.getElementById("sound-toggle").onclick=()=>{document.getElementById("sound-toggle").textContent="♪";document.getElementById("sound-toggle").title="Звуковое сопровождение пока не подключено"};
+  // A tiny opt-in state bridge lets automated browser tests verify real movement and interactions.
+  // It is absent during normal play unless the page is opened with ?test=1.
+  if(new URLSearchParams(location.search).has("test")){
+    window.__goatTest={
+      player:()=>({x:player.x,y:player.y}),
+      companion:()=>({x:boyfriend.x,y:boyfriend.y}),
+      setPlayer:(x,y)=>{player.x=Math.max(20,Math.min(W-20,x));player.y=Math.max(20,Math.min(H-20,y));},
+      affection:()=>affectionLine,
+      saved:()=>[...saved],
+      nearby:()=>nearby?.id||null
+    };
+  }
   renderPlaces();renderProgress();renderAlbum();requestAnimationFrame(frame);
 })();

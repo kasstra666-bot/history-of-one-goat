@@ -26,6 +26,8 @@
     catch { document.getElementById("progress-label").textContent = "Не удалось сохранить"; }
   }
   const player = {x:150,y:330,r:13,speed:190,face:1,faceY:0,moving:false,walkPhase:0};
+  // Her boyfriend is a real companion on the walk: he follows with a gentle delay.
+  const boyfriend = {x:116,y:365,face:1,faceY:0,moving:false,walkPhase:0};
   const keys = new Set();
   let nearby = null, last = performance.now(), elapsed = 0;
   const roads = [[70,275,900,275],[300,70,300,535],[590,60,590,540],[100,100,850,100],[120,490,870,490],[160,170,820,420],[170,420,800,150]];
@@ -73,6 +75,21 @@
     ctx.globalAlpha=1;ctx.restore();
     // location markers
     locations.forEach((p,i)=>{const active=nearby===p;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle="#34464a55";ctx.beginPath();ctx.ellipse(0,12,20,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=saved.has(p.id)?"#d9bd84":"#bd806c";ctx.shadowColor=saved.has(p.id)?"#f2d9a2":"#f2b69a";ctx.shadowBlur=active?18:7;ctx.beginPath();ctx.arc(0,0,active?13:10,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#fff8e8";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#263438";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(saved.has(p.id)?"✓":String(i+1),0,0);ctx.restore();if(active){ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillStyle="#34474b";ctx.fillText(p.name,p.x,p.y-24)}});
+    // Companion shadow and winter outfit. He follows a little behind, never teleporting.
+    ctx.save();
+    const companionStride=boyfriend.moving?Math.sin(boyfriend.walkPhase)*2.8:0;
+    const companionBob=boyfriend.moving?Math.abs(Math.sin(boyfriend.walkPhase))*1.5:0;
+    ctx.translate(boyfriend.x,boyfriend.y-companionBob);
+    ctx.fillStyle="#35474b55";ctx.beginPath();ctx.ellipse(0,15+companionBob,13,5,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#303d48";ctx.lineWidth=4;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-4,16);ctx.lineTo(-5-companionStride,23);ctx.moveTo(4,16);ctx.lineTo(5+companionStride,23);ctx.stroke();
+    ctx.fillStyle="#d9e0df";ctx.beginPath();ctx.ellipse(-5-companionStride,24,4,2.5,0,0,Math.PI*2);ctx.ellipse(5+companionStride,24,4,2.5,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#496b78";ctx.beginPath();ctx.roundRect(-10,2,20,19,7);ctx.fill();
+    ctx.strokeStyle="#d5b58b";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-9,7);ctx.lineTo(-11-companionStride*.35,15);ctx.moveTo(9,7);ctx.lineTo(11+companionStride*.35,15);ctx.stroke();
+    ctx.fillStyle="#e5c6a5";ctx.beginPath();ctx.arc(0,-6,8,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#59463e";ctx.beginPath();ctx.arc(0,-9,8.5,Math.PI,Math.PI*2);ctx.lineTo(8,-5);ctx.quadraticCurveTo(4,-1,1,-3);ctx.lineTo(-7,-4);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#473a35";ctx.beginPath();ctx.arc(boyfriend.face*3,-6,1.1,0,Math.PI*2);ctx.fill();
+    ctx.restore();
     // player marker: a soft ring keeps the heroine easy to find among the snowy streets
     ctx.save();ctx.translate(player.x,player.y);ctx.strokeStyle="#fff4dc";ctx.lineWidth=2;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(0,0,20+Math.sin(elapsed*3)*1.5,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore();
     // heroine placeholder with a small walk cycle; still an original silhouette, not a photo likeness
@@ -131,6 +148,15 @@
       if(dx)player.face=Math.sign(dx);
       if(dy)player.faceY=Math.sign(dy);
     }else{player.walkPhase=0;}
+    const followX=player.x-(player.face*27)-(player.faceY===0?0:player.faceY*8);
+    const followY=player.y-(player.faceY*25)+(player.face===0?0:-player.face*5);
+    const oldBX=boyfriend.x,oldBY=boyfriend.y;
+    boyfriend.x+=(followX-boyfriend.x)*Math.min(1,dt*3.2);
+    boyfriend.y+=(followY-boyfriend.y)*Math.min(1,dt*3.2);
+    const bdx=boyfriend.x-oldBX,bdy=boyfriend.y-oldBY;
+    boyfriend.moving=Math.hypot(bdx,bdy)>.35;
+    if(boyfriend.moving){boyfriend.walkPhase+=dt*10;if(Math.abs(bdx)>Math.abs(bdy))boyfriend.face=Math.sign(bdx);else boyfriend.faceY=Math.sign(bdy);}
+    else boyfriend.walkPhase=0;
     nearby=locations.map(p=>({p,d:Math.hypot(player.x-p.x,player.y-p.y)})).filter(o=>o.d<52).sort((a,b)=>a.d-b.d)[0]?.p||null;
     document.getElementById("interact").disabled=!nearby;
     document.getElementById("interact").style.opacity=nearby?1:.65;

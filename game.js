@@ -257,7 +257,9 @@
   // Clear held keys when the tab loses focus to prevent characters getting stuck.
   function movementKey(e){
     const codeMap={KeyW:"w",KeyA:"a",KeyS:"s",KeyD:"d",KeyE:"e",KeyQ:"q",ArrowUp:"ArrowUp",ArrowDown:"ArrowDown",ArrowLeft:"ArrowLeft",ArrowRight:"ArrowRight"};
-    return codeMap[e.code] || (e.key.length===1?e.key.toLowerCase():e.key);
+    const keyMap={"у":"e","У":"e","й":"q","Й":"q"};
+    // Some remote keyboards/browsers omit physical e.code; accept Russian-layout labels and legacy keyCode too.
+    return codeMap[e.code] || keyMap[e.key] || ({69:"e",81:"q",87:"w",65:"a",83:"s",68:"d"}[e.keyCode]) || (e.key.length===1?e.key.toLowerCase():e.key);
   }
   window.addEventListener("keydown",e=>{
     const k=movementKey(e);

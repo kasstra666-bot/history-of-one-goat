@@ -3,6 +3,9 @@
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d");
   const W = 960, H = 600;
+  const motionPreference=window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduceMotion=motionPreference.matches;
+  motionPreference.addEventListener?.("change",event=>{reduceMotion=event.matches;});
   const locations = [
     {id:"japan",name:"Японский домик",short:"Первая личная встреча",x:210,y:210,detail:"Омск, улица Химиков, 7. Здесь состоялась ваша первая личная встреча. Это место отмечено как начало вашей общей истории."},
     {id:"klyuchi",name:"Посёлок Ключи",short:"Вторая встреча",x:745,y:120,lat:55.157800,lon:73.214029,detail:"Вторая встреча произошла у неё в посёлке Ключи. Точная точка на карте ещё уточняется — сейчас это условная игровая отметка."},
@@ -78,7 +81,7 @@
     if(destination){
       ctx.save();ctx.strokeStyle="#fff3d5";ctx.lineWidth=3;ctx.setLineDash([7,9]);ctx.globalAlpha=.9;
       ctx.beginPath();ctx.moveTo(player.x,player.y);ctx.lineTo(destination.x,destination.y);ctx.stroke();ctx.setLineDash([]);
-      const pulse=1+Math.sin(elapsed*4)*.12;ctx.translate(destination.x,destination.y);ctx.scale(pulse,pulse);
+      const pulse=reduceMotion?1:1+Math.sin(elapsed*4)*.12;ctx.translate(destination.x,destination.y);ctx.scale(pulse,pulse);
       ctx.strokeStyle="#fff7df";ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,19,0,Math.PI*2);ctx.stroke();
       ctx.fillStyle="#d9a96e";ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fill();ctx.restore();
     }
@@ -121,7 +124,7 @@
     // A tiny shared-heart detail appears only when the couple pauses together.
     if(couplePaused){
       const hx=(player.x+boyfriend.x)/2,hy=(player.y+boyfriend.y)/2-31;
-      const pulse=1+Math.sin(elapsed*3.2)*.09;
+      const pulse=reduceMotion?1:1+Math.sin(elapsed*3.2)*.09;
       ctx.save();ctx.translate(hx,hy);ctx.scale(pulse,pulse);
       ctx.fillStyle="#c77e79";ctx.globalAlpha=.88;ctx.beginPath();
       ctx.moveTo(0,5);ctx.bezierCurveTo(-15,-3,-10,-13,-3,-9);
@@ -139,7 +142,7 @@
       ctx.fillStyle="#754d48";ctx.fillText(affectionLine,bx,by);ctx.restore();
     }
     // player marker: a soft ring keeps the heroine easy to find among the snowy streets
-    ctx.save();ctx.translate(player.x,player.y);ctx.strokeStyle="#fff4dc";ctx.lineWidth=2;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(0,0,20+Math.sin(elapsed*3)*1.5,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    ctx.save();ctx.translate(player.x,player.y);ctx.strokeStyle="#fff4dc";ctx.lineWidth=2;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(0,0,reduceMotion?20:20+Math.sin(elapsed*3)*1.5,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore();
     // heroine placeholder with a small walk cycle; still an original silhouette, not a photo likeness
     ctx.save();
     const stride=player.moving?Math.sin(player.walkPhase)*3.2:0;
@@ -186,7 +189,7 @@
     ctx.fill();
     ctx.restore();
     // softly drifting snow in foreground
-    ctx.fillStyle="#fff";flakes.forEach(f=>{const x=(f.x+Math.sin(elapsed*.7+f.phase)*f.drift+W)%W,y=(f.y+elapsed*f.v)%(H+12);ctx.globalAlpha=.48+(f.r/8);ctx.beginPath();ctx.arc(x,y,f.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
+    ctx.fillStyle="#fff";flakes.forEach(f=>{const x=reduceMotion?f.x:(f.x+Math.sin(elapsed*.7+f.phase)*f.drift+W)%W,y=reduceMotion?f.y:(f.y+elapsed*f.v)%(H+12);ctx.globalAlpha=.48+(f.r/8);ctx.beginPath();ctx.arc(x,y,f.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
     ctx.fillStyle="#52696d";ctx.font="italic 15px Georgia";ctx.fillText("ОМСК · ЗИМА",45,570);
     // gentle frosty vignette
     const vignette=ctx.createRadialGradient(W/2,H/2,180,W/2,H/2,590);vignette.addColorStop(0,"#ffffff00");vignette.addColorStop(1,"#29434a35");ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
@@ -302,16 +305,15 @@
     }
   },{capture:true});
   window.addEventListener("keyup",e=>keys.delete(movementKey(e)),{capture:true});
-  window.addEventListener("blur",()=>keys.clear());
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)keys.clear();});
+  const clearMovement=()=>keys.clear();
+  window.addEventListener("blur",clearMovement);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearMovement();});
   document.getElementById("interact").onclick=interact;document.getElementById("affection-button").onclick=sayAffection;document.getElementById("dialog-close").onclick=closeDialog;document.getElementById("map-toggle").onclick=()=>{closeAlbum();panelReturnFocus=document.activeElement;const p=document.getElementById("places-panel");p.classList.add("open");p.setAttribute("aria-hidden","false");focusPanel(p)};
   document.getElementById("album-toggle").onclick=()=>{closePlaces();panelReturnFocus=document.activeElement;const a=document.getElementById("album-panel");renderAlbum();a.classList.add("open");a.setAttribute("aria-hidden","false");focusPanel(a)};
   document.getElementById("close-album").onclick=closeAlbum;document.getElementById("close-panel").onclick=closePlaces;
   document.getElementById("dialog").addEventListener("click",e=>{if(e.target.id==="dialog")closeDialog()});
   document.querySelectorAll("[data-dir]").forEach(b=>{const map={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"};const k=map[b.dataset.dir];b.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(k);b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys.delete(k)))});
-  const clearMovement=()=>keys.clear();
-  window.addEventListener("blur",clearMovement);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearMovement()});
+
   // Optional, quiet winter ambience. Audio starts only after the player opts in.
   let ambientAudio=null,ambientEnabled=false;
   function toggleAmbientAudio(){
@@ -360,6 +362,7 @@
       affection:()=>affectionLine,
       movementActive:()=>player.moving,
       audioEnabled:()=>ambientEnabled,
+      reducedMotion:()=>reduceMotion,
       saved:()=>[...saved],
       nearby:()=>nearby?.id||null,
       locations:()=>locations.map(({id,x,y})=>({id,x,y}))

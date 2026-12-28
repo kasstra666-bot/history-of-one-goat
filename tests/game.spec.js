@@ -18,6 +18,19 @@ test("sound control toggles optional winter ambience and exposes its state", asy
   expect(await page.evaluate(() => window.__goatTest.audioEnabled())).toBe(false);
 });
 
+test("reduced-motion preference stops decorative snow and pulses without disabling movement", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  expect(await page.evaluate(() => window.__goatTest.reducedMotion())).toBe(true);
+  const before = await page.evaluate(() => window.__goatTest.player());
+  await page.keyboard.down("d");
+  await page.waitForTimeout(180);
+  await page.keyboard.up("d");
+  const after = await page.evaluate(() => window.__goatTest.player());
+  expect(after.x).toBeGreaterThan(before.x + 8);
+});
+
 test("map panel receives keyboard focus and Escape returns it to the opener", async ({ page }) => {
   await page.locator("#map-toggle").click();
   await expect(page.locator("#close-panel")).toBeFocused();

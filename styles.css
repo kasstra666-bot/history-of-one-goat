@@ -68,3 +68,6 @@
 .affection-button span{margin-left:8px;padding:2px 5px;border-radius:4px;background:#754d4818;font-size:10px}
 .affection-button:hover,.affection-button:focus-visible{outline:2px solid #fff0e4;outline-offset:2px}
 @media(max-width:650px){.affection-button{right:10px;bottom:57px;padding:9px 12px;font-size:10px}}
+
+/* Keep keyboard focus visible without changing the normal game frame. */
+canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}

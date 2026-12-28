@@ -230,3 +230,27 @@ test("mobile directional controls move the heroine", async ({ page, isMobile }) 
   const after = await page.evaluate(() => window.__goatTest.player());
   expect(after.x).toBeGreaterThan(before.x + 8);
 });
+
+test("the Klyuchi chapter unfolds the four confirmed moments in order", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(745, 120));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog")).toHaveClass(/open/);
+  await expect(page.locator("#dialog-title")).toHaveText("Неожиданный приезд");
+  await expect(page.locator("#dialog-text")).toContainText("сказала, что скучает");
+  await expect(page.locator("#dialog-step")).toHaveText("Момент 1 из 4");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Она всё-таки вышла");
+  await expect(page.locator("#dialog-text")).toContainText("не хотела выходить");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Прогулка по посёлку");
+  await expect(page.locator("#dialog-text")).toContainText("показала тебе посёлок");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Разговор у рельсов");
+  await expect(page.locator("#dialog-text")).toContainText("переживала из-за экзаменов");
+  await expect(page.locator("#dialog-text")).toContainText("у тебя получилось");
+  await expect(page.locator("#dialog-next")).toBeHidden();
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "rails");
+  await page.locator("#dialog-done").click();
+  expect(await page.evaluate(() => window.__goatTest.saved())).toContain("klyuchi");
+});

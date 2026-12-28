@@ -97,3 +97,16 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 .dialog-art[data-scene="lenin"] .art-landmark{width:16%;height:98px;bottom:26px;border:5px solid #d5c49e;border-radius:3px;background:linear-gradient(90deg,#526d79,#e1e8e1,#526d79);box-shadow:-120px 12px 0 -15px #d5c49e,120px 12px 0 -15px #d5c49e}
 .dialog-art[data-scene="lenin"] .art-detail{width:2px;height:110px;bottom:25px;background:#e7c789;box-shadow:0 0 15px #e7c789}
 @media(max-width:650px){.dialog-art{height:128px;margin:-8px -8px 18px}.dialog-card{padding:24px 20px}}
+
+/* The second meeting is told as four confirmed moments, not a generic location card. */
+.dialog-story-progress{margin:18px 0 0;color:#e6bd7a;font:10px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.dialog-actions{align-items:center;gap:9px;flex-wrap:wrap}
+.secondary-button{padding:11px 17px;border:1px solid #e6bd7a88;border-radius:30px;background:#ffffff0c;color:#f3eadb;font:600 12px system-ui,sans-serif;cursor:pointer}
+.secondary-button:hover,.secondary-button:focus-visible{border-color:#e6bd7a;outline:2px solid #e6bd7a55;outline-offset:2px}
+.dialog-art[data-moment="surprise"]{background:linear-gradient(180deg,#9aabb4 0%,#c4d0cf 58%,#e9ece5 59%)}
+.dialog-art[data-moment="meeting"]{background:linear-gradient(180deg,#879da5 0%,#c4d0cf 58%,#e9ece5 59%)}
+.dialog-art[data-moment="village"]{background:linear-gradient(180deg,#a6b9b8 0%,#d4ddda 58%,#e7e9e1 59%)}
+.dialog-art[data-moment="rails"]{background:linear-gradient(180deg,#101c2a 0%,#344958 58%,#59666a 59%,#263438 100%)}
+.dialog-art[data-moment="rails"] .art-sky{background:radial-gradient(circle at 78% 20%,#e7d5b277,transparent 3%),radial-gradient(circle at 18% 18%,#dce8ee88,transparent 1.5%),linear-gradient(120deg,#ffffff08,transparent 45%)}
+.dialog-art[data-moment="rails"] .art-landmark{left:50%;bottom:27px;width:78%;height:4px;border:0;border-radius:0;background:#b9c1bd;box-shadow:0 13px 0 #b9c1bd,0 0 0 1px #1b252b}
+.dialog-art[data-moment="rails"] .art-detail{left:50%;bottom:20px;width:3px;height:60px;background:#c2a77d;box-shadow:28px 0 0 #c2a77d,-28px 0 0 #c2a77d,0 0 12px #d8c39b}

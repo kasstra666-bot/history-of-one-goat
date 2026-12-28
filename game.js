@@ -247,12 +247,40 @@
   function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;update(dt);draw();requestAnimationFrame(frame)}
   let dialogReturnFocus=null;
   let panelReturnFocus=null;
+  const klyuchiMoments=[
+    {title:"Неожиданный приезд",caption:"Ты решил приехать, потому что она сказала, что скучает",text:"Она сказала, что скучает. И ты решил сделать ей сюрприз — приехать в посёлок Ключи без приглашения.",moment:"surprise"},
+    {title:"Она всё-таки вышла",caption:"Встреча после ожидания",text:"Сначала она не хотела выходить. Но потом всё-таки вышла — и вы смогли увидеться.",moment:"meeting"},
+    {title:"Прогулка по посёлку",caption:"Вы гуляли и говорили обо всём и ни о чём",text:"Она показала тебе посёлок. Вы гуляли и просто болтали обо всём и ни о чём — без особого повода, наслаждаясь тем, что вы рядом.",moment:"village"},
+    {title:"Разговор у рельсов",caption:"Вечер · доверие · поддержка",text:"Ближе к вечеру стемнело, и вы пошли гулять к железнодорожным рельсам. Она рассказывала, как сильно переживала из-за экзаменов. Тебе очень хотелось её поддержать — и у тебя получилось. Для вас обоих это стало очень трогательным моментом.",moment:"rails"}
+  ];
+  let klyuchiMomentIndex=0;
+  function renderKlyuchiMoment(){
+    const moment=klyuchiMoments[klyuchiMomentIndex];
+    document.getElementById("dialog-title").textContent=moment.title;
+    document.getElementById("dialog-text").textContent=moment.text;
+    document.getElementById("dialog-art-caption").textContent=moment.caption;
+    document.getElementById("dialog-art").dataset.moment=moment.moment;
+    document.getElementById("dialog-step").textContent="Момент "+(klyuchiMomentIndex+1)+" из "+klyuchiMoments.length;
+    document.getElementById("dialog-next").hidden=klyuchiMomentIndex===klyuchiMoments.length-1;
+    document.getElementById("dialog-done").textContent=klyuchiMomentIndex===klyuchiMoments.length-1?(saved.has("klyuchi")?"Закрыть":"Сохранить в альбом"):"Закрыть главу";
+  }
+  document.getElementById("dialog-next").addEventListener("click",()=>{
+    if(klyuchiMomentIndex<klyuchiMoments.length-1){klyuchiMomentIndex++;renderKlyuchiMoment();}
+  });
   function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}
     const sceneCaptions={klyuchi:"Вторая встреча · посёлок Ключи",arena:"Ледовый спектакль «Щелкунчик»",dk:"Новогодняя ёлка · ДК в Ключах",rink:"Каток · Ледовый дворец имени Ирины Родниной",lenin:"Прогулка и зеркала · улица Ленина"};
     const art=document.getElementById("dialog-art");
     art.dataset.scene=p.id;
+    art.dataset.moment="";
     document.getElementById("dialog-art-caption").textContent=sceneCaptions[p.id]||"Фрагмент вашей истории";
-    document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;dialogReturnFocus=document.activeElement;const dialog=document.getElementById("dialog");const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};dialog.addEventListener("transitionend",focusClose,{once:true});dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");setTimeout(focusClose,260);document.getElementById("dialog-done").textContent=saved.has(p.id)?"Закрыть":"Сохранить в альбом";document.getElementById("dialog-done").onclick=()=>{saved.add(p.id);persistSaved();closeDialog();renderPlaces();renderProgress();renderAlbum()}}
+    const step=document.getElementById("dialog-step"),next=document.getElementById("dialog-next");
+    if(p.id==="klyuchi"){klyuchiMomentIndex=0;renderKlyuchiMoment();step.hidden=false;next.hidden=false;}
+    else{document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;}
+    document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
+    dialogReturnFocus=document.activeElement;const dialog=document.getElementById("dialog");const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};dialog.addEventListener("transitionend",focusClose,{once:true});dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");setTimeout(focusClose,260);
+    document.getElementById("dialog-done").textContent=saved.has(p.id)?"Закрыть":"Сохранить в альбом";
+    document.getElementById("dialog-done").onclick=()=>{if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
+  }
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
   function closeDialog(){const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}
   function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%"}

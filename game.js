@@ -12,7 +12,7 @@
     {id:"arena",name:"G-Drive Арена",short:"«Щелкунчик» на льду",x:710,y:390,lat:55.009091,lon:73.297610,detail:"Вы вместе ходили на ледовый спектакль «Щелкунчик» в G-Drive Арене."},
     {id:"dk",name:"ДК в посёлке Ключи",short:"Новогодняя ёлка",x:825,y:190,lat:55.155817,lon:73.215656,detail:"Воспоминание о новогодней ёлке в Доме культуры посёлка Ключи."},
     {id:"rink",name:"Ледовый дворец имени Ирины Родниной",short:"Каток после Нового года",x:490,y:440,lat:55.045953,lon:73.320452,detail:"После Нового года вы вместе ходили на каток в Ледовый дворец имени Ирины Родниной."},
-    {id:"lenin",name:"Улица Ленина",short:"Прогулка и зеркала",x:390,y:160,lat:54.987150,lon:73.373270,detail:"Та самая прогулка по улице Ленина, во время которой вы не пропустили ни одного зеркала."}
+    {id:"lenin",name:"Улица Ленина",short:"Ваше лето · концерты · зеркала",x:390,y:160,lat:54.987150,lon:73.373270,detail:"Не один отдельный эпизод, а целое лето частых прогулок: концерты, фестивали, фотографии у зеркал, танцы, песни, шутки и смех."}
   ];
   const STORAGE_KEY = "goat-memories";
   function readSaved() {
@@ -270,10 +270,16 @@
     {title:"Я не умел кататься",caption:"А она уверенно скользила по льду",text:"Ты кататься не умел, а у неё получалось очень хорошо. Ты не мог оторвать от неё глаз — и из-за этого пару раз упал.",moment:"rink-skating"},
     {title:"Маленький подарок",caption:"Самодельный подарок в коробочке из-под «Скандика»",text:"После катания она подарила тебе маленький самодельный подарок. Он был в коробочке из-под «Скандика». Что именно было внутри, пока останется частью вашей личной тайны.",moment:"rink-gift"}
   ];
-  let klyuchiMomentIndex=0,arenaMomentIndex=0,dkMomentIndex=0,rinkMomentIndex=0,activeStoryId=null;
+  const leninMoments=[
+    {title:"Лето на Ленина",caption:"Не один день, а целое лето вместе",text:"Это был не один отдельный эпизод, а целый летний период. Вы очень часто гуляли вместе по улице Ленина.",moment:"lenin-summer"},
+    {title:"Концерты и фестивали",caption:"Лето было наполнено общими событиями",text:"Вы ходили на концерты, фестивали и другие события. Вместе проводили время и собирали летние впечатления.",moment:"lenin-festivals"},
+    {title:"Ни одного зеркала",caption:"Её любимые фотографии",text:"Она безумно любит фотографироваться напротив зеркал, и вы не пропустили ни одного зеркала во время своих прогулок.",moment:"lenin-mirrors"},
+    {title:"Танцы, песни и смех",caption:"Лето, в котором было легко и весело",text:"Вы танцевали, смеялись, шутили, пели и просто классно проводили время вместе.",moment:"lenin-joy"}
+  ];
+  let klyuchiMomentIndex=0,arenaMomentIndex=0,dkMomentIndex=0,rinkMomentIndex=0,leninMomentIndex=0,activeStoryId=null;
   function renderStoryMoment(){
-    const moments=activeStoryId==="arena"?arenaMoments:(activeStoryId==="dk"?dkMoments:(activeStoryId==="rink"?rinkMoments:klyuchiMoments));
-    const index=activeStoryId==="arena"?arenaMomentIndex:(activeStoryId==="dk"?dkMomentIndex:(activeStoryId==="rink"?rinkMomentIndex:klyuchiMomentIndex));
+    const moments=activeStoryId==="arena"?arenaMoments:(activeStoryId==="dk"?dkMoments:(activeStoryId==="rink"?rinkMoments:(activeStoryId==="lenin"?leninMoments:klyuchiMoments)));
+    const index=activeStoryId==="arena"?arenaMomentIndex:(activeStoryId==="dk"?dkMomentIndex:(activeStoryId==="rink"?rinkMomentIndex:(activeStoryId==="lenin"?leninMomentIndex:klyuchiMomentIndex)));
     const moment=moments[index];
     document.getElementById("dialog-title").textContent=moment.title;
     document.getElementById("dialog-text").textContent=moment.text;
@@ -288,6 +294,7 @@
     else if(activeStoryId==="dk"&&dkMomentIndex<dkMoments.length-1){dkMomentIndex++;renderStoryMoment();}
     else if(activeStoryId==="klyuchi"&&klyuchiMomentIndex<klyuchiMoments.length-1){klyuchiMomentIndex++;renderStoryMoment();}
     else if(activeStoryId==="rink"&&rinkMomentIndex<rinkMoments.length-1){rinkMomentIndex++;renderStoryMoment();}
+    else if(activeStoryId==="lenin"&&leninMomentIndex<leninMoments.length-1){leninMomentIndex++;renderStoryMoment();}
   });
   function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}
     const sceneCaptions={klyuchi:"Вторая встреча · посёлок Ключи",arena:"Ледовый спектакль «Щелкунчик»",dk:"Новогодняя ёлка · ДК в Ключах",rink:"Каток · Ледовый дворец имени Ирины Родниной",lenin:"Прогулка и зеркала · улица Ленина"};
@@ -296,14 +303,14 @@
     art.dataset.moment="";
     document.getElementById("dialog-art-caption").textContent=sceneCaptions[p.id]||"Фрагмент вашей истории";
     const step=document.getElementById("dialog-step"),next=document.getElementById("dialog-next");
-    if(p.id==="klyuchi"||p.id==="arena"||p.id==="dk"||p.id==="rink"){activeStoryId=p.id;klyuchiMomentIndex=0;arenaMomentIndex=0;dkMomentIndex=0;rinkMomentIndex=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
+    if(p.id==="klyuchi"||p.id==="arena"||p.id==="dk"||p.id==="rink"||p.id==="lenin"){activeStoryId=p.id;klyuchiMomentIndex=0;arenaMomentIndex=0;dkMomentIndex=0;rinkMomentIndex=0;leninMomentIndex=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
     else{activeStoryId=null;document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;}
     document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
     dialogReturnFocus=document.activeElement;const dialog=document.getElementById("dialog");const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};dialog.addEventListener("transitionend",focusClose,{once:true});dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");setTimeout(focusClose,260);
-    const storyMoments=p.id==="arena"?arenaMoments:(p.id==="dk"?dkMoments:(p.id==="rink"?rinkMoments:(p.id==="klyuchi"?klyuchiMoments:null)));
-    const storyIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:(p.id==="rink"?rinkMomentIndex:klyuchiMomentIndex));
+    const storyMoments=p.id==="arena"?arenaMoments:(p.id==="dk"?dkMoments:(p.id==="rink"?rinkMoments:(p.id==="lenin"?leninMoments:(p.id==="klyuchi"?klyuchiMoments:null))));
+    const storyIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:(p.id==="rink"?rinkMomentIndex:(p.id==="lenin"?leninMomentIndex:klyuchiMomentIndex)));
     document.getElementById("dialog-done").textContent=storyMoments&&storyIndex<storyMoments.length-1?"Закрыть главу":(saved.has(p.id)?"Закрыть":"Сохранить в альбом");
-    document.getElementById("dialog-done").onclick=()=>{const currentIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:(p.id==="rink"?rinkMomentIndex:klyuchiMomentIndex));if(storyMoments&&currentIndex<storyMoments.length-1){closeDialog();return;}if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
+    document.getElementById("dialog-done").onclick=()=>{const currentIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:(p.id==="rink"?rinkMomentIndex:(p.id==="lenin"?leninMomentIndex:klyuchiMomentIndex)));if(storyMoments&&currentIndex<storyMoments.length-1){closeDialog();return;}if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
   }
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
   function closeDialog(){const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}

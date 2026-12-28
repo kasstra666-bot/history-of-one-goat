@@ -52,9 +52,12 @@ test("restaurant hotspot, save, return and album flow work", async ({ page }) =>
 test("mobile directional controls move the heroine", async ({ page }) => {
   const before = await page.evaluate(() => window.__goatTest.player());
   const right = page.locator('[data-dir="right"]');
-  await right.dispatchEvent("pointerdown", { pointerId: 1, pointerType: "touch", isPrimary: true, button: 0, buttons: 1, clientX: 0, clientY: 0 });
+  await right.scrollIntoViewIfNeeded();
+  const bounds = await right.boundingBox();
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  await page.mouse.down();
   await page.waitForTimeout(220);
-  await right.dispatchEvent("pointerup", { pointerId: 1, pointerType: "touch", isPrimary: true, button: 0, buttons: 0, clientX: 0, clientY: 0 });
+  await page.mouse.up();
   const after = await page.evaluate(() => window.__goatTest.player());
   expect(after.x).toBeGreaterThan(before.x + 8);
 });

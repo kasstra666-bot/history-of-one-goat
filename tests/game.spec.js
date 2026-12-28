@@ -95,6 +95,19 @@ test("choosing a place starts a walk instead of teleporting into its memory", as
   await page.keyboard.up("a");
 });
 
+test("hovering a map marker highlights it and explains the click action", async ({ page }) => {
+  const marker = await page.evaluate(() => {
+    const rect = document.querySelector("#game").getBoundingClientRect();
+    return { x: rect.left + 710 / 960 * rect.width, y: rect.top + 390 / 600 * rect.height };
+  });
+  await page.mouse.move(marker.x, marker.y);
+  expect(await page.evaluate(() => window.__goatTest.hoveredLocation())).toBe("arena");
+  await expect(page.locator("#game")).toHaveCSS("cursor", "pointer");
+  await expect(page.locator("#hint")).toContainText("Нажмите на маркер");
+  await page.mouse.move(20, 20);
+  expect(await page.evaluate(() => window.__goatTest.hoveredLocation())).toBeNull();
+});
+
 test("clicking a map marker starts a walk to that place", async ({ page }) => {
   const marker = await page.evaluate(() => {
     const rect = document.querySelector("#game").getBoundingClientRect();

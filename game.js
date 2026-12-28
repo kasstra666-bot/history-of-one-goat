@@ -29,7 +29,7 @@
   // Her boyfriend is a real companion on the walk: he follows with a gentle delay.
   const boyfriend = {x:116,y:365,face:1,faceY:0,moving:false,walkPhase:0,moveX:0,moveY:0};
   const keys = new Set();
-  let nearby = null, destination = null, routeRemaining = null, arrivalName = null, arrivalUntil = 0, last = performance.now(), elapsed = 0;
+  let nearby = null, destination = null, hoveredLocation = null, routeRemaining = null, arrivalName = null, arrivalUntil = 0, last = performance.now(), elapsed = 0;
   let affectionUntil = 0, affectionLine = "аф ♥";
   const roads = [[70,275,900,275],[300,70,300,535],[590,60,590,540],[100,100,850,100],[120,490,870,490],[160,170,820,420],[170,420,800,150]];
   const buildings = [];
@@ -83,7 +83,7 @@
       ctx.fillStyle="#d9a96e";ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fill();ctx.restore();
     }
     // location markers
-    locations.forEach((p,i)=>{const active=nearby===p;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle="#34464a55";ctx.beginPath();ctx.ellipse(0,12,20,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=saved.has(p.id)?"#d9bd84":"#bd806c";ctx.shadowColor=saved.has(p.id)?"#f2d9a2":"#f2b69a";ctx.shadowBlur=active?18:7;ctx.beginPath();ctx.arc(0,0,active?13:10,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#fff8e8";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#263438";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(saved.has(p.id)?"✓":String(i+1),0,0);ctx.restore();if(active){ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillStyle="#34474b";ctx.fillText(p.name,p.x,p.y-24)}});
+    locations.forEach((p,i)=>{const active=nearby===p,hovered=hoveredLocation===p,selected=destination===p;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle="#34464a55";ctx.beginPath();ctx.ellipse(0,12,20,7,0,0,Math.PI*2);ctx.fill();if(hovered||selected){ctx.strokeStyle=selected?"#fff7df":"#fffaf0";ctx.lineWidth=hovered?3:2;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(0,0,hovered?22:17,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;}ctx.fillStyle=saved.has(p.id)?"#d9bd84":"#bd806c";ctx.shadowColor=saved.has(p.id)?"#f2d9a2":"#f2b69a";ctx.shadowBlur=active||hovered?20:7;ctx.beginPath();ctx.arc(0,0,active||hovered?13:10,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#fff8e8";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#263438";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(saved.has(p.id)?"✓":String(i+1),0,0);ctx.restore();if(active||hovered){ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillStyle="#34474b";ctx.fillText(p.name,p.x,p.y-27)}});
     // When the pair pauses close together, they turn toward one another.
     const couplePaused=!player.moving&&!boyfriend.moving&&Math.hypot(player.x-boyfriend.x,player.y-boyfriend.y)<62;
     const boyfriendLookX=couplePaused?Math.sign(player.x-boyfriend.x):boyfriend.face;
@@ -239,7 +239,7 @@
     interactButton.firstChild.textContent=nearby?"Открыть воспоминание ":"Осмотреть место ";
     document.getElementById("current-location").textContent=nearby?nearby.name:(destination?"Маршрут · "+destination.name:"Омск · зимняя прогулка");
     const eta=routeRemaining===null?"":Math.max(1,Math.ceil(routeRemaining/player.speed))+" сек";
-    document.getElementById("hint").textContent=nearby?"Вы на месте · E — открыть воспоминание":(destination?"До места: "+eta+" · WASD отменяет маршрут":(arrivalName&&elapsed<arrivalUntil?"Вы пришли: "+arrivalName:"WASD / стрелки — идти · выберите место на карте"));
+    document.getElementById("hint").textContent=nearby?"Вы на месте · E — открыть воспоминание":(hoveredLocation&&!destination?"Нажмите на маркер · маршрут к месту: "+hoveredLocation.name:(destination?"До места: "+eta+" · WASD отменяет маршрут":(arrivalName&&elapsed<arrivalUntil?"Вы пришли: "+arrivalName:"WASD / стрелки — идти · нажмите на маркер места")));
   }
   function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;update(dt);draw();requestAnimationFrame(frame)}
   function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}
@@ -270,7 +270,10 @@
   function closeAlbum(){const p=document.getElementById("album-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")}
   function chooseDestination(p){if(!p)return;destination=p;arrivalName=null;routeRemaining=Math.hypot(player.x-p.x,player.y-p.y);document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true");}
   function renderPlaces(){const root=document.getElementById("places-list");root.innerHTML="";locations.forEach((p,i)=>{const b=document.createElement("button");b.className="place-row";b.innerHTML='<span class="place-number">'+(saved.has(p.id)?"✓":String(i+1))+'</span><span><strong>'+p.name+'</strong><small>'+p.short+'</small><small class="place-route-label">Проложить прогулку →</small></span>';b.onclick=()=>chooseDestination(p);root.appendChild(b)})}
-  canvas.addEventListener("click",event=>{const rect=canvas.getBoundingClientRect();const x=(event.clientX-rect.left)*W/rect.width;const y=(event.clientY-rect.top)*H/rect.height;const marker=locations.map(p=>({p,d:Math.hypot(x-p.x,y-p.y)})).filter(item=>item.d<28).sort((a,b)=>a.d-b.d)[0];if(marker)chooseDestination(marker.p);});
+  function locationAtPointer(event){const rect=canvas.getBoundingClientRect();const x=(event.clientX-rect.left)*W/rect.width;const y=(event.clientY-rect.top)*H/rect.height;return locations.map(p=>({p,d:Math.hypot(x-p.x,y-p.y)})).filter(item=>item.d<28).sort((a,b)=>a.d-b.d)[0]?.p||null;}
+  canvas.addEventListener("pointermove",event=>{hoveredLocation=locationAtPointer(event);canvas.style.cursor=hoveredLocation?"pointer":"default";});
+  canvas.addEventListener("pointerleave",()=>{hoveredLocation=null;canvas.style.cursor="default";});
+  canvas.addEventListener("click",event=>{const marker=locationAtPointer(event);if(marker)chooseDestination(marker);});
   function interact(){if(nearby)openMemory(nearby)}
   function sayAffection(){affectionLine=affectionLine==="аф ♥"?"кис ♥":"аф ♥";affectionUntil=elapsed+2.2;}
   // Keyboard input uses physical key codes so WASD works with any keyboard layout.
@@ -312,6 +315,7 @@
       companion:()=>({x:boyfriend.x,y:boyfriend.y}),
       setPlayer:(x,y)=>{destination=null;player.x=Math.max(20,Math.min(W-20,x));player.y=Math.max(20,Math.min(H-20,y));},
       destination:()=>destination?.id||null,
+      hoveredLocation:()=>hoveredLocation?.id||null,
       chooseDestination:id=>chooseDestination(locations.find(p=>p.id===id)),
       routeRemaining:()=>routeRemaining,
       arrival:()=>arrivalName,

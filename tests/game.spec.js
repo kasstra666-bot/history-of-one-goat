@@ -7,6 +7,25 @@ test.beforeEach(async ({ page }) => {
   await page.waitForFunction(() => Boolean(window.__goatTest));
 });
 
+test("map panel receives keyboard focus and Escape returns it to the opener", async ({ page }) => {
+  await page.locator("#map-toggle").click();
+  await expect(page.locator("#close-panel")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#map-toggle")).toBeFocused();
+  await expect(page.locator("#places-panel")).not.toHaveClass(/open/);
+});
+
+test("memory dialog receives focus and Escape restores the previous control", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(675, 190));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
+  await page.locator("#interact").focus();
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog-close")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#interact")).toBeFocused();
+  await expect(page.locator("#dialog")).not.toHaveClass(/open/);
+});
+
 test("loads without page errors and renders the game canvas", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));

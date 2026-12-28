@@ -242,14 +242,16 @@
     document.getElementById("hint").textContent=nearby?"Вы на месте · E — открыть воспоминание":(hoveredLocation&&!destination?"Нажмите на маркер · маршрут к месту: "+hoveredLocation.name:(destination?"До места: "+eta+" · WASD отменяет маршрут":(arrivalName&&elapsed<arrivalUntil?"Вы пришли: "+arrivalName:"WASD / стрелки — идти · нажмите на маркер места")));
   }
   function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;update(dt);draw();requestAnimationFrame(frame)}
+  let dialogReturnFocus=null;
+  let panelReturnFocus=null;
   function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}
     const sceneCaptions={klyuchi:"Вторая встреча · посёлок Ключи",arena:"Ледовый спектакль «Щелкунчик»",dk:"Новогодняя ёлка · ДК в Ключах",rink:"Каток · Ледовый дворец имени Ирины Родниной",lenin:"Прогулка и зеркала · улица Ленина"};
     const art=document.getElementById("dialog-art");
     art.dataset.scene=p.id;
     document.getElementById("dialog-art-caption").textContent=sceneCaptions[p.id]||"Фрагмент вашей истории";
-    document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;document.getElementById("dialog").classList.add("open");document.getElementById("dialog").setAttribute("aria-hidden","false");document.getElementById("dialog-done").textContent=saved.has(p.id)?"Закрыть":"Сохранить в альбом";document.getElementById("dialog-done").onclick=()=>{saved.add(p.id);persistSaved();closeDialog();renderPlaces();renderProgress();renderAlbum()}}
+    document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;dialogReturnFocus=document.activeElement;document.getElementById("dialog").classList.add("open");document.getElementById("dialog").setAttribute("aria-hidden","false");document.getElementById("dialog-close").focus();document.getElementById("dialog-done").textContent=saved.has(p.id)?"Закрыть":"Сохранить в альбом";document.getElementById("dialog-done").onclick=()=>{saved.add(p.id);persistSaved();closeDialog();renderPlaces();renderProgress();renderAlbum()}}
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
-  function closeDialog(){document.getElementById("dialog").classList.remove("open");document.getElementById("dialog").setAttribute("aria-hidden","true")}
+  function closeDialog(){const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}
   function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%"}
   function renderAlbum(){
     const root=document.getElementById("album-list"),empty=document.getElementById("album-empty");
@@ -267,8 +269,10 @@
       root.appendChild(card);
     });
   }
-  function closeAlbum(){const p=document.getElementById("album-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")}
-  function chooseDestination(p){if(!p)return;destination=p;arrivalName=null;routeRemaining=Math.hypot(player.x-p.x,player.y-p.y);document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true");}
+  function focusPanel(panel){const target=panel.querySelector("button:not(:disabled)");if(target)target.focus()}
+  function closePlaces(){const p=document.getElementById("places-panel");if(!p.classList.contains("open"))return;p.classList.remove("open");p.setAttribute("aria-hidden","true");if(panelReturnFocus?.isConnected)panelReturnFocus.focus();panelReturnFocus=null}
+  function closeAlbum(){const p=document.getElementById("album-panel");if(!p.classList.contains("open"))return;p.classList.remove("open");p.setAttribute("aria-hidden","true");if(panelReturnFocus?.isConnected)panelReturnFocus.focus();panelReturnFocus=null}
+  function chooseDestination(p){if(!p)return;destination=p;arrivalName=null;routeRemaining=Math.hypot(player.x-p.x,player.y-p.y);closePlaces();}
   function renderPlaces(){const root=document.getElementById("places-list");root.innerHTML="";locations.forEach((p,i)=>{const b=document.createElement("button");b.className="place-row";b.innerHTML='<span class="place-number">'+(saved.has(p.id)?"✓":String(i+1))+'</span><span><strong>'+p.name+'</strong><small>'+p.short+'</small><small class="place-route-label">Проложить прогулку →</small></span>';b.onclick=()=>chooseDestination(p);root.appendChild(b)})}
   function locationAtPointer(event){const rect=canvas.getBoundingClientRect();const x=(event.clientX-rect.left)*W/rect.width;const y=(event.clientY-rect.top)*H/rect.height;return locations.map(p=>({p,d:Math.hypot(x-p.x,y-p.y)})).filter(item=>item.d<28).sort((a,b)=>a.d-b.d)[0]?.p||null;}
   canvas.addEventListener("pointermove",event=>{hoveredLocation=locationAtPointer(event);canvas.style.cursor=hoveredLocation?"pointer":"default";});
@@ -293,17 +297,16 @@
     if(k==="q")sayAffection();
     if(k==="Escape"){
       closeDialog();
-      document.getElementById("places-panel").classList.remove("open");
-      document.getElementById("places-panel").setAttribute("aria-hidden","true");
+      closePlaces();
       closeAlbum();
     }
   },{capture:true});
   window.addEventListener("keyup",e=>keys.delete(movementKey(e)),{capture:true});
   window.addEventListener("blur",()=>keys.clear());
   document.addEventListener("visibilitychange",()=>{if(document.hidden)keys.clear();});
-  document.getElementById("interact").onclick=interact;document.getElementById("affection-button").onclick=sayAffection;document.getElementById("dialog-close").onclick=closeDialog;document.getElementById("map-toggle").onclick=()=>{closeAlbum();const p=document.getElementById("places-panel");p.classList.add("open");p.setAttribute("aria-hidden","false")};
-  document.getElementById("album-toggle").onclick=()=>{const p=document.getElementById("places-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true");const a=document.getElementById("album-panel");renderAlbum();a.classList.add("open");a.setAttribute("aria-hidden","false")};
-  document.getElementById("close-album").onclick=closeAlbum;document.getElementById("close-panel").onclick=()=>{const p=document.getElementById("places-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")};
+  document.getElementById("interact").onclick=interact;document.getElementById("affection-button").onclick=sayAffection;document.getElementById("dialog-close").onclick=closeDialog;document.getElementById("map-toggle").onclick=()=>{closeAlbum();panelReturnFocus=document.activeElement;const p=document.getElementById("places-panel");p.classList.add("open");p.setAttribute("aria-hidden","false");focusPanel(p)};
+  document.getElementById("album-toggle").onclick=()=>{closePlaces();panelReturnFocus=document.activeElement;const a=document.getElementById("album-panel");renderAlbum();a.classList.add("open");a.setAttribute("aria-hidden","false");focusPanel(a)};
+  document.getElementById("close-album").onclick=closeAlbum;document.getElementById("close-panel").onclick=closePlaces;
   document.getElementById("dialog").addEventListener("click",e=>{if(e.target.id==="dialog")closeDialog()});
   document.querySelectorAll("[data-dir]").forEach(b=>{const map={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"};const k=map[b.dataset.dir];b.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(k);b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys.delete(k)))});
   const clearMovement=()=>keys.clear();

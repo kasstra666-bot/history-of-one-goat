@@ -31,6 +31,7 @@ test("physical Q key triggers the affectionate phrase on a Russian layout", asyn
 
 test("physical E key opens the first-meeting scene when nearby", async ({ page }) => {
   await page.evaluate(() => window.__goatTest.setPlayer(210, 210));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "japan");
   await page.evaluate(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "у", code: "KeyE", bubbles: true })));
   await expect(page.locator("#restaurant-scene")).toBeVisible();
   await expect(page.locator(".game-shell")).toBeHidden();
@@ -49,7 +50,8 @@ test("restaurant hotspot, save, return and album flow work", async ({ page }) =>
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("japan");
 });
 
-test("mobile directional controls move the heroine", async ({ page }) => {
+test("mobile directional controls move the heroine", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "This control is only displayed in the mobile layout");
   const before = await page.evaluate(() => window.__goatTest.player());
   const right = page.locator('[data-dir="right"]');
   await right.scrollIntoViewIfNeeded();

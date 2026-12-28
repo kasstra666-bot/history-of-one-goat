@@ -76,6 +76,12 @@
     ctx.globalAlpha=1;ctx.restore();
     // location markers
     locations.forEach((p,i)=>{const active=nearby===p;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle="#34464a55";ctx.beginPath();ctx.ellipse(0,12,20,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=saved.has(p.id)?"#d9bd84":"#bd806c";ctx.shadowColor=saved.has(p.id)?"#f2d9a2":"#f2b69a";ctx.shadowBlur=active?18:7;ctx.beginPath();ctx.arc(0,0,active?13:10,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#fff8e8";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#263438";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(saved.has(p.id)?"✓":String(i+1),0,0);ctx.restore();if(active){ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillStyle="#34474b";ctx.fillText(p.name,p.x,p.y-24)}});
+    // When the pair pauses close together, they turn toward one another.
+    const couplePaused=!player.moving&&!boyfriend.moving&&Math.hypot(player.x-boyfriend.x,player.y-boyfriend.y)<62;
+    const boyfriendLookX=couplePaused?Math.sign(player.x-boyfriend.x):boyfriend.face;
+    const boyfriendLookY=couplePaused?Math.sign(player.y-boyfriend.y):boyfriend.faceY;
+    const playerLookX=couplePaused?Math.sign(boyfriend.x-player.x):player.face;
+    const playerLookY=couplePaused?Math.sign(boyfriend.y-player.y):player.faceY;
     // Companion shadow and winter outfit. He follows a little behind, never teleporting.
     ctx.save();
     const companionStride=boyfriend.moving?Math.sin(boyfriend.walkPhase)*2.8:0;
@@ -88,19 +94,24 @@
     ctx.beginPath();ctx.moveTo(-4,16);ctx.lineTo(-5-companionStepX,23+companionStepY*.35);ctx.moveTo(4,16);ctx.lineTo(5+companionStepX,23-companionStepY*.35);ctx.stroke();
     ctx.fillStyle="#d9e0df";ctx.beginPath();ctx.ellipse(-5-companionStepX,24+companionStepY*.35,4,2.5,0,0,Math.PI*2);ctx.ellipse(5+companionStepX,24-companionStepY*.35,4,2.5,0,0,Math.PI*2);ctx.fill();
     ctx.fillStyle="#496b78";ctx.beginPath();ctx.roundRect(-10,2,20,19,7);ctx.fill();
+    // Tailored coat details: central seam, toggles and stitched pockets.
+    ctx.strokeStyle="#9bb0b3";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,5);ctx.lineTo(0,19);ctx.moveTo(-7,13);ctx.lineTo(-3,13);ctx.moveTo(3,13);ctx.lineTo(7,13);ctx.stroke();
+    ctx.fillStyle="#e5d3ad";[-1,5,11].forEach(y=>{ctx.beginPath();ctx.arc(0,y,1.15,0,Math.PI*2);ctx.fill()});
     // A warm knitted scarf makes the companion's winter outfit more distinctive.
     ctx.fillStyle="#c77e69";ctx.beginPath();ctx.roundRect(-8,1,16,5,2);ctx.fill();ctx.fillRect(4,3,4,9);
     ctx.strokeStyle="#d5b58b";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-9,7);ctx.lineTo(-11-companionStride*.35,15);ctx.moveTo(9,7);ctx.lineTo(11+companionStride*.35,15);ctx.stroke();
     ctx.fillStyle="#e5c6a5";ctx.beginPath();ctx.arc(0,-6,8,0,Math.PI*2);ctx.fill();
     ctx.fillStyle="#59463e";ctx.beginPath();ctx.arc(0,-9,8.5,Math.PI,Math.PI*2);ctx.lineTo(8,-5);ctx.quadraticCurveTo(4,-1,1,-3);ctx.lineTo(-7,-4);ctx.closePath();ctx.fill();
     ctx.fillStyle="#34434b";ctx.beginPath();ctx.roundRect(-9,-15,18,5,2);ctx.fill();
+    ctx.fillStyle="#34434b";ctx.beginPath();ctx.arc(0,-16,3,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle="#d7b89a";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-5,22);ctx.lineTo(-7,24);ctx.moveTo(5,22);ctx.lineTo(7,24);ctx.stroke();
     ctx.fillStyle="#473a35";ctx.beginPath();
-    if(Math.abs(boyfriend.faceY)>0)ctx.arc(0,boyfriend.faceY<0?-7:-3,1.1,0,Math.PI*2);
-    else ctx.arc(boyfriend.face*3,-6,1.1,0,Math.PI*2);
+    if(Math.abs(boyfriendLookY)>0)ctx.arc(0,boyfriendLookY<0?-7:-3,1.1,0,Math.PI*2);
+    else ctx.arc(boyfriendLookX*3,-6,1.1,0,Math.PI*2);
     ctx.fill();
     ctx.restore();
     // A tiny shared-heart detail appears only when the couple pauses together.
-    if(!player.moving&&!boyfriend.moving&&Math.hypot(player.x-boyfriend.x,player.y-boyfriend.y)<62){
+    if(couplePaused){
       const hx=(player.x+boyfriend.x)/2,hy=(player.y+boyfriend.y)/2-31;
       const pulse=1+Math.sin(elapsed*3.2)*.09;
       ctx.save();ctx.translate(hx,hy);ctx.scale(pulse,pulse);
@@ -125,7 +136,7 @@
     ctx.save();
     const stride=player.moving?Math.sin(player.walkPhase)*3.2:0;
     const bob=player.moving?Math.abs(Math.sin(player.walkPhase))*1.8:0;
-    const vertical=Math.abs(player.faceY)>Math.abs(player.face);
+    const vertical=Math.abs(playerLookY)>Math.abs(playerLookX);
     const stepX=vertical?stride*.32:stride;
     const stepY=vertical?stride:stride*.32;
     const armX=vertical?stride*.18:stride*.45;
@@ -142,6 +153,10 @@
     ctx.ellipse(5+stepX,24-stepY*.35,4,2.5,0,0,Math.PI*2);ctx.fill();
     // Coat and arms sway with the same direction-aware walk cycle.
     ctx.fillStyle="#a94f4b";ctx.beginPath();ctx.roundRect(-9,3,18,17,7);ctx.fill();
+    // Coat stitching, buttons and a soft knitted collar.
+    ctx.strokeStyle="#d68d7c";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,6);ctx.lineTo(0,19);ctx.moveTo(-7,14);ctx.lineTo(-3,14);ctx.moveTo(3,14);ctx.lineTo(7,14);ctx.stroke();
+    ctx.fillStyle="#f0d6b8";[-1,5,11].forEach(y=>{ctx.beginPath();ctx.arc(0,y,1.15,0,Math.PI*2);ctx.fill()});
+    ctx.fillStyle="#e6c7a0";ctx.beginPath();ctx.moveTo(-5,2);ctx.lineTo(0,7);ctx.lineTo(5,2);ctx.lineTo(3,0);ctx.lineTo(-3,0);ctx.closePath();ctx.fill();
     ctx.strokeStyle="#e6c7a0";ctx.lineWidth=3;
     ctx.beginPath();
     ctx.moveTo(-8,7);ctx.lineTo(-11+armX,14+armY);
@@ -152,11 +167,14 @@
     ctx.lineTo(8,-2);ctx.quadraticCurveTo(5,4,3,1);
     ctx.lineTo(2,-5);ctx.quadraticCurveTo(-4,-1,-9,-3);
     ctx.closePath();ctx.fill();
-    // The small eye shifts to match the last horizontal or vertical facing.
+    // Fine hair strands and a tiny winter hair clip.
+    ctx.strokeStyle="#a9787d";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-6,-8);ctx.quadraticCurveTo(-8,-2,-6,1);ctx.moveTo(3,-10);ctx.quadraticCurveTo(8,-6,7,-1);ctx.stroke();
+    ctx.fillStyle="#e6c27e";ctx.beginPath();ctx.arc(6,-8,1.8,0,Math.PI*2);ctx.fill();
+    // The small eye shifts toward her companion when they stop together.
     ctx.fillStyle="#f3eee2";ctx.beginPath();
-    if(vertical&&player.faceY<0)ctx.arc(0,-7,1.2,0,Math.PI*2);
-    else if(vertical&&player.faceY>0)ctx.arc(0,-3,1,0,Math.PI*2);
-    else ctx.arc(player.face*3,-5,1.2,0,Math.PI*2);
+    if(vertical&&playerLookY<0)ctx.arc(0,-7,1.2,0,Math.PI*2);
+    else if(vertical&&playerLookY>0)ctx.arc(0,-3,1,0,Math.PI*2);
+    else ctx.arc(playerLookX*3,-5,1.2,0,Math.PI*2);
     ctx.fill();
     ctx.restore();
     // softly drifting snow in foreground

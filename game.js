@@ -30,6 +30,7 @@
   const boyfriend = {x:116,y:365,face:1,faceY:0,moving:false,walkPhase:0,moveX:0,moveY:0};
   const keys = new Set();
   let nearby = null, last = performance.now(), elapsed = 0;
+  let affectionUntil = 0, affectionLine = "аф ♥";
   const roads = [[70,275,900,275],[300,70,300,535],[590,60,590,540],[100,100,850,100],[120,490,870,490],[160,170,820,420],[170,420,800,150]];
   const buildings = [];
   for(let y=0;y<5;y++) for(let x=0;x<8;x++){
@@ -108,6 +109,15 @@
       ctx.bezierCurveTo(0,-7,0,-4,0,-4);ctx.bezierCurveTo(5,-13,15,-8,11,-1);
       ctx.bezierCurveTo(9,2,4,5,0,9);ctx.closePath();ctx.fill();
       ctx.restore();
+    }
+    if(elapsed<affectionUntil){
+      const bx=boyfriend.x,by=boyfriend.y-39;
+      ctx.save();ctx.font="bold 13px Georgia";ctx.textAlign="center";ctx.textBaseline="middle";
+      const bw=Math.max(54,ctx.measureText(affectionLine).width+22);
+      ctx.fillStyle="#fff2df";ctx.strokeStyle="#c58b75";ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.roundRect(bx-bw/2,by-15,bw,29,12);ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.moveTo(bx-4,by+13);ctx.lineTo(bx+2,by+21);ctx.lineTo(bx+7,by+13);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.fillStyle="#754d48";ctx.fillText(affectionLine,bx,by);ctx.restore();
     }
     // player marker: a soft ring keeps the heroine easy to find among the snowy streets
     ctx.save();ctx.translate(player.x,player.y);ctx.strokeStyle="#fff4dc";ctx.lineWidth=2;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(0,0,20+Math.sin(elapsed*3)*1.5,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore();
@@ -219,9 +229,10 @@
   function closeAlbum(){const p=document.getElementById("album-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")}
   function renderPlaces(){const root=document.getElementById("places-list");root.innerHTML="";locations.forEach((p,i)=>{const b=document.createElement("button");b.className="place-row";b.innerHTML='<span class="place-number">'+(saved.has(p.id)?"✓":String(i+1))+'</span><span><strong>'+p.name+'</strong><small>'+p.short+'</small></span>';b.onclick=()=>{player.x=p.x-38;player.y=p.y+36;document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true");nearby=p;openMemory(p)};root.appendChild(b)})}
   function interact(){if(nearby)openMemory(nearby)}
-  document.addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k))e.preventDefault();keys.add(k);if(k==="e"||k==="Enter")interact();if(k==="Escape"){closeDialog();document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true");closeAlbum()}});
+  function sayAffection(){affectionLine=affectionLine==="аф ♥"?"кис ♥":"аф ♥";affectionUntil=elapsed+2.2;}
+  document.addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k))e.preventDefault();keys.add(k);if(k==="e"||k==="Enter")interact();if(k==="q")sayAffection();if(k==="Escape"){closeDialog();document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true");closeAlbum()}});
   document.addEventListener("keyup",e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));
-  document.getElementById("interact").onclick=interact;document.getElementById("dialog-close").onclick=closeDialog;document.getElementById("map-toggle").onclick=()=>{closeAlbum();const p=document.getElementById("places-panel");p.classList.add("open");p.setAttribute("aria-hidden","false")};
+  document.getElementById("interact").onclick=interact;document.getElementById("affection-button").onclick=sayAffection;document.getElementById("dialog-close").onclick=closeDialog;document.getElementById("map-toggle").onclick=()=>{closeAlbum();const p=document.getElementById("places-panel");p.classList.add("open");p.setAttribute("aria-hidden","false")};
   document.getElementById("album-toggle").onclick=()=>{const p=document.getElementById("places-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true");const a=document.getElementById("album-panel");renderAlbum();a.classList.add("open");a.setAttribute("aria-hidden","false")};
   document.getElementById("close-album").onclick=closeAlbum;document.getElementById("close-panel").onclick=()=>{const p=document.getElementById("places-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")};
   document.getElementById("dialog").addEventListener("click",e=>{if(e.target.id==="dialog")closeDialog()});

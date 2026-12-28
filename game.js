@@ -278,8 +278,8 @@
     else{document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;}
     document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
     dialogReturnFocus=document.activeElement;const dialog=document.getElementById("dialog");const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};dialog.addEventListener("transitionend",focusClose,{once:true});dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");setTimeout(focusClose,260);
-    document.getElementById("dialog-done").textContent=saved.has(p.id)?"Закрыть":"Сохранить в альбом";
-    document.getElementById("dialog-done").onclick=()=>{if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
+    document.getElementById("dialog-done").textContent=p.id==="klyuchi"&&klyuchiMomentIndex<klyuchiMoments.length-1?"Закрыть главу":(saved.has(p.id)?"Закрыть":"Сохранить в альбом");
+    document.getElementById("dialog-done").onclick=()=>{if(p.id==="klyuchi"&&klyuchiMomentIndex<klyuchiMoments.length-1){closeDialog();return;}if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
   }
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
   function closeDialog(){const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}

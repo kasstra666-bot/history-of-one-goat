@@ -189,7 +189,7 @@ test("arrival at a selected place enables its memory interaction", async ({ page
   await expect(page.locator("#interact")).toContainText("Открыть воспоминание");
   await page.keyboard.press("e");
   await expect(page.locator("#dialog")).toHaveClass(/open/);
-  await expect(page.locator("#dialog-title")).toHaveText("Посёлок Ключи");
+  await expect(page.locator("#dialog-title")).toHaveText("Неожиданный приезд");
 });
 
 test("mobile directional control stops cleanly when the finger is released or cancelled", async ({ page, isMobile }) => {

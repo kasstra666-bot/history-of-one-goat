@@ -230,8 +230,29 @@
   function renderPlaces(){const root=document.getElementById("places-list");root.innerHTML="";locations.forEach((p,i)=>{const b=document.createElement("button");b.className="place-row";b.innerHTML='<span class="place-number">'+(saved.has(p.id)?"✓":String(i+1))+'</span><span><strong>'+p.name+'</strong><small>'+p.short+'</small></span>';b.onclick=()=>{player.x=p.x-38;player.y=p.y+36;document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true");nearby=p;openMemory(p)};root.appendChild(b)})}
   function interact(){if(nearby)openMemory(nearby)}
   function sayAffection(){affectionLine=affectionLine==="аф ♥"?"кис ♥":"аф ♥";affectionUntil=elapsed+2.2;}
-  document.addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k))e.preventDefault();keys.add(k);if(k==="e"||k==="Enter")interact();if(k==="q")sayAffection();if(k==="Escape"){closeDialog();document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true");closeAlbum()}});
-  document.addEventListener("keyup",e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));
+  // Keyboard input uses physical key codes so WASD works with any keyboard layout.
+  // Clear held keys when the tab loses focus to prevent characters getting stuck.
+  function movementKey(e){
+    const codeMap={KeyW:"w",KeyA:"a",KeyS:"s",KeyD:"d",ArrowUp:"ArrowUp",ArrowDown:"ArrowDown",ArrowLeft:"ArrowLeft",ArrowRight:"ArrowRight"};
+    return codeMap[e.code] || (e.key.length===1?e.key.toLowerCase():e.key);
+  }
+  window.addEventListener("keydown",e=>{
+    const k=movementKey(e);
+    if(["w","a","s","d","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(k))e.preventDefault();
+    keys.add(k);
+    if(e.repeat)return;
+    if(k==="e"||k==="Enter")interact();
+    if(k==="q")sayAffection();
+    if(k==="Escape"){
+      closeDialog();
+      document.getElementById("places-panel").classList.remove("open");
+      document.getElementById("places-panel").setAttribute("aria-hidden","true");
+      closeAlbum();
+    }
+  },{capture:true});
+  window.addEventListener("keyup",e=>keys.delete(movementKey(e)),{capture:true});
+  window.addEventListener("blur",()=>keys.clear());
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)keys.clear();});
   document.getElementById("interact").onclick=interact;document.getElementById("affection-button").onclick=sayAffection;document.getElementById("dialog-close").onclick=closeDialog;document.getElementById("map-toggle").onclick=()=>{closeAlbum();const p=document.getElementById("places-panel");p.classList.add("open");p.setAttribute("aria-hidden","false")};
   document.getElementById("album-toggle").onclick=()=>{const p=document.getElementById("places-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true");const a=document.getElementById("album-panel");renderAlbum();a.classList.add("open");a.setAttribute("aria-hidden","false")};
   document.getElementById("close-album").onclick=closeAlbum;document.getElementById("close-panel").onclick=()=>{const p=document.getElementById("places-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")};

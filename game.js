@@ -165,8 +165,10 @@
       player.y=Math.max(20,Math.min(H-20,player.y+dy/len*player.speed*dt));
       player.walkPhase+=dt*12;
       player.moveX=dx/len;player.moveY=dy/len;
-      if(dx)player.face=Math.sign(dx);
-      if(dy)player.faceY=Math.sign(dy);
+      // Keep a single clear facing direction; stale vertical/horizontal values
+      // used to make the heroine look sideways after turning.
+      if(Math.abs(dx)>Math.abs(dy)){player.face=Math.sign(dx);player.faceY=0;}
+      else if(dy){player.face=0;player.faceY=Math.sign(dy);}
     }else{player.walkPhase=0;player.moveX=0;player.moveY=0;}
     // Keep him behind the heroine's actual travel direction, with a calm idle offset.
     const travelLength=Math.hypot(dx,dy);
@@ -183,8 +185,9 @@
     if(boyfriend.moving){
       boyfriend.moveX=bdx/boyfriendDistance;boyfriend.moveY=bdy/boyfriendDistance;
       boyfriend.walkPhase+=dt*10;
-      if(Math.abs(bdx)>Math.abs(bdy))boyfriend.face=Math.sign(bdx);
-      else boyfriend.faceY=Math.sign(bdy);
+      // The companion's gaze follows his dominant direction of travel.
+      if(Math.abs(bdx)>Math.abs(bdy)){boyfriend.face=Math.sign(bdx);boyfriend.faceY=0;}
+      else if(bdy){boyfriend.face=0;boyfriend.faceY=Math.sign(bdy);}
     }else{boyfriend.walkPhase=0;boyfriend.moveX=0;boyfriend.moveY=0;}
     nearby=locations.map(p=>({p,d:Math.hypot(player.x-p.x,player.y-p.y)})).filter(o=>o.d<52).sort((a,b)=>a.d-b.d)[0]?.p||null;
     document.getElementById("interact").disabled=!nearby;

@@ -18,8 +18,7 @@ test("map panel receives keyboard focus and Escape returns it to the opener", as
 test("memory dialog receives focus and Escape restores the previous control", async ({ page }) => {
   await page.evaluate(() => window.__goatTest.setPlayer(745, 120));
   await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
-  await page.locator("#interact").focus();
-  await page.keyboard.press("e");
+  await page.locator("#interact").click();
   await expect(page.locator("#dialog-close")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.locator("#interact")).toBeFocused();

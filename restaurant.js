@@ -11,6 +11,7 @@
     entry: ["Место встречи", "Вы познакомились через сайт знакомств, а здесь состоялась ваша первая личная встреча. Другие подробности пока не добавляем без подтверждения."]
   };
   function open() {
+    document.getElementById("restaurant-save").textContent = "Сохранить воспоминание";
     scene.hidden = false;
     scene.setAttribute("aria-hidden", "false");
     document.querySelector(".game-shell").hidden = true;

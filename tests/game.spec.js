@@ -38,7 +38,16 @@ test("physical E key opens the first-meeting scene when nearby", async ({ page }
   await expect(page.locator(".game-shell")).toBeHidden();
 });
 
-test("restaurant hotspot, save, return and album flow work", async ({ page }) => {
+
+test("Q and E work when the browser reports Russian key labels without physical codes", async ({ page }) => {
+  await page.evaluate(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "й", bubbles: true })));
+  expect(await page.evaluate(() => window.__goatTest.affection())).toBe("кис ♥");
+  await page.evaluate(() => window.__goatTest.setPlayer(210, 210));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "japan");
+  await page.evaluate(() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "у", bubbles: true })));
+  await expect(page.locator("#restaurant-scene")).toBeVisible();
+});
+\ntest("restaurant hotspot, save, return and album flow work", async ({ page }) => {
   await page.evaluate(() => window.__goatTest.setPlayer(210, 210));
   await page.waitForFunction(() => window.__goatTest.nearby() === "japan");
   await page.keyboard.press("e");

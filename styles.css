@@ -40,3 +40,14 @@
 .game-shell[hidden]{display:none}
 
 .hotspot-af{left:50%;top:53%;transform:translateX(-50%);border-color:#e5b1a8;color:#ffe2d9;box-shadow:0 0 22px #e9a69b55}
+
+/* Memory album */
+.album-intro{margin:-8px 0 20px;color:#c0ccca;font:12px/1.65 system-ui,sans-serif}
+.album-list{display:grid;gap:10px}
+.album-card{display:block;width:100%;padding:15px;border:1px solid #d9b77c55;border-radius:13px;background:linear-gradient(135deg,#ffffff0d,#ffffff04);color:var(--cream);text-align:left;cursor:pointer;transition:border-color .18s,transform .18s}
+.album-card:hover,.album-card:focus-visible{border-color:#e6bd7a;transform:translateY(-1px);outline:none}
+.album-card strong{display:block;font-size:16px;font-weight:normal}
+.album-card small{display:block;margin-top:5px;color:var(--gold);font:10px system-ui,sans-serif;letter-spacing:.05em}
+.album-card span{display:block;margin-top:9px;color:#cbd4d0;font:12px/1.55 system-ui,sans-serif}
+.album-empty{padding:20px 15px;border:1px dashed #ffffff35;border-radius:12px;color:#c0ccca;font:13px/1.7 system-ui,sans-serif;text-align:center}
+@media(max-width:650px){.album-card{padding:13px}.album-card strong{font-size:15px}}

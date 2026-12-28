@@ -14,6 +14,7 @@
       <div class="brand"><span class="brand-mark">✦</span><div><strong>История одной козы</strong><small>❄ зимняя прогулка по большим воспоминаниям</small></div></div>
       <div class="top-actions">
         <button id="map-toggle" class="icon-button" aria-label="Открыть список мест" title="Места">⌖</button>
+        <button id="album-toggle" class="icon-button" aria-label="Открыть альбом воспоминаний" title="Альбом">♡</button>
         <button id="sound-toggle" class="icon-button" aria-label="Звук" title="Звук">♫</button>
       </div>
     </header>
@@ -59,6 +60,12 @@
     <div class="panel-head"><div><span class="eyebrow">ТВОЯ ЗИМНЯЯ КАРТА ВОСПОМИНАНИЙ</span><h2>Куда отправимся?</h2></div><button id="close-panel" class="icon-button" aria-label="Закрыть">×</button></div>
     <div id="places-list" class="places-list"></div>
     <p class="panel-note">Пока отмечены только места, которые уже удалось точно определить. Остальные добавим, когда восстановим их адреса.</p>
+  </section>
+  <section id="album-panel" class="side-panel album-panel" aria-hidden="true">
+    <div class="panel-head"><div><span class="eyebrow">ВАША ОБЩАЯ ИСТОРИЯ</span><h2>Альбом воспоминаний</h2></div><button id="close-album" class="icon-button" aria-label="Закрыть альбом">×</button></div>
+    <p class="album-intro">Здесь хранятся места и моменты, которые вы уже сохранили во время прогулки.</p>
+    <div id="album-list" class="album-list"></div>
+    <p id="album-empty" class="album-empty">Пока альбом пуст. Найдите на карте первое памятное место и сохраните воспоминание — оно появится здесь. ♥</p>
   </section>
   <div id="dialog" class="dialog-backdrop" aria-hidden="true">
     <article class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">

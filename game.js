@@ -11,7 +11,20 @@
     {id:"rink",name:"Ледовый дворец имени Ирины Родниной",short:"Каток после Нового года",x:490,y:440,lat:55.045953,lon:73.320452,detail:"После Нового года вы вместе ходили на каток в Ледовый дворец имени Ирины Родниной."},
     {id:"lenin",name:"Улица Ленина",short:"Прогулка и зеркала",x:390,y:160,lat:54.987150,lon:73.373270,detail:"Та самая прогулка по улице Ленина, во время которой вы не пропустили ни одного зеркала."}
   ];
-  const saved = new Set(JSON.parse(localStorage.getItem("goat-memories") || "[]"));
+  const STORAGE_KEY = "goat-memories";
+  function readSaved() {
+    try {
+      const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return new Set(Array.isArray(value) ? value.filter(id => typeof id === "string") : []);
+    } catch {
+      return new Set();
+    }
+  }
+  const saved = readSaved();
+  function persistSaved() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...saved])); }
+    catch { document.getElementById("progress-label").textContent = "Не удалось сохранить"; }
+  }
   const player = {x:150,y:330,r:13,speed:190,face:1};
   const keys = new Set();
   let nearby = null, last = performance.now(), elapsed = 0;
@@ -74,17 +87,36 @@
     document.getElementById("hint").textContent=nearby?"E — открыть воспоминание":"WASD / стрелки — идти · E — осмотреться";
   }
   function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;update(dt);draw();requestAnimationFrame(frame)}
-  function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;document.getElementById("dialog").classList.add("open");document.getElementById("dialog").setAttribute("aria-hidden","false");document.getElementById("dialog-done").textContent=saved.has(p.id)?"Закрыть":"Сохранить в альбом";document.getElementById("dialog-done").onclick=()=>{saved.add(p.id);localStorage.setItem("goat-memories",JSON.stringify([...saved]));closeDialog();renderPlaces();renderProgress()}}
-  document.addEventListener("goat:save-memory",()=>{saved.add("japan");localStorage.setItem("goat-memories",JSON.stringify([...saved]));renderPlaces();renderProgress()});
+  function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;document.getElementById("dialog").classList.add("open");document.getElementById("dialog").setAttribute("aria-hidden","false");document.getElementById("dialog-done").textContent=saved.has(p.id)?"Закрыть":"Сохранить в альбом";document.getElementById("dialog-done").onclick=()=>{saved.add(p.id);persistSaved();closeDialog();renderPlaces();renderProgress();renderAlbum()}}
+  document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
   function closeDialog(){document.getElementById("dialog").classList.remove("open");document.getElementById("dialog").setAttribute("aria-hidden","true")}
-  function renderProgress(){document.getElementById("progress-label").textContent=saved.size+" из "+locations.length;document.getElementById("progress-fill").style.width=(saved.size/locations.length*100)+"%"}
+  function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%"}
+  function renderAlbum(){
+    const root=document.getElementById("album-list"),empty=document.getElementById("album-empty");
+    if(!root||!empty)return;
+    root.replaceChildren();
+    const collected=locations.filter(p=>saved.has(p.id));
+    empty.hidden=collected.length>0;
+    collected.forEach(p=>{
+      const card=document.createElement("button");card.className="album-card";card.type="button";
+      const name=document.createElement("strong");name.textContent=p.name;
+      const meta=document.createElement("small");meta.textContent="СОХРАНЁННОЕ ВОСПОМИНАНИЕ";
+      const detail=document.createElement("span");detail.textContent=p.short;
+      card.append(name,meta,detail);
+      card.addEventListener("click",()=>{closeAlbum();openMemory(p)});
+      root.appendChild(card);
+    });
+  }
+  function closeAlbum(){const p=document.getElementById("album-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")}
   function renderPlaces(){const root=document.getElementById("places-list");root.innerHTML="";locations.forEach((p,i)=>{const b=document.createElement("button");b.className="place-row";b.innerHTML='<span class="place-number">'+(saved.has(p.id)?"✓":String(i+1))+'</span><span><strong>'+p.name+'</strong><small>'+p.short+'</small></span>';b.onclick=()=>{player.x=p.x-38;player.y=p.y+36;document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true");nearby=p;openMemory(p)};root.appendChild(b)})}
   function interact(){if(nearby)openMemory(nearby)}
-  document.addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k))e.preventDefault();keys.add(k);if(k==="e"||k==="Enter")interact();if(k==="Escape"){closeDialog();document.getElementById("places-panel").classList.remove("open")}});
+  document.addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k))e.preventDefault();keys.add(k);if(k==="e"||k==="Enter")interact();if(k==="Escape"){closeDialog();document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true");closeAlbum()}});
   document.addEventListener("keyup",e=>keys.delete(e.key.length===1?e.key.toLowerCase():e.key));
-  document.getElementById("interact").onclick=interact;document.getElementById("dialog-close").onclick=closeDialog;document.getElementById("map-toggle").onclick=()=>{const p=document.getElementById("places-panel");p.classList.add("open");p.setAttribute("aria-hidden","false")};document.getElementById("close-panel").onclick=()=>{const p=document.getElementById("places-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")};
+  document.getElementById("interact").onclick=interact;document.getElementById("dialog-close").onclick=closeDialog;document.getElementById("map-toggle").onclick=()=>{closeAlbum();const p=document.getElementById("places-panel");p.classList.add("open");p.setAttribute("aria-hidden","false")};
+  document.getElementById("album-toggle").onclick=()=>{const p=document.getElementById("places-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true");const a=document.getElementById("album-panel");renderAlbum();a.classList.add("open");a.setAttribute("aria-hidden","false")};
+  document.getElementById("close-album").onclick=closeAlbum;document.getElementById("close-panel").onclick=()=>{const p=document.getElementById("places-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")};
   document.getElementById("dialog").addEventListener("click",e=>{if(e.target.id==="dialog")closeDialog()});
   document.querySelectorAll("[data-dir]").forEach(b=>{const map={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"};const k=map[b.dataset.dir];b.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(k);b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys.delete(k)))});
   document.getElementById("sound-toggle").onclick=()=>{document.getElementById("sound-toggle").textContent="♪";document.getElementById("sound-toggle").title="Звуковое сопровождение пока не подключено"};
-  renderPlaces();renderProgress();requestAnimationFrame(frame);
+  renderPlaces();renderProgress();renderAlbum();requestAnimationFrame(frame);
 })();

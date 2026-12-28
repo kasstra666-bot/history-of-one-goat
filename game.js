@@ -66,8 +66,15 @@
     // festive lights over the central street
     ctx.strokeStyle="#5d5149";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(55,70);ctx.quadraticCurveTo(470,145,905,65);ctx.stroke();
     const bulbs=["#e7b96d","#d77f78","#d9e6d7","#9ebbc5"];for(let i=0;i<23;i++){const x=65+i*37,y=75+Math.sin(i/22*Math.PI)*55;ctx.fillStyle=bulbs[i%4];ctx.shadowColor=bulbs[i%4];ctx.shadowBlur=10;ctx.beginPath();ctx.arc(x,y,3.2,0,Math.PI*2);ctx.fill()}ctx.shadowBlur=0;
+    // subtle map labels make the illustrated city feel like a readable game map
+    ctx.save();ctx.textAlign="left";ctx.fillStyle="#40585a";ctx.font="bold 10px system-ui";ctx.globalAlpha=.55;
+    ctx.fillText("ГОРОДСКАЯ ПРОГУЛКА",48,48);
+    ctx.font="9px system-ui";ctx.fillText("ПАМЯТНЫЕ МЕСТА",48,62);
+    ctx.globalAlpha=1;ctx.restore();
     // location markers
-    locations.forEach((p,i)=>{const active=nearby===p;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle="#34464a55";ctx.beginPath();ctx.ellipse(0,12,20,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=saved.has(p.id)?"#d9bd84":"#bd806c";ctx.beginPath();ctx.arc(0,0,active?13:10,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#fff8e8";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#263438";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(saved.has(p.id)?"✓":String(i+1),0,0);ctx.restore();if(active){ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillStyle="#34474b";ctx.fillText(p.name,p.x,p.y-24)}});
+    locations.forEach((p,i)=>{const active=nearby===p;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle="#34464a55";ctx.beginPath();ctx.ellipse(0,12,20,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=saved.has(p.id)?"#d9bd84":"#bd806c";ctx.shadowColor=saved.has(p.id)?"#f2d9a2":"#f2b69a";ctx.shadowBlur=active?18:7;ctx.beginPath();ctx.arc(0,0,active?13:10,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#fff8e8";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#263438";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(saved.has(p.id)?"✓":String(i+1),0,0);ctx.restore();if(active){ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillStyle="#34474b";ctx.fillText(p.name,p.x,p.y-24)}});
+    // player marker: a soft ring keeps the heroine easy to find among the snowy streets
+    ctx.save();ctx.translate(player.x,player.y);ctx.strokeStyle="#fff4dc";ctx.lineWidth=2;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(0,0,20+Math.sin(elapsed*3)*1.5,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore();
     // heroine placeholder: temporary original silhouette, not a photo likeness
     ctx.save();ctx.translate(player.x,player.y);ctx.fillStyle="#35474b55";ctx.beginPath();ctx.ellipse(0,15,13,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#e6c7a0";ctx.beginPath();ctx.arc(0,-3,8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#7c5361";ctx.beginPath();ctx.arc(0,-7,9,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle="#a94f4b";ctx.beginPath();ctx.roundRect(-9,4,18,17,7);ctx.fill();ctx.fillStyle="#f3eee2";ctx.beginPath();ctx.arc(0,-3,2,0,Math.PI*2);ctx.fill();ctx.restore();
     // softly drifting snow in foreground

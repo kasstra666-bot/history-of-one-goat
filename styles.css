@@ -51,3 +51,14 @@
 .album-card span{display:block;margin-top:9px;color:#cbd4d0;font:12px/1.55 system-ui,sans-serif}
 .album-empty{padding:20px 15px;border:1px dashed #ffffff35;border-radius:12px;color:#c0ccca;font:13px/1.7 system-ui,sans-serif;text-align:center}
 @media(max-width:650px){.album-card{padding:13px}.album-card strong{font-size:15px}}
+
+/* Map key and visual hierarchy */
+.map-guide{position:absolute;z-index:2;top:62px;right:17px;display:grid;gap:7px;min-width:178px;padding:10px 12px;border:1px solid #ffffff42;border-radius:12px;background:#17272dc9;color:#edf0e9;backdrop-filter:blur(8px);box-shadow:0 5px 20px #10212b35;font:10px/1.2 system-ui,sans-serif}
+.map-guide-title{color:#e6bd7a;font-size:9px;letter-spacing:.13em}
+.map-guide-row{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.map-guide-row small{margin-left:auto;color:#b7c4c2;font-size:8px}
+.guide-dot{display:inline-grid;place-items:center;width:11px;height:11px;border:1px solid #fff;border-radius:50%;font:8px system-ui,sans-serif;font-style:normal}
+.guide-player{background:#a94f4b;border-color:#f4dfc6}
+.guide-new{background:#bd806c}
+.guide-saved{background:#d9bd84;color:#263438;border-color:#fff}
+@media(max-width:650px){.map-guide{top:50px;right:9px;min-width:0;padding:7px 9px;gap:5px;font-size:9px}.map-guide-title{font-size:8px}.map-guide-row small{font-size:7px}}

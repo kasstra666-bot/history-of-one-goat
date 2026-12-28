@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#111923">
+  <meta name="description" content="История одной козы — личная история, рассказанная через прогулку по памятным местам Омска.">
+  <title>История одной козы</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>История одной козы</strong><small>маленькое путешествие по большим воспоминаниям</small></div></div>
+      <div class="top-actions">
+        <button id="map-toggle" class="icon-button" aria-label="Открыть список мест" title="Места">⌖</button>
+        <button id="sound-toggle" class="icon-button" aria-label="Звук" title="Звук">♫</button>
+      </div>
+    </header>
+    <section class="scene-wrap" aria-label="Игровая сцена">
+      <canvas id="game" width="960" height="600" aria-label="Карта города. Перемещайтесь стрелками или WASD."></canvas>
+      <div class="scene-vignette"></div>
+      <div class="location-chip"><span class="live-dot"></span><span id="current-location">Омск · прогулка начинается</span></div>
+      <div class="hint-chip" id="hint">WASD / стрелки — идти · E — осмотреться</div>
+      <div class="mobile-controls" aria-label="Мобильное управление">
+        <button data-dir="up" aria-label="Вверх">▲</button>
+        <div><button data-dir="left" aria-label="Влево">◀</button><button data-dir="down" aria-label="Вниз">▼</button><button data-dir="right" aria-label="Вправо">▶</button></div>
+      </div>
+      <button id="interact" class="interact-button">Осмотреть место <span>↵</span></button>
+    </section>
+    <footer class="bottom-bar">
+      <div class="progress-block"><div class="progress-copy"><span>СОХРАНЁННЫЕ ВОСПОМИНАНИЯ</span><b id="progress-label">0 из 6</b></div><div class="progress-track"><i id="progress-fill"></i></div></div>
+      <p>Исследуй знакомые места. Истории будут открываться постепенно.</p>
+    </footer>
+  </main>
+  <section id="places-panel" class="side-panel" aria-hidden="true">
+    <div class="panel-head"><div><span class="eyebrow">ТВОЯ КАРТА ВОСПОМИНАНИЙ</span><h2>Куда отправимся?</h2></div><button id="close-panel" class="icon-button" aria-label="Закрыть">×</button></div>
+    <div id="places-list" class="places-list"></div>
+    <p class="panel-note">Пока отмечены только места, которые уже удалось точно определить. Остальные добавим, когда восстановим их адреса.</p>
+  </section>
+  <div id="dialog" class="dialog-backdrop" aria-hidden="true">
+    <article class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <button id="dialog-close" class="dialog-close" aria-label="Закрыть">×</button>
+      <span class="eyebrow" id="dialog-kicker">ВОСПОМИНАНИЕ</span>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <div class="dialog-actions"><button id="dialog-done" class="primary-button">Сохранить в альбом</button></div>
+    </article>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -27,7 +27,7 @@
   }
   const player = {x:150,y:330,r:13,speed:190,face:1,faceY:0,moving:false,walkPhase:0,moveX:0,moveY:0};
   // Her boyfriend is a real companion on the walk: he follows with a gentle delay.
-  const boyfriend = {x:116,y:365,face:1,faceY:0,moving:false,walkPhase:0};
+  const boyfriend = {x:116,y:365,face:1,faceY:0,moving:false,walkPhase:0,moveX:0,moveY:0};
   const keys = new Set();
   let nearby = null, last = performance.now(), elapsed = 0;
   const roads = [[70,275,900,275],[300,70,300,535],[590,60,590,540],[100,100,850,100],[120,490,870,490],[160,170,820,420],[170,420,800,150]];
@@ -79,11 +79,13 @@
     ctx.save();
     const companionStride=boyfriend.moving?Math.sin(boyfriend.walkPhase)*2.8:0;
     const companionBob=boyfriend.moving?Math.abs(Math.sin(boyfriend.walkPhase))*1.5:0;
+    const companionStepX=Math.abs(boyfriend.moveY)>Math.abs(boyfriend.moveX)?companionStride*.3:companionStride;
+    const companionStepY=Math.abs(boyfriend.moveY)>Math.abs(boyfriend.moveX)?companionStride:companionStride*.3;
     ctx.translate(boyfriend.x,boyfriend.y-companionBob);
     ctx.fillStyle="#35474b55";ctx.beginPath();ctx.ellipse(0,15+companionBob,13,5,0,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle="#303d48";ctx.lineWidth=4;ctx.lineCap="round";
-    ctx.beginPath();ctx.moveTo(-4,16);ctx.lineTo(-5-companionStride,23);ctx.moveTo(4,16);ctx.lineTo(5+companionStride,23);ctx.stroke();
-    ctx.fillStyle="#d9e0df";ctx.beginPath();ctx.ellipse(-5-companionStride,24,4,2.5,0,0,Math.PI*2);ctx.ellipse(5+companionStride,24,4,2.5,0,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.moveTo(-4,16);ctx.lineTo(-5-companionStepX,23+companionStepY*.35);ctx.moveTo(4,16);ctx.lineTo(5+companionStepX,23-companionStepY*.35);ctx.stroke();
+    ctx.fillStyle="#d9e0df";ctx.beginPath();ctx.ellipse(-5-companionStepX,24+companionStepY*.35,4,2.5,0,0,Math.PI*2);ctx.ellipse(5+companionStepX,24-companionStepY*.35,4,2.5,0,0,Math.PI*2);ctx.fill();
     ctx.fillStyle="#496b78";ctx.beginPath();ctx.roundRect(-10,2,20,19,7);ctx.fill();
     // A warm knitted scarf makes the companion's winter outfit more distinctive.
     ctx.fillStyle="#c77e69";ctx.beginPath();ctx.roundRect(-8,1,16,5,2);ctx.fill();ctx.fillRect(4,3,4,9);
@@ -96,6 +98,17 @@
     else ctx.arc(boyfriend.face*3,-6,1.1,0,Math.PI*2);
     ctx.fill();
     ctx.restore();
+    // A tiny shared-heart detail appears only when the couple pauses together.
+    if(!player.moving&&!boyfriend.moving&&Math.hypot(player.x-boyfriend.x,player.y-boyfriend.y)<62){
+      const hx=(player.x+boyfriend.x)/2,hy=(player.y+boyfriend.y)/2-31;
+      const pulse=1+Math.sin(elapsed*3.2)*.09;
+      ctx.save();ctx.translate(hx,hy);ctx.scale(pulse,pulse);
+      ctx.fillStyle="#c77e79";ctx.globalAlpha=.88;ctx.beginPath();
+      ctx.moveTo(0,5);ctx.bezierCurveTo(-15,-3,-10,-13,-3,-9);
+      ctx.bezierCurveTo(0,-7,0,-4,0,-4);ctx.bezierCurveTo(5,-13,15,-8,11,-1);
+      ctx.bezierCurveTo(9,2,4,5,0,9);ctx.closePath();ctx.fill();
+      ctx.restore();
+    }
     // player marker: a soft ring keeps the heroine easy to find among the snowy streets
     ctx.save();ctx.translate(player.x,player.y);ctx.strokeStyle="#fff4dc";ctx.lineWidth=2;ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(0,0,20+Math.sin(elapsed*3)*1.5,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore();
     // heroine placeholder with a small walk cycle; still an original silhouette, not a photo likeness
@@ -165,9 +178,14 @@
     boyfriend.x+=(followX-boyfriend.x)*Math.min(1,dt*3.2);
     boyfriend.y+=(followY-boyfriend.y)*Math.min(1,dt*3.2);
     const bdx=boyfriend.x-oldBX,bdy=boyfriend.y-oldBY;
-    boyfriend.moving=Math.hypot(bdx,bdy)>.35;
-    if(boyfriend.moving){boyfriend.walkPhase+=dt*10;if(Math.abs(bdx)>Math.abs(bdy))boyfriend.face=Math.sign(bdx);else boyfriend.faceY=Math.sign(bdy);}
-    else boyfriend.walkPhase=0;
+    const boyfriendDistance=Math.hypot(bdx,bdy);
+    boyfriend.moving=boyfriendDistance>.35;
+    if(boyfriend.moving){
+      boyfriend.moveX=bdx/boyfriendDistance;boyfriend.moveY=bdy/boyfriendDistance;
+      boyfriend.walkPhase+=dt*10;
+      if(Math.abs(bdx)>Math.abs(bdy))boyfriend.face=Math.sign(bdx);
+      else boyfriend.faceY=Math.sign(bdy);
+    }else{boyfriend.walkPhase=0;boyfriend.moveX=0;boyfriend.moveY=0;}
     nearby=locations.map(p=>({p,d:Math.hypot(player.x-p.x,player.y-p.y)})).filter(o=>o.d<52).sort((a,b)=>a.d-b.d)[0]?.p||null;
     document.getElementById("interact").disabled=!nearby;
     document.getElementById("interact").style.opacity=nearby?1:.65;

@@ -268,7 +268,9 @@
     });
   }
   function closeAlbum(){const p=document.getElementById("album-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")}
-  function renderPlaces(){const root=document.getElementById("places-list");root.innerHTML="";locations.forEach((p,i)=>{const b=document.createElement("button");b.className="place-row";b.innerHTML='<span class="place-number">'+(saved.has(p.id)?"✓":String(i+1))+'</span><span><strong>'+p.name+'</strong><small>'+p.short+'</small><small class="place-route-label">Проложить прогулку →</small></span>';b.onclick=()=>{destination=p;arrivalName=null;routeRemaining=Math.hypot(player.x-p.x,player.y-p.y);document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true")};root.appendChild(b)})}
+  function chooseDestination(p){if(!p)return;destination=p;arrivalName=null;routeRemaining=Math.hypot(player.x-p.x,player.y-p.y);document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true");}
+  function renderPlaces(){const root=document.getElementById("places-list");root.innerHTML="";locations.forEach((p,i)=>{const b=document.createElement("button");b.className="place-row";b.innerHTML='<span class="place-number">'+(saved.has(p.id)?"✓":String(i+1))+'</span><span><strong>'+p.name+'</strong><small>'+p.short+'</small><small class="place-route-label">Проложить прогулку →</small></span>';b.onclick=()=>chooseDestination(p);root.appendChild(b)})}
+  canvas.addEventListener("click",event=>{const rect=canvas.getBoundingClientRect();const x=(event.clientX-rect.left)*W/rect.width;const y=(event.clientY-rect.top)*H/rect.height;const marker=locations.map(p=>({p,d:Math.hypot(x-p.x,y-p.y)})).filter(item=>item.d<28).sort((a,b)=>a.d-b.d)[0];if(marker)chooseDestination(marker.p);});
   function interact(){if(nearby)openMemory(nearby)}
   function sayAffection(){affectionLine=affectionLine==="аф ♥"?"кис ♥":"аф ♥";affectionUntil=elapsed+2.2;}
   // Keyboard input uses physical key codes so WASD works with any keyboard layout.
@@ -310,6 +312,7 @@
       companion:()=>({x:boyfriend.x,y:boyfriend.y}),
       setPlayer:(x,y)=>{destination=null;player.x=Math.max(20,Math.min(W-20,x));player.y=Math.max(20,Math.min(H-20,y));},
       destination:()=>destination?.id||null,
+      chooseDestination:id=>chooseDestination(locations.find(p=>p.id===id)),
       routeRemaining:()=>routeRemaining,
       arrival:()=>arrivalName,
       affection:()=>affectionLine,

@@ -95,6 +95,20 @@ test("choosing a place starts a walk instead of teleporting into its memory", as
   await page.keyboard.up("a");
 });
 
+test("clicking a map marker starts a walk to that place", async ({ page }) => {
+  const marker = await page.evaluate(() => {
+    const rect = document.querySelector("#game").getBoundingClientRect();
+    return { x: rect.left + 710 / 960 * rect.width, y: rect.top + 390 / 600 * rect.height };
+  });
+  await page.mouse.click(marker.x, marker.y);
+  expect(await page.evaluate(() => window.__goatTest.destination())).toBe("arena");
+  const before = await page.evaluate(() => window.__goatTest.player());
+  await page.waitForTimeout(260);
+  const after = await page.evaluate(() => window.__goatTest.player());
+  expect(after.x).toBeGreaterThan(before.x + 10);
+  expect(after.y).toBeGreaterThan(before.y + 5);
+});
+
 test("arrival at a selected place enables its memory interaction", async ({ page }) => {
   await page.evaluate(() => window.__goatTest.setPlayer(675, 190));
   await page.locator("#map-toggle").click();

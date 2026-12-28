@@ -12,7 +12,10 @@
     {id:"arena",name:"G-Drive Арена",short:"«Щелкунчик» на льду",x:710,y:390,lat:55.009091,lon:73.297610,detail:"Вы вместе ходили на ледовый спектакль «Щелкунчик» в G-Drive Арене."},
     {id:"dk",name:"ДК в посёлке Ключи",short:"Новогодняя ёлка",x:825,y:190,lat:55.155817,lon:73.215656,detail:"Воспоминание о новогодней ёлке в Доме культуры посёлка Ключи."},
     {id:"rink",name:"Ледовый дворец имени Ирины Родниной",short:"Каток после Нового года",x:490,y:440,lat:55.045953,lon:73.320452,detail:"После Нового года вы вместе ходили на каток в Ледовый дворец имени Ирины Родниной."},
-    {id:"lenin",name:"Улица Ленина",short:"Ваше лето · концерты · зеркала",x:390,y:160,lat:54.987150,lon:73.373270,detail:"Не один отдельный эпизод, а целое лето частых прогулок: концерты, фестивали, фотографии у зеркал, танцы, песни, шутки и смех."}
+    {id:"lenin",name:"Улица Ленина",short:"Ваше лето · концерты · зеркала",x:390,y:160,lat:54.987150,lon:73.373270,detail:"Не один отдельный эпизод, а целое лето частых прогулок: концерты, фестивали, фотографии у зеркал, танцы, песни, шутки и смех."},
+    {id:"iris",name:"Youreyes · фотографии радужек",short:"Два кулона и две фотографии",x:145,y:445,detail:"Сюрприз ради её давнего желания: вы сфотографировали радужки, получили два кулона и две фотографии."},
+    {id:"studio",name:"Фотостудия",short:"Кольцо · свет · камера · TikTok",x:285,y:520,detail:"В этот день ты подарил ей желанное кольцо, а затем вы сами устроили весёлую фотосессию."},
+    {id:"home",name:"Наше уютное гнёздышко",short:"Обычная жизнь, в которой было хорошо",x:855,y:500,detail:"Ваша однокомнатная квартира — место совместной жизни, смеха, примирений, акварели, готовки и праздников."}
   ];
   const STORAGE_KEY = "goat-memories";
   function readSaved() {
@@ -276,10 +279,28 @@
     {title:"Ни одного зеркала",caption:"Её любимые фотографии",text:"Она безумно любит фотографироваться напротив зеркал, и вы не пропустили ни одного зеркала во время своих прогулок.",moment:"lenin-mirrors"},
     {title:"Танцы, песни и смех",caption:"Лето, в котором было легко и весело",text:"Вы танцевали, смеялись, шутили, пели и просто классно проводили время вместе.",moment:"lenin-joy"}
   ];
-  let klyuchiMomentIndex=0,arenaMomentIndex=0,dkMomentIndex=0,rinkMomentIndex=0,leninMomentIndex=0,activeStoryId=null;
+  const irisMoments=[
+    {title:"Сюрприз для неё",caption:"Ты привёл её туда, где исполнялось её желание",text:"Она очень хотела фотографии своих радужек. Ты решил сделать ей сюрприз и привёл её в Youreyes, хотя она обычно не любит сюрпризы.",moment:"iris-surprise"},
+    {title:"Две пары глаз",caption:"Вы вместе фотографируете радужки",text:"Вы отфотографировали глаза, а затем для вас изготовили два кулона и выдали две фотографии.",moment:"iris-session"},
+    {title:"Она была безумно рада",caption:"Два кулона и две фотографии на память",text:"Она была безумно рада этому сюрпризу. У вас остались два кулона и две фотографии — памятный результат этого дня.",moment:"iris-gift"}
+  ];
+  const studioMoments=[
+    {title:"Кольцо, которого она ждала",caption:"Подарок до начала съёмки",text:"В этот день, ещё до фотосъёмки, ты подарил ей кольцо, которое она очень хотела получить именно от тебя.",moment:"studio-ring"},
+    {title:"Сами себе фотографы",caption:"Свет, камера и поиск ракурса",text:"Вы пришли в фотостудию, потому что у вас было мало совместных фотографий. Сами выставляли свет, настраивали камеру и подбирали ракурсы.",moment:"studio-setup"},
+    {title:"Смех между кадрами",caption:"Шутки, TikTok и весёлый день",text:"Вы много шутили и смеялись, снимали TikTok и классно проводили время вместе.",moment:"studio-fun"}
+  ];
+  const homeMoments=[
+    {title:"Наше уютное гнёздышко",caption:"Одна комната — целый общий мир",text:"У вас была однокомнатная квартира. Ремонт был не идеальным, но квартира была хорошей — потому что это было ваше место.",moment:"home-nest"},
+    {title:"Акварельные шалости",caption:"Красили друг друга и дурачились",text:"Вы вместе занимались всякой ерундой, красили друг друга акварелью, смеялись и радовались.",moment:"home-watercolor"},
+    {title:"Обычная жизнь вдвоём",caption:"Готовка, уборка, ссоры и примирения",text:"Вы готовили, убирались, иногда ругались, потом мирились, смеялись и поддерживали друг друга. В вашей общей жизни было всякое.",moment:"home-everyday"},
+    {title:"Праздники и тихое счастье",caption:"Вместе было хорошо",text:"Вы отмечали праздники, радовались, иногда грустили и просто жили рядом. Эта квартира стала вашим уютным гнёздышком — не из-за ремонта, а потому что вы были там вместе.",moment:"home-holidays"}
+  ];
+  const storyCollections={klyuchi:klyuchiMoments,arena:arenaMoments,dk:dkMoments,rink:rinkMoments,lenin:leninMoments,iris:irisMoments,studio:studioMoments,home:homeMoments};
+  const storyIndices={klyuchi:0,arena:0,dk:0,rink:0,lenin:0,iris:0,studio:0,home:0};
+  let activeStoryId=null;
   function renderStoryMoment(){
-    const moments=activeStoryId==="arena"?arenaMoments:(activeStoryId==="dk"?dkMoments:(activeStoryId==="rink"?rinkMoments:(activeStoryId==="lenin"?leninMoments:klyuchiMoments)));
-    const index=activeStoryId==="arena"?arenaMomentIndex:(activeStoryId==="dk"?dkMomentIndex:(activeStoryId==="rink"?rinkMomentIndex:(activeStoryId==="lenin"?leninMomentIndex:klyuchiMomentIndex)));
+    const moments=storyCollections[activeStoryId];
+    const index=storyIndices[activeStoryId];
     const moment=moments[index];
     document.getElementById("dialog-title").textContent=moment.title;
     document.getElementById("dialog-text").textContent=moment.text;
@@ -290,27 +311,24 @@
     document.getElementById("dialog-done").textContent=index===moments.length-1?(saved.has(activeStoryId)?"Закрыть":"Сохранить в альбом"):"Закрыть главу";
   }
   document.getElementById("dialog-next").addEventListener("click",()=>{
-    if(activeStoryId==="arena"&&arenaMomentIndex<arenaMoments.length-1){arenaMomentIndex++;renderStoryMoment();}
-    else if(activeStoryId==="dk"&&dkMomentIndex<dkMoments.length-1){dkMomentIndex++;renderStoryMoment();}
-    else if(activeStoryId==="klyuchi"&&klyuchiMomentIndex<klyuchiMoments.length-1){klyuchiMomentIndex++;renderStoryMoment();}
-    else if(activeStoryId==="rink"&&rinkMomentIndex<rinkMoments.length-1){rinkMomentIndex++;renderStoryMoment();}
-    else if(activeStoryId==="lenin"&&leninMomentIndex<leninMoments.length-1){leninMomentIndex++;renderStoryMoment();}
+    const moments=storyCollections[activeStoryId];
+    if(moments&&storyIndices[activeStoryId]<moments.length-1){storyIndices[activeStoryId]++;renderStoryMoment();}
   });
   function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}
-    const sceneCaptions={klyuchi:"Вторая встреча · посёлок Ключи",arena:"Ледовый спектакль «Щелкунчик»",dk:"Новогодняя ёлка · ДК в Ключах",rink:"Каток · Ледовый дворец имени Ирины Родниной",lenin:"Прогулка и зеркала · улица Ленина"};
+    const sceneCaptions={klyuchi:"Вторая встреча · посёлок Ключи",arena:"Ледовый спектакль «Щелкунчик»",dk:"Новогодняя ёлка · ДК в Ключах",rink:"Каток · Ледовый дворец имени Ирины Родниной",lenin:"Прогулка и зеркала · улица Ленина",iris:"Сюрприз · фотографии радужек",studio:"Кольцо и совместная фотосессия",home:"Ваш общий дом · уютное гнёздышко"};
     const art=document.getElementById("dialog-art");
     art.dataset.scene=p.id;
     art.dataset.moment="";
     document.getElementById("dialog-art-caption").textContent=sceneCaptions[p.id]||"Фрагмент вашей истории";
     const step=document.getElementById("dialog-step"),next=document.getElementById("dialog-next");
-    if(p.id==="klyuchi"||p.id==="arena"||p.id==="dk"||p.id==="rink"||p.id==="lenin"){activeStoryId=p.id;klyuchiMomentIndex=0;arenaMomentIndex=0;dkMomentIndex=0;rinkMomentIndex=0;leninMomentIndex=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
+    if(storyCollections[p.id]){activeStoryId=p.id;storyIndices[p.id]=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
     else{activeStoryId=null;document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;}
     document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
     dialogReturnFocus=document.activeElement;const dialog=document.getElementById("dialog");const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};dialog.addEventListener("transitionend",focusClose,{once:true});dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");setTimeout(focusClose,260);
-    const storyMoments=p.id==="arena"?arenaMoments:(p.id==="dk"?dkMoments:(p.id==="rink"?rinkMoments:(p.id==="lenin"?leninMoments:(p.id==="klyuchi"?klyuchiMoments:null))));
-    const storyIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:(p.id==="rink"?rinkMomentIndex:(p.id==="lenin"?leninMomentIndex:klyuchiMomentIndex)));
+    const storyMoments=storyCollections[p.id]||null;
+    const storyIndex=storyMoments?storyIndices[p.id]:0;
     document.getElementById("dialog-done").textContent=storyMoments&&storyIndex<storyMoments.length-1?"Закрыть главу":(saved.has(p.id)?"Закрыть":"Сохранить в альбом");
-    document.getElementById("dialog-done").onclick=()=>{const currentIndex=p.id==="arena"?arenaMomentIndex:(p.id==="dk"?dkMomentIndex:(p.id==="rink"?rinkMomentIndex:(p.id==="lenin"?leninMomentIndex:klyuchiMomentIndex)));if(storyMoments&&currentIndex<storyMoments.length-1){closeDialog();return;}if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
+    document.getElementById("dialog-done").onclick=()=>{const currentIndex=storyMoments?storyIndices[p.id]:0;if(storyMoments&&currentIndex<storyMoments.length-1){closeDialog();return;}if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
   }
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
   function closeDialog(){const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}

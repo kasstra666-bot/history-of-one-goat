@@ -358,3 +358,58 @@ test("the Lenin summer memory is not saved before its final montage moment", asy
   await page.locator("#dialog-done").click();
   expect(await page.evaluate(() => window.__goatTest.saved())).not.toContain("lenin");
 });
+
+
+test("the iris surprise preserves the two pendants, two photos and her happiness", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(145, 445));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "iris");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog-title")).toHaveText("Сюрприз для неё");
+  await expect(page.locator("#dialog-text")).toContainText("не любит сюрпризы");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Две пары глаз");
+  await expect(page.locator("#dialog-text")).toContainText("два кулона");
+  await expect(page.locator("#dialog-text")).toContainText("две фотографии");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Она была безумно рада");
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "iris-gift");
+  await page.locator("#dialog-done").click();
+  expect(await page.evaluate(() => window.__goatTest.saved())).toContain("iris");
+});
+
+test("the photo studio chapter gives the ring before the playful DIY photoshoot", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(285, 520));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "studio");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog-title")).toHaveText("Кольцо, которого она ждала");
+  await expect(page.locator("#dialog-text")).toContainText("до фотосъёмки");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Сами себе фотографы");
+  await expect(page.locator("#dialog-text")).toContainText("сами выставляли свет");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Смех между кадрами");
+  await expect(page.locator("#dialog-text")).toContainText("снимали TikTok");
+  await page.locator("#dialog-done").click();
+  expect(await page.evaluate(() => window.__goatTest.saved())).toContain("studio");
+});
+
+test("the home chapter treats the apartment as a shared lived-in nest, not a luxury interior", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(855, 500));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "home");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog-title")).toHaveText("Наше уютное гнёздышко");
+  await expect(page.locator("#dialog-text")).toContainText("однокомнатная квартира");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Акварельные шалости");
+  await expect(page.locator("#dialog-text")).toContainText("акварелью");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Обычная жизнь вдвоём");
+  await expect(page.locator("#dialog-text")).toContainText("ругались");
+  await expect(page.locator("#dialog-text")).toContainText("мирились");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Праздники и тихое счастье");
+  await expect(page.locator("#dialog-text")).toContainText("было хорошо");
+  await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "home-holidays");
+  await page.locator("#dialog-done").click();
+  expect(await page.evaluate(() => window.__goatTest.saved())).toContain("home");
+});

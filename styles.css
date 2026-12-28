@@ -165,3 +165,38 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 .dialog-art[data-moment="lenin-joy"] .art-sky{background:linear-gradient(115deg,#ffffff18,transparent 45%),radial-gradient(ellipse at 50% 34%,#f5dfb055,transparent 48%)}
 .dialog-art[data-moment="lenin-joy"] .art-landmark{width:64%;height:30px;bottom:25px;border:0;border-radius:50%;background:#d5ae7a;box-shadow:0 0 25px #f2d39a77}
 .dialog-art[data-moment="lenin-joy"] .art-detail{width:5px;height:62px;bottom:58px;background:#f2d39a;box-shadow:-78px -4px 0 #dca29a,78px 4px 0 #e7d6a7,0 0 24px #f2d39a}
+
+
+/* Iris keepsake: two portraits, two pendants, and the joy of a thoughtful surprise. */
+.dialog-art[data-moment="iris-surprise"]{background:radial-gradient(ellipse at 50% 24%,#f2d7bd 0%,#a4b9b5 48%,#526e78 100%)}
+.dialog-art[data-moment="iris-surprise"] .art-landmark{width:46%;height:92px;bottom:24px;border:7px solid #d7c7a7;border-radius:10px;background:linear-gradient(90deg,#243c49,#d8e2d8 48%,#243c49);box-shadow:0 0 35px #d9c8a777}
+.dialog-art[data-moment="iris-surprise"] .art-detail{width:8px;height:8px;bottom:74px;border-radius:50%;background:#6f8e9b;box-shadow:-26px 0 0 #9a7890,26px 0 0 #9a7890,0 0 24px #e8d4bc}
+.dialog-art[data-moment="iris-session"]{background:radial-gradient(ellipse at 50% 20%,#f4e6d0,transparent 44%),linear-gradient(180deg,#526c78,#aab9b0 72%,#4c5960)}
+.dialog-art[data-moment="iris-session"] .art-landmark{width:54%;height:110px;bottom:20px;border:8px solid #e4d7bd;border-radius:50%;background:linear-gradient(90deg,#4d6c7a,#dbe6df 50%,#4d6c7a)}
+.dialog-art[data-moment="iris-session"] .art-detail{width:10px;height:10px;bottom:72px;border-radius:50%;background:#819bb0;box-shadow:-42px 0 0 #9a8197,42px 0 0 #9a8197,0 0 22px #e8dfce}
+.dialog-art[data-moment="iris-gift"]{background:radial-gradient(ellipse at 50% 38%,#f7dfb5,#b6c9c0 62%,#61777b)}
+.dialog-art[data-moment="iris-gift"] .art-landmark{width:70%;height:18px;bottom:28px;border-radius:20px;background:#d7c29b;box-shadow:0 0 30px #f1dfbf}
+.dialog-art[data-moment="iris-gift"] .art-detail{width:22px;height:22px;bottom:48px;border:3px solid #d9c18f;border-radius:50%;box-shadow:-54px 0 0 -2px #d9c18f,54px 0 0 -2px #d9c18f,0 0 25px #fff1d6}
+
+/* The studio is playful and handmade: the ring arrives before the camera is set. */
+.dialog-art[data-moment^="studio-"]{background:linear-gradient(135deg,#d6c4a7,#647b83 58%,#293a48)}
+.dialog-art[data-moment="studio-ring"] .art-landmark{width:24%;height:24%;bottom:26px;border:5px solid #d9bd82;border-radius:50%;background:transparent;box-shadow:0 0 24px #e9d5a5}
+.dialog-art[data-moment="studio-ring"] .art-detail{width:12px;height:12px;bottom:52px;border-radius:50%;background:#f4dfae;box-shadow:0 0 28px #fff0c9}
+.dialog-art[data-moment="studio-setup"] .art-landmark{width:20%;height:80px;bottom:25px;border:8px solid #263b48;border-radius:8px;background:#9fb6b4;box-shadow:0 0 0 12px #e6d7bd55}
+.dialog-art[data-moment="studio-setup"] .art-detail{width:8px;height:8px;bottom:66px;border-radius:50%;background:#f4d89f;box-shadow:0 0 28px #ffe6b4,-94px -22px 0 #f2d69b,94px -22px 0 #f2d69b}
+.dialog-art[data-moment="studio-fun"]{background:radial-gradient(circle at 22% 28%,#f6d38c 0 4px,transparent 6px),radial-gradient(circle at 78% 35%,#e6a6a0 0 5px,transparent 7px),linear-gradient(135deg,#9b8c82,#435f68 60%,#293b4a)}
+.dialog-art[data-moment="studio-fun"] .art-landmark{width:58%;height:24px;bottom:27px;border-radius:50%;background:#d6bd91;box-shadow:0 0 24px #f3d9a2}
+.dialog-art[data-moment="studio-fun"] .art-detail{width:5px;height:70px;bottom:55px;background:#f1d59b;box-shadow:-68px 0 0 #e7b0a6,68px 0 0 #d8c59b}
+
+/* Home scenes are warm, lived-in and deliberately ordinary rather than luxurious. */
+.dialog-art[data-moment^="home-"]{background:linear-gradient(180deg,#6c7f7e 0%,#d7c5a5 72%,#7a6958 73%,#493f38 100%)}
+.dialog-art[data-moment="home-nest"] .art-landmark{width:72%;height:112px;bottom:24px;border:5px solid #b99e7a;border-bottom:0;border-radius:9px 9px 0 0;background:linear-gradient(90deg,#9c8972 0 28%,#d7c8ae 28% 31%,#7d8b82 31% 69%,#d7c8ae 69% 72%,#9b8c78 72%);box-shadow:0 -12px 0 #c5b28e}
+.dialog-art[data-moment="home-nest"] .art-detail{width:22px;height:34px;bottom:44px;background:#e6c88e;box-shadow:-84px 5px 0 #8c9c91,84px 5px 0 #8c9c91}
+.dialog-art[data-moment="home-watercolor"]{background:linear-gradient(180deg,#a9b9b1,#e2d2b7 70%,#74685b)}
+.dialog-art[data-moment="home-watercolor"] .art-landmark{width:62%;height:22px;bottom:32px;border-radius:6px;background:#8e725d;box-shadow:0 -20px 0 -7px #d8c19a}
+.dialog-art[data-moment="home-watercolor"] .art-detail{width:14px;height:14px;bottom:56px;border-radius:50%;background:#a86f82;box-shadow:-32px 0 0 #6d8fa1,32px 0 0 #d0a36c,0 0 18px #f4dfbf}
+.dialog-art[data-moment="home-everyday"] .art-landmark{width:58%;height:78px;bottom:25px;border-radius:9px;background:linear-gradient(90deg,#8b7866,#d4c2a3 48%,#8b7866);box-shadow:0 0 0 8px #eadcc255}
+.dialog-art[data-moment="home-everyday"] .art-detail{width:8px;height:8px;bottom:70px;border-radius:50%;background:#e8cf9f;box-shadow:-56px 0 0 #a4b8aa,56px 0 0 #b9877a}
+.dialog-art[data-moment="home-holidays"]{background:radial-gradient(ellipse at 50% 22%,#f3d39a88,transparent 40%),linear-gradient(180deg,#344b55,#9a8370 70%,#443c37)}
+.dialog-art[data-moment="home-holidays"] .art-landmark{width:62%;height:18px;bottom:28px;border-radius:50%;background:#d1ae7b;box-shadow:0 0 28px #f2d39a}
+.dialog-art[data-moment="home-holidays"] .art-detail{width:5px;height:80px;bottom:50px;background:#e9d39f;box-shadow:-78px 0 0 #d9a18f,78px 0 0 #a9c4b4,0 0 20px #f4dcae}

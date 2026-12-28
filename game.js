@@ -224,7 +224,12 @@
     document.getElementById("hint").textContent=nearby?"E — открыть воспоминание":"WASD / стрелки — идти · E — осмотреться";
   }
   function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;update(dt);draw();requestAnimationFrame(frame)}
-  function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;document.getElementById("dialog").classList.add("open");document.getElementById("dialog").setAttribute("aria-hidden","false");document.getElementById("dialog-done").textContent=saved.has(p.id)?"Закрыть":"Сохранить в альбом";document.getElementById("dialog-done").onclick=()=>{saved.add(p.id);persistSaved();closeDialog();renderPlaces();renderProgress();renderAlbum()}}
+  function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}
+    const sceneCaptions={klyuchi:"Вторая встреча · посёлок Ключи",arena:"Ледовый спектакль «Щелкунчик»",dk:"Новогодняя ёлка · ДК в Ключах",rink:"Каток · Ледовый дворец имени Ирины Родниной",lenin:"Прогулка и зеркала · улица Ленина"};
+    const art=document.getElementById("dialog-art");
+    art.dataset.scene=p.id;
+    document.getElementById("dialog-art-caption").textContent=sceneCaptions[p.id]||"Фрагмент вашей истории";
+    document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;document.getElementById("dialog").classList.add("open");document.getElementById("dialog").setAttribute("aria-hidden","false");document.getElementById("dialog-done").textContent=saved.has(p.id)?"Закрыть":"Сохранить в альбом";document.getElementById("dialog-done").onclick=()=>{saved.add(p.id);persistSaved();closeDialog();renderPlaces();renderProgress();renderAlbum()}}
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
   function closeDialog(){document.getElementById("dialog").classList.remove("open");document.getElementById("dialog").setAttribute("aria-hidden","true")}
   function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%"}
@@ -286,7 +291,8 @@
       setPlayer:(x,y)=>{player.x=Math.max(20,Math.min(W-20,x));player.y=Math.max(20,Math.min(H-20,y));},
       affection:()=>affectionLine,
       saved:()=>[...saved],
-      nearby:()=>nearby?.id||null
+      nearby:()=>nearby?.id||null,
+      locations:()=>locations.map(({id,x,y})=>({id,x,y}))
     };
   }
   renderPlaces();renderProgress();renderAlbum();requestAnimationFrame(frame);

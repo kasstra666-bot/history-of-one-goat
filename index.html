@@ -33,6 +33,27 @@
       <p>Пусть снег укроет город, но не ваши общие воспоминания. ✨</p>
     </footer>
   </main>
+  <section id="restaurant-scene" class="restaurant-scene" aria-hidden="true" hidden>
+    <header class="restaurant-top">
+      <div><span class="eyebrow">ГЛАВА ПЕРВАЯ · ЗИМА</span><h1>Японский домик</h1><p>Омск · улица Химиков, 7</p></div>
+      <button id="restaurant-exit" class="primary-button">Вернуться на улицу</button>
+    </header>
+    <div class="restaurant-room" role="group" aria-label="Зимний интерьер суши-бара">
+      <div class="room-window"><span class="window-snow"></span><i>❄</i><i>❄</i><i>❄</i></div>
+      <div class="room-lantern">✦</div><div class="room-garland">✧　●　✧　●　✧　●　✧</div>
+      <div class="room-wall-art">冬</div>
+      <div class="room-counter"></div><div class="room-table"><span></span></div>
+      <div class="room-chair chair-one"></div><div class="room-chair chair-two"></div>
+      <div class="room-plant">🌿</div>
+      <button class="room-hotspot hotspot-window" data-object="window">Окно <small>❄</small></button>
+      <button class="room-hotspot hotspot-table" data-object="table">Столик <small>✦</small></button>
+      <button class="room-hotspot hotspot-lantern" data-object="lantern">Фонарь <small>灯</small></button>
+      <button class="room-hotspot hotspot-entry" data-object="entry">Вход <small>↗</small></button>
+      <div class="room-caption">Тёплый свет · зимний вечер · начало вашей истории</div>
+    </div>
+    <aside class="restaurant-note" aria-live="polite"><strong id="object-title">Осмотритесь вокруг</strong><p id="object-copy">Нажмите на подсвеченные предметы. Сцена передаёт настроение места, но не добавляет неподтверждённых деталей вашей встречи.</p></aside>
+    <div class="restaurant-actions"><button id="restaurant-save" class="primary-button">Сохранить воспоминание</button></div>
+  </section>
   <section id="places-panel" class="side-panel" aria-hidden="true">
     <div class="panel-head"><div><span class="eyebrow">ТВОЯ ЗИМНЯЯ КАРТА ВОСПОМИНАНИЙ</span><h2>Куда отправимся?</h2></div><button id="close-panel" class="icon-button" aria-label="Закрыть">×</button></div>
     <div id="places-list" class="places-list"></div>
@@ -48,5 +69,6 @@
     </article>
   </div>
   <script src="game.js"></script>
+  <script src="restaurant.js"></script>
 </body>
 </html>

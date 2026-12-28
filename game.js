@@ -306,6 +306,9 @@
   document.getElementById("close-album").onclick=closeAlbum;document.getElementById("close-panel").onclick=()=>{const p=document.getElementById("places-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")};
   document.getElementById("dialog").addEventListener("click",e=>{if(e.target.id==="dialog")closeDialog()});
   document.querySelectorAll("[data-dir]").forEach(b=>{const map={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"};const k=map[b.dataset.dir];b.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(k);b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys.delete(k)))});
+  const clearMovement=()=>keys.clear();
+  window.addEventListener("blur",clearMovement);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)clearMovement()});
   document.getElementById("sound-toggle").onclick=()=>{document.getElementById("sound-toggle").textContent="♪";document.getElementById("sound-toggle").title="Звуковое сопровождение пока не подключено"};
   // A tiny opt-in state bridge lets automated browser tests verify real movement and interactions.
   // It is absent during normal play unless the page is opened with ?test=1.

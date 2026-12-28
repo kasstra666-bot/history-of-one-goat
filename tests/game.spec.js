@@ -165,6 +165,13 @@ test("mobile directional control stops cleanly when the finger is released or ca
   await page.waitForFunction(() => window.__goatTest.movementActive());
   await right.dispatchEvent("pointercancel", { pointerId: 1, pointerType: "touch", bubbles: true });
   await page.waitForFunction(() => !window.__goatTest.movementActive());
+
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  await page.mouse.down();
+  await page.waitForFunction(() => window.__goatTest.movementActive());
+  await page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  await page.waitForFunction(() => !window.__goatTest.movementActive());
+  await page.mouse.up();
 });
 
 test("mobile directional controls move the heroine", async ({ page, isMobile }) => {

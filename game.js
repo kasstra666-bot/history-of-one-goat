@@ -29,7 +29,7 @@
   // Her boyfriend is a real companion on the walk: he follows with a gentle delay.
   const boyfriend = {x:116,y:365,face:1,faceY:0,moving:false,walkPhase:0,moveX:0,moveY:0};
   const keys = new Set();
-  let nearby = null, last = performance.now(), elapsed = 0;
+  let nearby = null, destination = null, last = performance.now(), elapsed = 0;
   let affectionUntil = 0, affectionLine = "аф ♥";
   const roads = [[70,275,900,275],[300,70,300,535],[590,60,590,540],[100,100,850,100],[120,490,870,490],[160,170,820,420],[170,420,800,150]];
   const buildings = [];
@@ -74,6 +74,14 @@
     ctx.fillText("ГОРОДСКАЯ ПРОГУЛКА",48,48);
     ctx.font="9px system-ui";ctx.fillText("ПАМЯТНЫЕ МЕСТА",48,62);
     ctx.globalAlpha=1;ctx.restore();
+    // A dotted guide marks the selected destination.
+    if(destination){
+      ctx.save();ctx.strokeStyle="#fff3d5";ctx.lineWidth=3;ctx.setLineDash([7,9]);ctx.globalAlpha=.9;
+      ctx.beginPath();ctx.moveTo(player.x,player.y);ctx.lineTo(destination.x,destination.y);ctx.stroke();ctx.setLineDash([]);
+      const pulse=1+Math.sin(elapsed*4)*.12;ctx.translate(destination.x,destination.y);ctx.scale(pulse,pulse);
+      ctx.strokeStyle="#fff7df";ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,19,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle="#d9a96e";ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fill();ctx.restore();
+    }
     // location markers
     locations.forEach((p,i)=>{const active=nearby===p;ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle="#34464a55";ctx.beginPath();ctx.ellipse(0,12,20,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=saved.has(p.id)?"#d9bd84":"#bd806c";ctx.shadowColor=saved.has(p.id)?"#f2d9a2":"#f2b69a";ctx.shadowBlur=active?18:7;ctx.beginPath();ctx.arc(0,0,active?13:10,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="#fff8e8";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#263438";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(saved.has(p.id)?"✓":String(i+1),0,0);ctx.restore();if(active){ctx.font="13px system-ui";ctx.textAlign="center";ctx.fillStyle="#34474b";ctx.fillText(p.name,p.x,p.y-24)}});
     // When the pair pauses close together, they turn toward one another.
@@ -186,6 +194,12 @@
   function update(dt){
     let dx=(keys.has("ArrowRight")||keys.has("d")?1:0)-(keys.has("ArrowLeft")||keys.has("a")?1:0);
     let dy=(keys.has("ArrowDown")||keys.has("s")?1:0)-(keys.has("ArrowUp")||keys.has("w")?1:0);
+    if(dx||dy)destination=null;
+    else if(destination){
+      const remaining=Math.hypot(destination.x-player.x,destination.y-player.y);
+      if(remaining<16)destination=null;
+      else{dx=(destination.x-player.x)/remaining;dy=(destination.y-player.y)/remaining;}
+    }
     const len=Math.hypot(dx,dy)||1;
     player.moving=Boolean(dx||dy);
     if(player.moving){
@@ -220,8 +234,8 @@
     nearby=locations.map(p=>({p,d:Math.hypot(player.x-p.x,player.y-p.y)})).filter(o=>o.d<52).sort((a,b)=>a.d-b.d)[0]?.p||null;
     document.getElementById("interact").disabled=!nearby;
     document.getElementById("interact").style.opacity=nearby?1:.65;
-    document.getElementById("current-location").textContent=nearby?nearby.name:"Омск · зимняя прогулка";
-    document.getElementById("hint").textContent=nearby?"E — открыть воспоминание":"WASD / стрелки — идти · E — осмотреться";
+    document.getElementById("current-location").textContent=nearby?nearby.name:(destination?"Маршрут · "+destination.name:"Омск · зимняя прогулка");
+    document.getElementById("hint").textContent=nearby?"E — открыть воспоминание":(destination?"Вы идёте к месту · WASD отменяет маршрут":"WASD / стрелки — идти · выберите место на карте");
   }
   function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;update(dt);draw();requestAnimationFrame(frame)}
   function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}
@@ -250,7 +264,7 @@
     });
   }
   function closeAlbum(){const p=document.getElementById("album-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")}
-  function renderPlaces(){const root=document.getElementById("places-list");root.innerHTML="";locations.forEach((p,i)=>{const b=document.createElement("button");b.className="place-row";b.innerHTML='<span class="place-number">'+(saved.has(p.id)?"✓":String(i+1))+'</span><span><strong>'+p.name+'</strong><small>'+p.short+'</small></span>';b.onclick=()=>{player.x=p.x-38;player.y=p.y+36;document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true");nearby=p;openMemory(p)};root.appendChild(b)})}
+  function renderPlaces(){const root=document.getElementById("places-list");root.innerHTML="";locations.forEach((p,i)=>{const b=document.createElement("button");b.className="place-row";b.innerHTML='<span class="place-number">'+(saved.has(p.id)?"✓":String(i+1))+'</span><span><strong>'+p.name+'</strong><small>'+p.short+'</small><small class="place-route-label">Проложить прогулку →</small></span>';b.onclick=()=>{destination=p;document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true")};root.appendChild(b)})}
   function interact(){if(nearby)openMemory(nearby)}
   function sayAffection(){affectionLine=affectionLine==="аф ♥"?"кис ♥":"аф ♥";affectionUntil=elapsed+2.2;}
   // Keyboard input uses physical key codes so WASD works with any keyboard layout.
@@ -290,7 +304,8 @@
     window.__goatTest={
       player:()=>({x:player.x,y:player.y}),
       companion:()=>({x:boyfriend.x,y:boyfriend.y}),
-      setPlayer:(x,y)=>{player.x=Math.max(20,Math.min(W-20,x));player.y=Math.max(20,Math.min(H-20,y));},
+      setPlayer:(x,y)=>{destination=null;player.x=Math.max(20,Math.min(W-20,x));player.y=Math.max(20,Math.min(H-20,y));},
+      destination:()=>destination?.id||null,
       affection:()=>affectionLine,
       saved:()=>[...saved],
       nearby:()=>nearby?.id||null,

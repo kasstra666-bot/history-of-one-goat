@@ -80,6 +80,21 @@ test("each confirmed city memory opens its own illustrated chapter", async ({ pa
   }
 });
 
+test("choosing a place starts a walk instead of teleporting into its memory", async ({ page }) => {
+  const before = await page.evaluate(() => window.__goatTest.player());
+  await page.locator("#map-toggle").click();
+  await page.locator("#places-list .place-row").nth(1).click();
+  expect(await page.evaluate(() => window.__goatTest.destination())).toBe("klyuchi");
+  await page.waitForTimeout(650);
+  const after = await page.evaluate(() => window.__goatTest.player());
+  expect(after.x).toBeGreaterThan(before.x + 45);
+  expect(after.y).toBeLessThan(before.y - 25);
+  await page.keyboard.down("a");
+  await page.waitForTimeout(80);
+  expect(await page.evaluate(() => window.__goatTest.destination())).toBeNull();
+  await page.keyboard.up("a");
+});
+
 test("mobile directional controls move the heroine", async ({ page, isMobile }) => {
   test.skip(!isMobile, "This control is only displayed in the mobile layout");
   const before = await page.evaluate(() => window.__goatTest.player());

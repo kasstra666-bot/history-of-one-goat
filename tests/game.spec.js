@@ -149,6 +149,24 @@ test("arrival at a selected place enables its memory interaction", async ({ page
   await expect(page.locator("#dialog-title")).toHaveText("Посёлок Ключи");
 });
 
+test("mobile directional control stops cleanly when the finger is released or cancelled", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "This control is only displayed in the mobile layout");
+  const right = page.locator('[data-dir="right"]');
+  await right.scrollIntoViewIfNeeded();
+  const bounds = await right.boundingBox();
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  await page.mouse.down();
+  await page.waitForFunction(() => window.__goatTest.movementActive());
+  await page.mouse.up();
+  await page.waitForFunction(() => !window.__goatTest.movementActive());
+
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  await page.mouse.down();
+  await page.waitForFunction(() => window.__goatTest.movementActive());
+  await right.dispatchEvent("pointercancel", { pointerId: 1, pointerType: "touch", bubbles: true });
+  await page.waitForFunction(() => !window.__goatTest.movementActive());
+});
+
 test("mobile directional controls move the heroine", async ({ page, isMobile }) => {
   test.skip(!isMobile, "This control is only displayed in the mobile layout");
   const before = await page.evaluate(() => window.__goatTest.player());

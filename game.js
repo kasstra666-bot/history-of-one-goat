@@ -320,6 +320,7 @@
       routeRemaining:()=>routeRemaining,
       arrival:()=>arrivalName,
       affection:()=>affectionLine,
+      movementActive:()=>player.moving,
       saved:()=>[...saved],
       nearby:()=>nearby?.id||null,
       locations:()=>locations.map(({id,x,y})=>({id,x,y}))

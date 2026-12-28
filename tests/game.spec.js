@@ -95,6 +95,18 @@ test("choosing a place starts a walk instead of teleporting into its memory", as
   await page.keyboard.up("a");
 });
 
+test("arrival at a selected place enables its memory interaction", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(675, 190));
+  await page.locator("#map-toggle").click();
+  await page.locator("#places-list .place-row").nth(1).click();
+  await page.waitForFunction(() => window.__goatTest.arrival() === "Посёлок Ключи");
+  await expect(page.locator("#interact")).toBeEnabled();
+  await expect(page.locator("#interact")).toContainText("Открыть воспоминание");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog")).toHaveClass(/open/);
+  await expect(page.locator("#dialog-title")).toHaveText("Посёлок Ключи");
+});
+
 test("mobile directional controls move the heroine", async ({ page, isMobile }) => {
   test.skip(!isMobile, "This control is only displayed in the mobile layout");
   const before = await page.evaluate(() => window.__goatTest.player());

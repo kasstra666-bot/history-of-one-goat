@@ -29,7 +29,7 @@
   // Her boyfriend is a real companion on the walk: he follows with a gentle delay.
   const boyfriend = {x:116,y:365,face:1,faceY:0,moving:false,walkPhase:0,moveX:0,moveY:0};
   const keys = new Set();
-  let nearby = null, destination = null, last = performance.now(), elapsed = 0;
+  let nearby = null, destination = null, routeRemaining = null, arrivalName = null, arrivalUntil = 0, last = performance.now(), elapsed = 0;
   let affectionUntil = 0, affectionLine = "аф ♥";
   const roads = [[70,275,900,275],[300,70,300,535],[590,60,590,540],[100,100,850,100],[120,490,870,490],[160,170,820,420],[170,420,800,150]];
   const buildings = [];
@@ -194,10 +194,11 @@
   function update(dt){
     let dx=(keys.has("ArrowRight")||keys.has("d")?1:0)-(keys.has("ArrowLeft")||keys.has("a")?1:0);
     let dy=(keys.has("ArrowDown")||keys.has("s")?1:0)-(keys.has("ArrowUp")||keys.has("w")?1:0);
-    if(dx||dy)destination=null;
+    if(dx||dy){destination=null;routeRemaining=null;}
     else if(destination){
       const remaining=Math.hypot(destination.x-player.x,destination.y-player.y);
-      if(remaining<16)destination=null;
+      routeRemaining=remaining;
+      if(remaining<16){arrivalName=destination.name;arrivalUntil=elapsed+4;destination=null;routeRemaining=null;}
       else{dx=(destination.x-player.x)/remaining;dy=(destination.y-player.y)/remaining;}
     }
     const len=Math.hypot(dx,dy)||1;
@@ -232,10 +233,13 @@
       else if(bdy){boyfriend.face=0;boyfriend.faceY=Math.sign(bdy);}
     }else{boyfriend.walkPhase=0;boyfriend.moveX=0;boyfriend.moveY=0;}
     nearby=locations.map(p=>({p,d:Math.hypot(player.x-p.x,player.y-p.y)})).filter(o=>o.d<52).sort((a,b)=>a.d-b.d)[0]?.p||null;
-    document.getElementById("interact").disabled=!nearby;
-    document.getElementById("interact").style.opacity=nearby?1:.65;
+    const interactButton=document.getElementById("interact");
+    interactButton.disabled=!nearby;
+    interactButton.style.opacity=nearby?1:.65;
+    interactButton.firstChild.textContent=nearby?"Открыть воспоминание ":"Осмотреть место ";
     document.getElementById("current-location").textContent=nearby?nearby.name:(destination?"Маршрут · "+destination.name:"Омск · зимняя прогулка");
-    document.getElementById("hint").textContent=nearby?"E — открыть воспоминание":(destination?"Вы идёте к месту · WASD отменяет маршрут":"WASD / стрелки — идти · выберите место на карте");
+    const eta=routeRemaining===null?"":Math.max(1,Math.ceil(routeRemaining/player.speed))+" сек";
+    document.getElementById("hint").textContent=nearby?"Вы на месте · E — открыть воспоминание":(destination?"До места: "+eta+" · WASD отменяет маршрут":(arrivalName&&elapsed<arrivalUntil?"Вы пришли: "+arrivalName:"WASD / стрелки — идти · выберите место на карте"));
   }
   function frame(now){const dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;update(dt);draw();requestAnimationFrame(frame)}
   function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}
@@ -264,7 +268,7 @@
     });
   }
   function closeAlbum(){const p=document.getElementById("album-panel");p.classList.remove("open");p.setAttribute("aria-hidden","true")}
-  function renderPlaces(){const root=document.getElementById("places-list");root.innerHTML="";locations.forEach((p,i)=>{const b=document.createElement("button");b.className="place-row";b.innerHTML='<span class="place-number">'+(saved.has(p.id)?"✓":String(i+1))+'</span><span><strong>'+p.name+'</strong><small>'+p.short+'</small><small class="place-route-label">Проложить прогулку →</small></span>';b.onclick=()=>{destination=p;document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true")};root.appendChild(b)})}
+  function renderPlaces(){const root=document.getElementById("places-list");root.innerHTML="";locations.forEach((p,i)=>{const b=document.createElement("button");b.className="place-row";b.innerHTML='<span class="place-number">'+(saved.has(p.id)?"✓":String(i+1))+'</span><span><strong>'+p.name+'</strong><small>'+p.short+'</small><small class="place-route-label">Проложить прогулку →</small></span>';b.onclick=()=>{destination=p;arrivalName=null;routeRemaining=Math.hypot(player.x-p.x,player.y-p.y);document.getElementById("places-panel").classList.remove("open");document.getElementById("places-panel").setAttribute("aria-hidden","true")};root.appendChild(b)})}
   function interact(){if(nearby)openMemory(nearby)}
   function sayAffection(){affectionLine=affectionLine==="аф ♥"?"кис ♥":"аф ♥";affectionUntil=elapsed+2.2;}
   // Keyboard input uses physical key codes so WASD works with any keyboard layout.
@@ -306,6 +310,8 @@
       companion:()=>({x:boyfriend.x,y:boyfriend.y}),
       setPlayer:(x,y)=>{destination=null;player.x=Math.max(20,Math.min(W-20,x));player.y=Math.max(20,Math.min(H-20,y));},
       destination:()=>destination?.id||null,
+      routeRemaining:()=>routeRemaining,
+      arrival:()=>arrivalName,
       affection:()=>affectionLine,
       saved:()=>[...saved],
       nearby:()=>nearby?.id||null,

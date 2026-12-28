@@ -147,3 +147,21 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 .dialog-art[data-moment="dk-first-kiss"] .art-detail{left:50%;bottom:84px;width:12px;height:12px;border-radius:50%;background:#f1c2b1;box-shadow:0 0 0 10px #f3c8b522,0 0 30px #ffd9c8}
 @media(prefers-reduced-motion:no-preference){.dialog-art[data-moment="dk-first-kiss"] .art-detail{animation:dk-kiss-glow 2.6s ease-in-out infinite}}
 @keyframes dk-kiss-glow{50%{box-shadow:0 0 0 16px #f3c8b522,0 0 38px #ffd9c8}}
+
+
+/* Lenin Street is a whole summer montage: warm evenings, festivals, mirrors and carefree time together. */
+.dialog-art[data-moment="lenin-summer"]{background:radial-gradient(ellipse at 78% 18%,#ffe0a477,transparent 30%),linear-gradient(180deg,#6f9b9a 0%,#d8c6a0 68%,#9d876a 69%,#655747 100%)}
+.dialog-art[data-moment="lenin-summer"] .art-sky{background:linear-gradient(115deg,#fff3d633,transparent 48%),radial-gradient(ellipse at 30% 30%,#f7dfb344,transparent 40%)}
+.dialog-art[data-moment="lenin-summer"] .art-landmark{width:30%;height:88px;bottom:25px;border:4px solid #c6b18a;border-bottom:0;border-radius:5px;background:linear-gradient(90deg,#718b8b,#d8dfd1 48%,#6f8885);box-shadow:-125px 14px 0 -20px #9b8a70,125px 14px 0 -20px #9b8a70}
+.dialog-art[data-moment="lenin-summer"] .art-detail{width:3px;height:86px;bottom:26px;background:#f5dfae;box-shadow:0 0 20px #f8e2b7}
+.dialog-art[data-moment="lenin-festivals"]{background:radial-gradient(circle at 18% 34%,#e9b87599 0 3px,transparent 5px),radial-gradient(circle at 78% 22%,#e7a4a099 0 4px,transparent 7px),radial-gradient(circle at 61% 46%,#d6d99c99 0 3px,transparent 6px),linear-gradient(180deg,#273d51 0%,#675f68 64%,#b28d6c 65%,#443d42 100%)}
+.dialog-art[data-moment="lenin-festivals"] .art-sky{background:radial-gradient(ellipse at 50% 20%,#f0c98566,transparent 45%)}
+.dialog-art[data-moment="lenin-festivals"] .art-landmark{width:68%;height:34px;bottom:25px;border:0;border-radius:50%;background:#c59a6d;box-shadow:0 0 24px #e7b97b66}
+.dialog-art[data-moment="lenin-festivals"] .art-detail{width:5px;height:72px;bottom:58px;background:#f2d69b;box-shadow:-90px 8px 0 #e7b97b,90px 8px 0 #dba0a0,0 0 24px #f6d9a3}
+.dialog-art[data-moment="lenin-mirrors"]{background:linear-gradient(180deg,#536f79 0%,#a9b9ad 66%,#c8b99b 67%,#66594c 100%)}
+.dialog-art[data-moment="lenin-mirrors"] .art-landmark{width:18%;height:112px;bottom:24px;border:6px solid #d5c49e;border-radius:5px;background:linear-gradient(90deg,#516d79,#e6eee5 46%,#b8c9c2 53%,#516d79);box-shadow:-116px 13px 0 -16px #b8a98d,116px 13px 0 -16px #b8a98d,0 0 25px #d8e5df66}
+.dialog-art[data-moment="lenin-mirrors"] .art-detail{width:3px;height:96px;bottom:31px;background:#f6e9ca;box-shadow:0 0 18px #f6e9ca}
+.dialog-art[data-moment="lenin-joy"]{background:radial-gradient(ellipse at 50% 22%,#f2d39a88,transparent 38%),linear-gradient(180deg,#6b8f8a 0%,#d6bc91 65%,#9c7d60 66%,#4d4741 100%)}
+.dialog-art[data-moment="lenin-joy"] .art-sky{background:linear-gradient(115deg,#ffffff18,transparent 45%),radial-gradient(ellipse at 50% 34%,#f5dfb055,transparent 48%)}
+.dialog-art[data-moment="lenin-joy"] .art-landmark{width:64%;height:30px;bottom:25px;border:0;border-radius:50%;background:#d5ae7a;box-shadow:0 0 25px #f2d39a77}
+.dialog-art[data-moment="lenin-joy"] .art-detail{width:5px;height:62px;bottom:58px;background:#f2d39a;box-shadow:-78px -4px 0 #dca29a,78px 4px 0 #e7d6a7,0 0 24px #f2d39a}

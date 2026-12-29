@@ -365,15 +365,27 @@
       root.appendChild(button);
     });
   }
-  const sceneHotspotLabels={klyuchi:["Сюрприз","Посёлок","Рельсы"],arena:["Билеты","Разговор","Лёд","Поцелуй в щёчку"],dk:["Голубые розы","Объятие","Танец","Первый поцелуй"],rink:["Каток","Лёд","Подарок"],lenin:["Летние прогулки","Фестивали","Зеркало","Песни и танцы"],iris:["Фотографии","Два кулона"],studio:["Кольцо","Свет и камера","TikTok"],home:["Акварель","Готовка","Уборка","Праздники"]};
+  const sceneHotspotObjects={
+    klyuchi:[["✦","Сюрприз","keepsake"],["⌂","Посёлок","village"],["═","Рельсы","rails"]],
+    arena:[["▤","Билеты","tickets"],["◌","Разговор","memory"],["✧","Лёд","ice"],["♥","Поцелуй в щёчку","kiss-cheek"]],
+    dk:[["❀","Голубые розы","blue-roses"],["♡","Объятие","embrace"],["♫","Танец","dance"],["♥","Первый поцелуй","kiss-lips"]],
+    rink:[["✧","Каток","rink"],["〰","Лёд","skates"],["▣","Подарок","gift"]],
+    lenin:[["⌁","Летние прогулки","summer"],["♫","Фестивали","festival"],["▯","Зеркало","mirror"],["♪","Песни и танцы","sing"]],
+    iris:[["◎","Фотографии","iris-photo"],["◉","Два кулона","pendants"]],
+    studio:[["◇","Кольцо","ring"],["◫","Свет и камера","camera"],["▶","TikTok","video"]],
+    home:[["✎","Акварель","watercolor"],["♨","Готовка","cooking"],["⌁","Уборка","cleaning"],["✧","Праздники","holiday"]]
+  };
   function renderSceneHotspots(id){
     const art=document.getElementById("dialog-art");
     let root=art.querySelector(".scene-hotspots");
-    if(!root){root=document.createElement("div");root.className="scene-hotspots";root.setAttribute("aria-label","Предметы и детали сцены");art.insertBefore(root,art.querySelector("small"));}
+    if(!root){root=document.createElement("div");root.className="scene-hotspots";root.setAttribute("aria-label","Интерактивные предметы и детали воспоминания");art.insertBefore(root,art.querySelector("small"));}
     root.replaceChildren();
-    (sceneHotspotLabels[id]||[]).forEach((label,index)=>{
-      const button=document.createElement("button");button.type="button";button.className="scene-hotspot";button.dataset.hotspot=String(index);
-      button.setAttribute("aria-label","Осмотреть: "+label);button.title=label;button.textContent=label;
+    (sceneHotspotObjects[id]||[]).forEach(([symbol,label,kind],index)=>{
+      const button=document.createElement("button");button.type="button";button.className="scene-hotspot";button.dataset.hotspot=String(index);button.dataset.object=kind;
+      button.setAttribute("aria-label","Осмотреть: "+label);button.title=label;
+      const glyph=document.createElement("span");glyph.className="hotspot-glyph";glyph.setAttribute("aria-hidden","true");glyph.textContent=symbol;
+      const caption=document.createElement("span");caption.className="hotspot-caption";caption.textContent=label;
+      button.append(glyph,caption);
       button.addEventListener("click",()=>document.querySelectorAll("#scene-interactions .scene-interaction")[index]?.click());
       root.appendChild(button);
     });

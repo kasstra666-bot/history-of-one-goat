@@ -310,3 +310,21 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 @keyframes hotspot-arrive{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
 @media(max-width:650px){.scene-hotspot{max-width:29%;min-height:30px;padding:6px 7px;font-size:9px}.scene-hotspot:nth-child(1){--hotspot-x:17%;--hotspot-y:40%}.scene-hotspot:nth-child(2){--hotspot-x:50%;--hotspot-y:25%}.scene-hotspot:nth-child(3){--hotspot-x:83%;--hotspot-y:42%}.scene-hotspot:nth-child(4){--hotspot-x:50%;--hotspot-y:72%}}
 @media(prefers-reduced-motion:reduce){.scene-hotspot{animation:none}}
+
+/* Individually illustrated keepsake markers layered over chapter artwork. */
+.scene-hotspots{position:absolute;inset:0;z-index:5;pointer-events:none}
+.scene-hotspot{position:absolute;display:flex;align-items:center;gap:7px;max-width:min(34%,168px);min-height:38px;padding:5px 10px 5px 5px;border:1px solid #f3dfbdc9;border-radius:14px;background:linear-gradient(145deg,#1b3440ed,#10232de8);color:#fff1d8;box-shadow:0 7px 20px #06151d88,inset 0 1px #ffffff25;backdrop-filter:blur(7px);font:600 10px/1.15 system-ui,sans-serif;cursor:pointer;pointer-events:auto;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.scene-hotspot .hotspot-glyph{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:linear-gradient(145deg,#f1d9ae,#bd9369);color:#263e47;font:700 16px/1 Georgia,serif;box-shadow:0 2px 8px #06151d66}
+.scene-hotspot .hotspot-caption{text-align:left}
+.scene-hotspot:after{content:"";position:absolute;inset:-4px;border:1px solid #f3dfbd55;border-radius:17px;pointer-events:none}
+.scene-hotspot:hover,.scene-hotspot:focus-visible{transform:translateY(-3px) scale(1.04);background:linear-gradient(145deg,#f3dfbd,#d1b184);color:#263b42;outline:2px solid #fff2d8;outline-offset:3px;box-shadow:0 9px 24px #06151d99}
+.scene-hotspot:hover .hotspot-glyph,.scene-hotspot:focus-visible .hotspot-glyph{background:#294550;color:#fff0d4}
+.scene-hotspot:active{transform:scale(.96)}
+.scene-hotspot[data-object="blue-roses"] .hotspot-glyph{background:linear-gradient(145deg,#e5f1f6,#a8c8d9);color:#477b9a}
+.scene-hotspot[data-object="kiss-cheek"] .hotspot-glyph,.scene-hotspot[data-object="kiss-lips"] .hotspot-glyph,.scene-hotspot[data-object="embrace"] .hotspot-glyph{color:#a34e5d}
+.scene-hotspot[data-object="rink"] .hotspot-glyph,.scene-hotspot[data-object="skates"] .hotspot-glyph{background:linear-gradient(145deg,#f5ffff,#b9dbe3);color:#426b7b}
+.scene-hotspot[data-object="mirror"] .hotspot-glyph{background:linear-gradient(145deg,#f2f4e9,#9eb6b4);color:#41606a}
+.scene-hotspot[data-object="watercolor"] .hotspot-glyph{background:linear-gradient(145deg,#f4dce8,#c5a5ce);color:#754d73}
+.scene-hotspot:nth-child(1){left:18%;top:42%}.scene-hotspot:nth-child(2){left:50%;top:25%}.scene-hotspot:nth-child(3){left:82%;top:46%}.scene-hotspot:nth-child(4){left:50%;top:72%}
+@media(max-width:650px){.scene-hotspot{gap:4px;max-width:35%;min-height:32px;padding:4px 6px 4px 4px;border-radius:11px;font-size:9px}.scene-hotspot .hotspot-glyph{flex-basis:23px;width:23px;height:23px;font-size:14px}.scene-hotspot:nth-child(1){left:17%;top:40%}.scene-hotspot:nth-child(2){left:50%;top:25%}.scene-hotspot:nth-child(3){left:83%;top:42%}.scene-hotspot:nth-child(4){left:50%;top:73%}}
+@media(prefers-reduced-motion:reduce){.scene-hotspot{transition:none}}

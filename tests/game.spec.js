@@ -618,3 +618,28 @@ test("Klyuchi, Arena, DK, Rink and Lenin scenes have grounded interactive memory
     await page.locator("#dialog-close").click();
   }
 });
+
+test("all memory chapters show distinct illustrated keepsake hotspots", async ({ page }) => {
+  const expected = {
+    klyuchi:["keepsake","village","rails"],arena:["tickets","memory","ice","kiss-cheek"],
+    dk:["blue-roses","embrace","dance","kiss-lips"],rink:["rink","skates","gift"],
+    lenin:["summer","festival","mirror","sing"],iris:["iris-photo","pendants"],
+    studio:["ring","camera","video"],home:["watercolor","cooking","cleaning","holiday"]
+  };
+  for (const [id, objects] of Object.entries(expected)) {
+    const place = await page.evaluate(id => window.__goatTest.locations().find(p => p.id === id), id);
+    await page.evaluate(({x,y}) => window.__goatTest.setPlayer(x,y), place);
+    await page.waitForFunction(id => window.__goatTest.nearby() === id, id);
+    await page.keyboard.press("e");
+    const hotspots = page.locator("#dialog-art .scene-hotspot");
+    await expect(hotspots).toHaveCount(objects.length);
+    for (let index=0; index<objects.length; index++) {
+      const hotspot = hotspots.nth(index);
+      await expect(hotspot).toHaveAttribute("data-object", objects[index]);
+      await expect(hotspot.locator(".hotspot-glyph")).toBeVisible();
+      await expect(hotspot.locator(".hotspot-caption")).not.toBeEmpty();
+      await expect(hotspot).toHaveAttribute("aria-label", /^Осмотреть: /);
+    }
+    await page.locator("#dialog-close").click();
+  }
+});

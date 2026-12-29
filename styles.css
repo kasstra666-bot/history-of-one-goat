@@ -508,3 +508,11 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 .album-tools .secondary-button{padding:10px 8px;font-size:11px}
 #save-transfer-status{grid-column:1/-1;min-height:16px;margin:0;color:#c0ccca;font:11px/1.45 system-ui,sans-serif}
 #save-transfer-status[data-state="error"]{color:#f0a69b}
+
+
+/* A single clear next step keeps the nine-chapter journey easy to resume. */
+.journey-resume{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}
+.journey-resume p{margin:0;flex:1}
+.journey-resume .secondary-button{flex:0 0 auto;min-height:38px;padding:8px 13px;font-size:11px}
+@media(max-width:650px){.journey-resume{align-items:stretch;flex-direction:column;gap:8px}.journey-resume .secondary-button{width:100%;min-height:42px}}
+@media(prefers-reduced-motion:reduce){.journey-resume .secondary-button{transition:none}}

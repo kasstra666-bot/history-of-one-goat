@@ -615,6 +615,39 @@ test("the memory progress counter starts with all nine chapters", async ({ page 
   await expect(page.locator("#progress-label")).toHaveText("0 из 9");
 });
 
+test("the final letter unlocks only after all nine memories are saved", async ({ page }) => {
+  await page.locator("#album-toggle").click();
+  await expect(page.locator(".album-finale")).toHaveCount(0);
+  await page.locator("#close-album").click();
+  for (const id of ["japan","klyuchi","arena","dk","rink","lenin","iris","studio","home"]) {
+    const place=await page.evaluate(id=>window.__goatTest.locations().find(p=>p.id===id),id);
+    if(id==="japan"){
+      await page.evaluate(()=>window.__goatTest.setPlayer(210,210));
+      await page.waitForFunction(()=>window.__goatTest.nearby()==="japan");
+      await page.keyboard.press("e");
+      await page.locator("#restaurant-story-next").click();
+      for(let i=0;i<5;i++) await page.locator("#restaurant-story-next").click();
+      await page.locator("#restaurant-save").click();
+      await page.locator("#restaurant-exit").click();
+    } else {
+      await page.evaluate(({x,y})=>window.__goatTest.setPlayer(x,y),place);
+      await page.waitForFunction(id=>window.__goatTest.nearby()===id,id);
+      await page.keyboard.press("e");
+      const count=await page.locator("#dialog-next").isVisible();
+      while(await page.locator("#dialog-next").isVisible()) await page.locator("#dialog-next").click();
+      await page.locator("#dialog-done").click();
+    }
+  }
+  await page.locator("#album-toggle").click();
+  await expect(page.locator(".album-finale")).toBeVisible();
+  await page.locator(".album-finale").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Я собрала нашу историю");
+  await expect(page.locator("#dialog-text")).toContainText("«Японском домике»");
+  await expect(page.locator("#dialog-text")).toContainText("акварелью");
+  await page.locator("#dialog-done").click();
+  await expect(page.locator("#dialog")).not.toHaveClass(/open/);
+});
+
 
 test("all memory chapters advance through their complete distinct visual moments", async ({ page }) => {
   const expected = {

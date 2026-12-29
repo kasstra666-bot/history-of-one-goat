@@ -460,6 +460,7 @@
     if(storyCollections[p.id]){activeStoryId=p.id;storyIndices[p.id]=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
     else{activeStoryId=null;document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;document.getElementById("dialog-next-chapter").hidden=true;}
     document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
+    document.getElementById("dialog-done").onclick=null;
     dialogReturnFocus=document.activeElement;const dialog=document.getElementById("dialog");const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};dialog.addEventListener("transitionend",focusClose,{once:true});dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");requestAnimationFrame(focusClose);setTimeout(focusClose,0);
     const storyMoments=storyCollections[p.id]||null;
     const storyIndex=storyMoments?storyIndices[p.id]:0;
@@ -490,6 +491,37 @@
       card.addEventListener("click",()=>{closeAlbum();openMemory(place)});
       root.appendChild(card);
     });
+    if(storyOrder.every(id=>saved.has(id))){
+      const finale=document.createElement("button");
+      finale.type="button";finale.className="album-card album-finale";finale.dataset.chapterStatus="saved";
+      const heading=document.createElement("strong");heading.textContent="Последнее письмо";
+      const meta=document.createElement("small");meta.textContent="ПОСЛЕСЛОВИЕ · ВСЕ 9 ГЛАВ СОХРАНЕНЫ";
+      const detail=document.createElement("span");detail.textContent="Когда все воспоминания собраны, я могу рассказать, что для меня значит эта история.";
+      finale.append(heading,meta,detail);
+      finale.addEventListener("click",()=>{closeAlbum();openEpilogue();});
+      root.appendChild(finale);
+    }
+  }
+  function openEpilogue(){
+    const dialog=document.getElementById("dialog");
+    dialogReturnFocus=document.activeElement;
+    document.getElementById("scene-interactions").replaceChildren();
+    document.getElementById("scene-interactions").hidden=true;
+    document.querySelector("#dialog-art .scene-hotspots")?.remove();
+    const art=document.getElementById("dialog-art");art.dataset.scene="home";art.dataset.moment="home-holidays";
+    document.getElementById("dialog-art-caption").textContent="ПОСЛЕСЛОВИЕ · МОЯ ИСТОРИЯ";
+    document.getElementById("dialog-kicker").textContent="ПОСЛЕДНЯЯ СТРАНИЦА";
+    document.getElementById("dialog-title").textContent="Я собрала нашу историю";
+    document.getElementById("dialog-text").textContent="Я вспоминаю нашу первую встречу в «Японском домике», прогулку в Ключах, «Щелкунчика» и тот вечер у новогодней ёлки. Помню каток, лето на Ленина, фотографии радужек, кольцо и нашу фотосессию. А ещё — нашу однокомнатную квартиру, где мы готовили, смеялись, мирились, красили друг друга акварелью и просто были рядом. Эти моменты разные: шумные и тихие, смешные и трогательные. Но каждый из них — часть нашей общей истории. Я не хочу ничего приукрашивать или додумывать за него. Я просто сохраняю то, что было важно для нас.";
+    document.getElementById("dialog-step").hidden=true;
+    document.getElementById("dialog-next").hidden=true;
+    document.getElementById("dialog-next-chapter").hidden=true;
+    document.getElementById("dialog-done").textContent="Закрыть письмо";
+    document.getElementById("dialog-done").onclick=closeDialog;
+    const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};
+    dialog.addEventListener("transitionend",focusClose,{once:true});
+    dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");
+    requestAnimationFrame(focusClose);setTimeout(focusClose,0);
   }
   function focusPanel(panel){const target=panel.querySelector("button:not(:disabled)");if(target)target.focus()}
   function closePlaces(){const p=document.getElementById("places-panel");if(!p.classList.contains("open"))return;p.classList.remove("open");p.setAttribute("aria-hidden","true");if(panelReturnFocus?.isConnected)panelReturnFocus.focus();panelReturnFocus=null}

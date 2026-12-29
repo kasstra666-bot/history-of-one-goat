@@ -570,8 +570,8 @@
     const focusable=[...scope.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden&&getComputedStyle(el).visibility!=="hidden"&&el.getClientRects().length);
     if(!focusable.length){e.preventDefault();return;}
     const first=focusable[0],last=focusable[focusable.length-1],active=document.activeElement;
-    if(e.shiftKey&&(active===first||!scope.contains(active))){e.preventDefault();last.focus();}
-    else if(!e.shiftKey&&(active===last||!scope.contains(active))){e.preventDefault();first.focus();}
+    if(e.shiftKey&&(active===first||!scope.contains(active))){e.preventDefault();e.stopPropagation();last.focus({preventScroll:true});}
+    else if(!e.shiftKey&&(active===last||!scope.contains(active))){e.preventDefault();e.stopPropagation();first.focus({preventScroll:true});}
   },{capture:true});
   window.addEventListener("keydown",e=>{
     const k=movementKey(e);

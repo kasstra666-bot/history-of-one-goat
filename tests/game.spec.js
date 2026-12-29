@@ -50,9 +50,9 @@ test("memory dialog receives focus and Escape restores the previous control", as
   await page.locator("#interact").click();
   await expect(page.locator("#dialog")).toHaveClass(/open/);
   await expect(page.locator("#dialog-close")).toBeFocused();
-  const firstDialogButton=page.locator("#dialog button:visible").first();
-  const lastDialogButton=page.locator("#dialog button:visible").last();
-  await firstDialogButton.focus();
+  const firstDialogButton=page.locator("#dialog-close");
+  const lastDialogButton=page.locator("#dialog-done");
+  await firstDialogButton.focus({ preventScroll: true });
   await page.keyboard.press("Shift+Tab");
   await expect(lastDialogButton).toBeFocused();
   await page.keyboard.press("Tab");
@@ -532,7 +532,7 @@ test("album progress can be exported and safely merged from a backup", async ({ 
     name:"backup.json",mimeType:"application/json",
     buffer:Buffer.from(JSON.stringify({format:"history-of-one-goat-save",version:1,saved:["arena","unknown-id"]}))
   });
-  await expect(page.locator("#save-transfer-status")).toContainText("Добавлено воспоминаний из копии: 1");
+  await expect(page.locator("#save-transfer-status")).toContainText("Добавлено новых воспоминаний: 1");
   expect(await page.evaluate(() => window.__goatTest.saved())).toEqual(expect.arrayContaining(["klyuchi","arena"]));
   const before=await page.evaluate(() => window.__goatTest.saved());
   await page.locator("#import-progress-file").setInputFiles({

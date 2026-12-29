@@ -698,8 +698,33 @@
       if(moment==="home-cooking"){rr(855,320,110,24,5,"#c1b4a0");ellipse(910,312,24,7,"#ded4c0")}
       person(485,560,.62,"her");person(700,560,.62,"him");
     }
-    // Story-specific gesture cues: body language changes, not just the caption.
-    if(moment==="dk-hug"||moment==="dk-first-kiss"||moment==="arena-kiss"){glow(600,355,145,"#f6d6b077")}
+    // Shared 2.5D finishing pass: atmospheric perspective, reflected light and foreground depth.
+    // These layers are deliberately procedural and do not invent story props or photo details.
+    g.save();
+    // Distance haze separates architecture from the playable foreground.
+    g.fillStyle=grad(0,150,0,430,[[0,"#dce8e51c"],[.58,"#dce8e508"],[1,"#101b241c"]]);
+    g.fillRect(0,110,w,360);
+    // Broad, soft environmental light with a restrained directionality.
+    const ambient=g.createLinearGradient(120,70,920,560);
+    ambient.addColorStop(0,"#fff0d00b");ambient.addColorStop(.48,"#fff8e508");ambient.addColorStop(1,"#0b18240b");
+    g.fillStyle=ambient;g.fillRect(0,0,w,h);
+    // Ground contact pools and long soft reflections anchor the figures to each location.
+    g.globalCompositeOperation="screen";
+    for(const [x,y,rx,ry,c] of [[500,558,145,24,"#f4dfc52a"],[690,558,145,24,"#d7e8e51d"],[600,520,330,42,"#d8e7e50b"]]){
+      g.fillStyle=radial(x,y,Math.max(rx,ry)*1.8,c);g.fillRect(x-rx*2,y-ry*3,rx*4,ry*6);
+    }
+    g.globalCompositeOperation="source-over";
+    // Subtle foreground framing creates a near/mid/far separation without hiding interaction art.
+    const edgeShade=g.createLinearGradient(0,0,0,h);
+    edgeShade.addColorStop(0,"#07131b00");edgeShade.addColorStop(.72,"#07131b00");edgeShade.addColorStop(1,"#07131b20");
+    g.fillStyle=edgeShade;g.fillRect(0,0,w,h);
+    // Fine atmospheric motes; fixed positions keep screenshots and reduced-motion mode deterministic.
+    g.globalAlpha=.16;
+    for(let i=0;i<34;i++){
+      const x=(i*283+47)%w,y=115+(i*167)%420,r=.7+(i%3)*.45;
+      g.fillStyle=i%3===0?"#fff0cf":"#d9e8e8";g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+    }
+    g.restore();
     // Cinematic depth: foreground blur silhouettes, soft vignette and fine film grain.
     g.save();g.fillStyle=radial(600,270,650,"#ffffff18");g.fillRect(0,0,w,h);const v=g.createRadialGradient(600,300,180,600,300,760);v.addColorStop(0,"#00000000");v.addColorStop(1,"#08131b99");g.fillStyle=v;g.fillRect(0,0,w,h);g.restore();
     grain();

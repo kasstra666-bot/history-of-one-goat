@@ -551,3 +551,53 @@ test("all memory chapters advance through their complete distinct visual moments
     await page.locator("#dialog-close").click();
   }
 });
+
+test("Klyuchi, Arena, DK, Rink and Lenin scenes have grounded interactive memory actions", async ({ page }) => {
+  const scenes = {
+    klyuchi:[
+      ["Вспомнить сюрприз","surprise","Она сказала, что скучает"],
+      ["Пройтись по посёлку","village","показала тебе посёлок"],
+      ["Выйти к рельсам","rails","переживала из-за экзаменов"]
+    ],
+    arena:[
+      ["Вспомнить билеты","arena-tickets","два билета"],
+      ["Заговориться перед льдом","arena-talk","почти забыли о представлении"],
+      ["Посмотреть на неё","arena-look","не мог оторвать от неё глаз"],
+      ["Вспомнить поцелуй в щёчку","arena-kiss","в щёчку"]
+    ],
+    dk:[
+      ["Посмотреть на голубые розы","dk-roses","голубых роз"],
+      ["Вспомнить объятие","dk-hug","самым главным"],
+      ["Вернуться к танцу","dk-dance","танцевали"],
+      ["Вспомнить первый поцелуй в губы","dk-first-kiss","первый поцелуй именно в губы"]
+    ],
+    rink:[
+      ["Приехать на каток","rink-arrival","купили билеты"],
+      ["Выйти на лёд","rink-skating","пару раз упал"],
+      ["Вспомнить коробочку","rink-gift","из-под «Скандика»"]
+    ],
+    lenin:[
+      ["Вернуться в то лето","lenin-summer","целый летний период"],
+      ["Вспомнить концерты","lenin-festivals","фестивали"],
+      ["Найти очередное зеркало","lenin-mirrors","не пропускали ни одного"],
+      ["Танцевать и петь","lenin-joy","танцевали, смеялись"]
+    ]
+  };
+  for (const [id, actions] of Object.entries(scenes)) {
+    const place = await page.evaluate(id => window.__goatTest.locations().find(p => p.id === id), id);
+    await page.evaluate(({x,y}) => window.__goatTest.setPlayer(x,y), place);
+    await page.waitForFunction(id => window.__goatTest.nearby() === id, id);
+    await page.keyboard.press("e");
+    const controls = page.locator("#scene-interactions");
+    await expect(controls).toBeVisible();
+    await expect(controls.locator("button")).toHaveCount(actions.length);
+    for (const [label,moment,copy] of actions) {
+      const action = page.getByRole("button", {name:label});
+      await action.click();
+      await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", moment);
+      await expect(page.locator("#dialog-text")).toContainText(copy);
+      await expect(action).toHaveClass(/selected/);
+    }
+    await page.locator("#dialog-close").click();
+  }
+});

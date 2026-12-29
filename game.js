@@ -105,7 +105,7 @@
       setTransferStatus("Не удалось прочитать копию. Текущий прогресс не изменён.",true);
     }
   }
-  const player = {x:150,y:330,r:13,speed:190,face:1,faceY:0,moving:false,walkPhase:0,moveX:0,moveY:0};
+  const player = {x:150,y:330,r:13,speed:220,face:1,faceY:0,moving:false,walkPhase:0,moveX:0,moveY:0};
   // Her boyfriend is a real companion on the walk: he follows with a gentle delay.
   const boyfriend = {x:116,y:365,face:1,faceY:0,moving:false,walkPhase:0,moveX:0,moveY:0};
   const keys = new Set();

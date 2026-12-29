@@ -1079,6 +1079,8 @@ canvas{
 /* Compact, reliable touch layout: hotspots stay fully inside the artwork. */
 @media(max-width:650px){
   .scene-hotspots{
+    box-sizing:border-box;
+    width:auto;
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
     align-content:center;
@@ -1087,6 +1089,7 @@ canvas{
     padding:12px;
   }
   .scene-hotspots .scene-hotspot{
+    box-sizing:border-box;
     position:relative;
     inset:auto;
     left:auto;

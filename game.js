@@ -36,7 +36,7 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...saved])); }
     catch { document.getElementById("progress-label").textContent = "Не удалось сохранить"; }
   }
-  // Keep multiple open tabs in sync without replacing progress with stale state.
+  // Progress is additive: a stale tab must never erase chapters saved in another tab.
   window.addEventListener("storage", event => {
     if (event.key !== STORAGE_KEY && event.key !== null) return;
     let incoming = [];
@@ -44,8 +44,11 @@
       const value = event.key === null ? null : JSON.parse(event.newValue || "[]");
       if (Array.isArray(value)) incoming = value.filter(id => typeof id === "string" && validStoryIds.has(id));
     } catch { return; }
-    saved.clear();
+    const before = saved.size;
     incoming.forEach(id => saved.add(id));
+    if (saved.size === before) return;
+    // Publish the union so every open tab converges on the same progress.
+    persistSaved();
     renderPlaces();
     renderProgress();
     renderAlbum();

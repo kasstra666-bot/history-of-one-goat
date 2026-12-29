@@ -51,6 +51,11 @@
 .album-card span{display:block;margin-top:9px;color:#cbd4d0;font:12px/1.55 system-ui,sans-serif}
 .album-card[data-chapter-status="saved"]{border-color:#d9b77c88}
 .album-card[data-chapter-status="unvisited"] small{color:#aeb9b7}
+.album-card .album-reading-label{margin-top:10px;color:#c6d1cb;font-size:9px;letter-spacing:.08em}
+.album-reading-track{display:block;height:5px;margin-top:7px!important;border-radius:8px;background:#ffffff18;overflow:hidden}
+.album-reading-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c88d72,#e6bd7a);transition:width .25s ease}
+.album-card[data-chapter-status="saved"] .album-reading-track i{background:#d9bd84}
+.album-card:focus-visible .album-reading-track{outline:2px solid #e6bd7a;outline-offset:3px}
 .dialog-actions{flex-wrap:wrap}
 #dialog-next-chapter{border-color:#d9b77c88;color:#f3d6a4}
 .album-empty{padding:20px 15px;border:1px dashed #ffffff35;border-radius:12px;color:#c0ccca;font:13px/1.7 system-ui,sans-serif;text-align:center}

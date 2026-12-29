@@ -696,7 +696,7 @@ canvas{position:relative;z-index:0}
   .affection-button{right:9px;bottom:58px}
   .interact-button{right:9px;bottom:9px}
   .bottom-bar{padding:10px 12px;border-radius:13px}
-  .dialog-art{height:142px}
+  .dialog-art{height:180px}
   .place-row{min-height:70px;padding:11px 12px}
 }
 @media(prefers-reduced-motion:reduce){

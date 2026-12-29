@@ -23,11 +23,16 @@
   function nextChapterFor(id){const index=storyOrder.indexOf(id);return index>=0&&index<storyOrder.length-1?locations.find(place=>place.id===storyOrder[index+1]):null;}
   const STORAGE_KEY = "goat-memories";
   const STORY_PROGRESS_KEY = "goat-story-progress";
+  const DISCOVERIES_KEY = "goat-discovered-details";
   const validStoryIds = new Set(locations.map(place=>place.id));
   const storyProgressIds = new Set(["klyuchi","arena","dk","rink","lenin","iris","studio","home"]);
   function readStoryProgress(){try{const value=JSON.parse(localStorage.getItem(STORY_PROGRESS_KEY)||"{}");const result={};if(value&&typeof value==="object"&&!Array.isArray(value))Object.entries(value).forEach(([id,index])=>{if(storyProgressIds.has(id)&&Number.isInteger(index)&&index>=0)result[id]=index;});return result;}catch{return {};}}
   const savedStoryProgress=readStoryProgress();
   function persistStoryProgress(){try{localStorage.setItem(STORY_PROGRESS_KEY,JSON.stringify(savedStoryProgress));}catch{}}
+  function readDiscoveries(){try{const value=JSON.parse(localStorage.getItem(DISCOVERIES_KEY)||"{}");const result={};if(value&&typeof value==="object"&&!Array.isArray(value))Object.entries(value).forEach(([id,keys])=>{if(storyProgressIds.has(id)&&Array.isArray(keys))result[id]=new Set(keys.filter(key=>typeof key==="string"&&key.length<=100));});return result;}catch{return {};}}
+  const savedDiscoveries=readDiscoveries();
+  function persistDiscoveries(){try{localStorage.setItem(DISCOVERIES_KEY,JSON.stringify(Object.fromEntries(Object.entries(savedDiscoveries).map(([id,keys])=>[id,[...keys]]))));}catch{}}
+  function mergeDiscoveries(incoming){let changed=false;if(!incoming||typeof incoming!=="object"||Array.isArray(incoming))return false;Object.entries(incoming).forEach(([id,keys])=>{if(!storyProgressIds.has(id)||!Array.isArray(keys))return;if(!savedDiscoveries[id])savedDiscoveries[id]=new Set();keys.forEach(key=>{if(typeof key==="string"&&key.length<=100&&!savedDiscoveries[id].has(key)){savedDiscoveries[id].add(key);changed=true;}});});return changed;}
   function mergeStoryProgress(incoming){let changed=false;if(incoming&&typeof incoming==="object"&&!Array.isArray(incoming))Object.entries(incoming).forEach(([id,index])=>{if(!storyProgressIds.has(id)||!Number.isInteger(index)||index<0)return;const bounded=Math.min(index,storyCollections[id].length-1),current=savedStoryProgress[id]??-1;if(bounded>current){savedStoryProgress[id]=bounded;changed=true;}else if(current>bounded)changed=true;});Object.entries(savedStoryProgress).forEach(([id,index])=>{if(!incoming||incoming[id]===undefined||incoming[id]<index)changed=true;});return changed;}
   function readSaved() {
     try {
@@ -44,8 +49,9 @@
   }
   // Progress is additive: a stale tab must never erase chapters saved in another tab.
   window.addEventListener("storage", event => {
-    if(event.key!==STORAGE_KEY&&event.key!==STORY_PROGRESS_KEY&&event.key!==null)return;
-    if(event.key===STORY_PROGRESS_KEY){try{const incoming=JSON.parse(event.newValue||"{}");if(mergeStoryProgress(incoming)){persistStoryProgress();if(activeStoryId&&storyCollections[activeStoryId]){storyIndices[activeStoryId]=Math.max(storyIndices[activeStoryId],savedStoryProgress[activeStoryId]??0);renderStoryMoment();}renderProgress();}}catch{}return;}
+    if(event.key!==STORAGE_KEY&&event.key!==STORY_PROGRESS_KEY&&event.key!==DISCOVERIES_KEY&&event.key!==null)return;
+    if(event.key===DISCOVERIES_KEY){try{const incoming=JSON.parse(event.newValue||"{}");if(mergeDiscoveries(incoming)){persistDiscoveries();renderAlbum();}}catch{}return;}
+    if(event.key===STORY_PROGRESS_KEY){try{const incoming=JSON.parse(event.newValue||"{}");if(mergeStoryProgress(incoming)){persistStoryProgress();if(activeStoryId&&storyCollections[activeStoryId]){storyIndices[activeStoryId]=Math.max(storyIndices[activeStoryId],savedStoryProgress[activeStoryId]??0);renderStoryMoment();}renderProgress();renderAlbum();}}catch{}return;}
     let incoming = [];
     try {
       const value = event.key === null ? null : JSON.parse(event.newValue || "[]");
@@ -65,7 +71,7 @@
     if(status){status.textContent=message;status.dataset.state=isError?"error":"success";}
   }
   function exportProgress() {
-    const payload={format:"history-of-one-goat-save",version:2,saved:[...saved],storyProgress:{...savedStoryProgress},exportedAt:new Date().toISOString()};
+    const payload={format:"history-of-one-goat-save",version:3,saved:[...saved],storyProgress:{...savedStoryProgress},discoveries:Object.fromEntries(Object.entries(savedDiscoveries).map(([id,keys])=>[id,[...keys]])),exportedAt:new Date().toISOString()};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
     const url=URL.createObjectURL(blob),link=document.createElement("a");
     link.href=url;link.download="istoriya-odnoy-kozy-save.json";
@@ -77,7 +83,7 @@
     if(!file)return;
     try{
       const payload=JSON.parse(await file.text());
-      if(!payload||payload.format!=="history-of-one-goat-save"||![1,2].includes(payload.version)||!Array.isArray(payload.saved))throw new Error("Неподдерживаемый формат");
+      if(!payload||payload.format!=="history-of-one-goat-save"||![1,2,3].includes(payload.version)||!Array.isArray(payload.saved))throw new Error("Неподдерживаемый формат");
       const imported=[...new Set(payload.saved.filter(id=>typeof id==="string"&&validStoryIds.has(id)))];
       const before=saved.size;
       imported.forEach(id=>saved.add(id));
@@ -90,9 +96,11 @@
           if(bounded>current){advancedMoments+=bounded-Math.max(0,current);savedStoryProgress[id]=bounded;}
         });
       }
+      if(payload.version===3)mergeDiscoveries(payload.discoveries);
       Object.keys(storyIndices).forEach(id=>{storyIndices[id]=Math.max(storyIndices[id],savedStoryProgress[id]??0);});
-      persistSaved();persistStoryProgress();renderPlaces();renderProgress();renderAlbum();
-      setTransferStatus("Добавлено новых воспоминаний: "+added+" · восстановлено шагов истории: "+advancedMoments+". Текущий прогресс сохранён.");
+      persistSaved();persistStoryProgress();if(payload.version===3)persistDiscoveries();renderPlaces();renderProgress();renderAlbum();
+      const detailsCount=Object.values(savedDiscoveries).reduce((sum,keys)=>sum+keys.size,0);
+      setTransferStatus("Добавлено новых воспоминаний: "+added+" · восстановлено шагов истории: "+advancedMoments+" · исследовано деталей: "+detailsCount+". Текущий прогресс сохранён.");
     }catch{
       setTransferStatus("Не удалось прочитать копию. Текущий прогресс не изменён.",true);
     }
@@ -406,25 +414,35 @@
     ],
     home:[
       {label:"Акварельные шалости",moment:"home-watercolor",caption:"Цветные следы наших проделок",text:"Мы красили друг друга акварелью и вместе дурачились."},
-      {label:"Приготовить что-нибудь",moment:"home-cooking",caption:"Готовим вместе",text:"Мы вместе готовили. Я не называю конкретные блюда — важно, что даже обычные дела становились нашим общим временем."},
+      {label:"Приготовить что-нибудь",moment:"home-everyday",caption:"Готовим вместе",text:"Мы вместе готовили. Я не называю конкретные блюда — важно, что даже обычные дела становились нашим общим временем."},
       {label:"Навести порядок",moment:"home-cleaning",caption:"Убираемся вдвоём",text:"Мы вместе убирались — ещё одна часть нашей повседневной жизни в однокомнатной квартире."},
       {label:"Вспомнить праздники",moment:"home-holidays",caption:"Праздники в нашем гнёздышке",text:"Мы отмечали праздники дома. Квартира была нашим уютным местом, потому что мы были там вместе."}
     ]
   };
+  function recordDiscovery(id,key,button){
+    if(!savedDiscoveries[id])savedDiscoveries[id]=new Set();
+    const isNew=!savedDiscoveries[id].has(key);
+    savedDiscoveries[id].add(key);
+    if(isNew){persistDiscoveries();renderAlbum();}
+    if(button){button.classList.add("discovered");button.setAttribute("aria-pressed","true");}
+  }
   function renderSceneInteractions(id){
     const root=document.getElementById("scene-interactions");
     root.replaceChildren();
     const actions=sceneInteractions[id]||[];
     root.hidden=actions.length===0;
-    actions.forEach(action=>{
+    actions.forEach((action,index)=>{
+      const discoveryKey=id+":"+(action.id||index);
       const button=document.createElement("button");
-      button.type="button";button.className="scene-interaction";if(action.id)button.dataset.action=action.id;button.textContent=action.label;
+      button.type="button";button.className="scene-interaction";if(action.id)button.dataset.action=action.id;button.dataset.discoveryKey=discoveryKey;button.textContent=action.label;
+      const discovered=Boolean(savedDiscoveries[id]?.has(discoveryKey));button.classList.toggle("discovered",discovered);button.setAttribute("aria-pressed",String(discovered));
       button.addEventListener("click",()=>{
         const art=document.getElementById("dialog-art");
         art.dataset.moment=action.moment;
         document.getElementById("dialog-art-caption").textContent=action.caption;
         document.getElementById("dialog-text").textContent=action.text;
         root.querySelectorAll("button").forEach(item=>item.classList.toggle("selected",item===button));
+        recordDiscovery(id,discoveryKey,button);
       });
       root.appendChild(button);
     });
@@ -531,6 +549,13 @@
         const progressLabel=document.createElement("small");
         progressLabel.className="album-reading-label";
         progressLabel.textContent=completed?"ГЛАВА СОХРАНЕНА":savedIndex===undefined?"ЧТЕНИЕ НЕ НАЧАТО":"ПРОЧИТАНО: МОМЕНТ "+(savedIndex+1)+" ИЗ "+moments.length;
+        const actions=sceneInteractions[id]||[];
+        if(actions.length){
+          const found=actions.filter((action,actionIndex)=>savedDiscoveries[id]?.has(id+":"+(action.id||actionIndex))).length;
+          const discoveryLabel=document.createElement("small");discoveryLabel.className="album-discovery-label";discoveryLabel.textContent="ИССЛЕДОВАНО ДЕТАЛЕЙ: "+found+" ИЗ "+actions.length;
+          const discoveryTrack=document.createElement("span");discoveryTrack.className="album-discovery-track";discoveryTrack.setAttribute("role","progressbar");discoveryTrack.setAttribute("aria-label","Исследованные детали главы «"+place.name+"»");discoveryTrack.setAttribute("aria-valuemin","0");discoveryTrack.setAttribute("aria-valuemax",String(actions.length));discoveryTrack.setAttribute("aria-valuenow",String(found));
+          const discoveryFill=document.createElement("i");discoveryFill.style.width=(found/actions.length*100)+"%";discoveryTrack.appendChild(discoveryFill);card.append(discoveryLabel,discoveryTrack);
+        }
         const track=document.createElement("span");
         track.className="album-reading-track";
         track.setAttribute("role","progressbar");

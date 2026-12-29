@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: goat-game-preview
+  group: goat-game-preview-v2
   cancel-in-progress: true
 
 jobs:

@@ -8,6 +8,41 @@ test.beforeEach(async ({ page }) => {
   await page.waitForFunction(() => Boolean(window.__goatTest));
 });
 
+
+test("chapter reading position survives reload and continue story resumes the exact moment", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan"])));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  const place=await page.evaluate(() => window.__goatTest.locations().find(item => item.id === "klyuchi"));
+  await page.evaluate(({x,y}) => window.__goatTest.setPlayer(x,y), place);
+  await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog-step")).toHaveText("Момент 1 из 4");
+  await page.locator("#dialog-next").click();
+  await expect(page.locator("#dialog-step")).toHaveText("Момент 2 из 4");
+  expect(await page.evaluate(() => window.__goatTest.storyProgress().klyuchi)).toBe(1);
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  await expect(page.locator("#continue-story")).toHaveText("Продолжить: Посёлок Ключи · момент 2 из 4 →");
+  await page.locator("#continue-story").click();
+  await page.evaluate(({x,y}) => window.__goatTest.setPlayer(x,y), place);
+  await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog-step")).toHaveText("Момент 2 из 4");
+});
+
+test("chapter reading positions merge monotonically between tabs", async ({ page, context }) => {
+  const stale=await context.newPage();
+  await stale.goto("/?test=1");
+  await stale.waitForFunction(() => Boolean(window.__goatTest));
+  await page.evaluate(() => localStorage.setItem("goat-story-progress", JSON.stringify({klyuchi:2,arena:1})));
+  await expect.poll(() => stale.evaluate(() => window.__goatTest.storyProgress())).toEqual({klyuchi:2,arena:1});
+  await stale.evaluate(() => localStorage.setItem("goat-story-progress", JSON.stringify({klyuchi:0,arena:2})));
+  await expect.poll(() => page.evaluate(() => window.__goatTest.storyProgress())).toEqual({klyuchi:2,arena:2});
+  await expect.poll(() => stale.evaluate(() => window.__goatTest.storyProgress())).toEqual({klyuchi:2,arena:2});
+  await stale.close();
+});
+
 test("continue story guides a new player to chapter one and skips saved chapters", async ({ page }) => {
   const button=page.locator("#continue-story");
   await expect(button).toHaveText("Продолжить: Японский домик →");

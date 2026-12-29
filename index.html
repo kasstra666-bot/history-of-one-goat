@@ -64,13 +64,13 @@
     <aside class="restaurant-note" aria-live="polite"><strong id="object-title">Осмотритесь вокруг</strong><p id="object-copy">Можно изучить предметы или пройти отдельную последовательность первой встречи. Декорации художественные; события основаны на моих воспоминаниях.</p></aside>
     <div class="restaurant-actions"><button id="restaurant-save" class="primary-button">Сохранить воспоминание</button><button id="restaurant-next" class="secondary-button" hidden>Перейти к главе «Ключи»</button></div>
   </section>
-  <section id="places-panel" class="side-panel" aria-hidden="true">
-    <div class="panel-head"><div><span class="eyebrow">МОЯ ЗИМНЯЯ КАРТА ВОСПОМИНАНИЙ</span><h2>Куда отправимся?</h2></div><button id="close-panel" class="icon-button" aria-label="Закрыть">×</button></div>
+  <section id="places-panel" class="side-panel" role="dialog" aria-modal="true" aria-labelledby="places-title" aria-hidden="true">
+    <div class="panel-head"><div><span class="eyebrow">МОЯ ЗИМНЯЯ КАРТА ВОСПОМИНАНИЙ</span><h2 id="places-title">Куда отправимся?</h2></div><button id="close-panel" class="icon-button" aria-label="Закрыть">×</button></div>
     <div id="places-list" class="places-list"></div>
     <p class="panel-note">Это условная карта моей истории, а не точная навигация. Отметки показывают места воспоминаний и не обещают точный маршрут до входа.</p>
   </section>
-  <section id="album-panel" class="side-panel album-panel" aria-hidden="true">
-    <div class="panel-head"><div><span class="eyebrow">МОЯ ИСТОРИЯ</span><h2>Альбом воспоминаний</h2></div><button id="close-album" class="icon-button" aria-label="Закрыть альбом">×</button></div>
+  <section id="album-panel" class="side-panel album-panel" role="dialog" aria-modal="true" aria-labelledby="album-title" aria-hidden="true">
+    <div class="panel-head"><div><span class="eyebrow">МОЯ ИСТОРИЯ</span><h2 id="album-title">Альбом воспоминаний</h2></div><button id="close-album" class="icon-button" aria-label="Закрыть альбом">×</button></div>
     <p class="album-intro">Девять глав, которые я проживаю и вспоминаю от первого лица. Порядок альбома повторяет порядок рассказанных воспоминаний, но не утверждает точную хронологию. Открывайте любую главу и сохраняйте её, когда будете готовы.</p>
     <div class="album-tools" aria-label="Резервная копия прогресса">
       <button id="export-progress" class="secondary-button" type="button">Скачать копию</button>

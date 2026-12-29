@@ -862,3 +862,26 @@ test("invalid save import leaves existing progress untouched", async ({ page }) 
   await expect(page.locator("#save-transfer-status")).toHaveText("Не удалось прочитать копию. Текущий прогресс не изменён.");
   expect(await page.evaluate(() => window.__goatTest.saved())).toEqual(["japan"]);
 });
+
+
+test("map and album drawers expose modal dialog semantics while open", async ({ page }) => {
+  const map = page.locator("#places-panel");
+  await expect(map).toHaveAttribute("role", "dialog");
+  await expect(map).toHaveAttribute("aria-modal", "true");
+  await expect(map).toHaveAttribute("aria-labelledby", "places-title");
+  await page.locator("#map-toggle").click();
+  await expect(map).toHaveAttribute("aria-hidden", "false");
+  await expect(page.locator("#places-title")).toHaveText("Куда отправимся?");
+  await page.keyboard.press("Escape");
+  await expect(map).toHaveAttribute("aria-hidden", "true");
+
+  const album = page.locator("#album-panel");
+  await expect(album).toHaveAttribute("role", "dialog");
+  await expect(album).toHaveAttribute("aria-modal", "true");
+  await expect(album).toHaveAttribute("aria-labelledby", "album-title");
+  await page.locator("#album-toggle").click();
+  await expect(album).toHaveAttribute("aria-hidden", "false");
+  await expect(page.locator("#album-title")).toHaveText("Альбом воспоминаний");
+  await page.keyboard.press("Escape");
+  await expect(album).toHaveAttribute("aria-hidden", "true");
+});

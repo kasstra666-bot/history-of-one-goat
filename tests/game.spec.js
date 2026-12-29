@@ -441,7 +441,7 @@ test("the studio scene lets the player set up the shoot and revisit the TikTok m
   await page.evaluate(() => window.__goatTest.setPlayer(285, 520));
   await page.waitForFunction(() => window.__goatTest.nearby() === "studio");
   await page.keyboard.press("e");
-  await expect(page.locator("#scene-interactions button")).toHaveCount(3);
+  await expect(page.locator("#scene-interactions button")).toHaveCount(4);
   await page.getByRole("button", { name: "Выставить свет" }).click();
   await expect(page.locator("#dialog-art-caption")).toHaveText("Вы сами настраиваете свет");
   await page.getByRole("button", { name: "Снять TikTok" }).click();
@@ -457,7 +457,7 @@ test("the home scene offers interactive watercolor, cooking, cleaning and holida
   await page.getByRole("button", { name: "Акварельные шалости" }).click();
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "home-watercolor");
   await page.getByRole("button", { name: "Приготовить что-нибудь" }).click();
-  await expect(page.locator("#dialog-art-caption")).toHaveText("Обычный вечер на кухне");
+  await expect(page.locator("#dialog-art-caption")).toHaveText("Готовите вместе");
   await page.getByRole("button", { name: "Навести порядок" }).click();
   await expect(page.locator("#dialog-text")).toContainText("вместе убирались");
   await page.getByRole("button", { name: "Вспомнить праздники" }).click();
@@ -466,7 +466,7 @@ test("the home scene offers interactive watercolor, cooking, cleaning and holida
 
 
 test("illustrated scene hotspots activate the matching memory objects", async ({ page }) => {
- const scenes={klyuchi:["Сюрприз","Посёлок","Рельсы"],arena:["Билеты","Разговор","Лёд","Поцелуй в щёчку"],dk:["Голубые розы","Объятие","Танец","Первый поцелуй"],rink:["Каток","Лёд","Подарок"],lenin:["Летние прогулки","Фестивали","Зеркало","Песни и танцы"],iris:["Фотографии","Два кулона"],studio:["Кольцо","Свет и камера","TikTok"],home:["Акварель","Готовка","Уборка","Праздники"]};
+ const scenes={klyuchi:["Сюрприз","Посёлок","Рельсы"],arena:["Билеты","Разговор","Лёд","Поцелуй в щёчку"],dk:["Голубые розы","Объятие","Танец","Первый поцелуй"],rink:["Каток","Лёд","Подарок"],lenin:["Летние прогулки","Фестивали","Зеркало","Песни и танцы"],iris:["Фотографии","Два кулона"],studio:["Кольцо","Свет","Камера","TikTok"],home:["Акварель","Готовка","Уборка","Праздники"]};
  for(const [id,labels] of Object.entries(scenes)){
   const place=await page.evaluate(id=>window.__goatTest.locations().find(p=>p.id===id),id);
   await page.evaluate(({x,y})=>window.__goatTest.setPlayer(x,y),place);

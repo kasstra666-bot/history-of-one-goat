@@ -26,7 +26,7 @@ test("memory album shows reading progress for every chapter and full completion 
 
   const arena=page.locator('[data-chapter-id="arena"]');
   await expect(arena.locator(".album-reading-label")).toHaveText("ГЛАВА СОХРАНЕНА");
-  await expect(arena.locator('[role="progressbar"]')).toHaveAttribute("aria-valuenow","3");
+  await expect(arena.locator('[role="progressbar"]')).toHaveAttribute("aria-valuenow","4");
   const home=page.locator('[data-chapter-id="home"]');
   await expect(home.locator(".album-reading-label")).toHaveText("ПРОЧИТАНО: МОМЕНТ 1 ИЗ 4");
   await expect(page.locator('[data-chapter-id="japan"] .album-reading-label')).toHaveText("6 МОМЕНТОВ ПЕРВОЙ ВСТРЕЧИ");

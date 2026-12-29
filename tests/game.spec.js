@@ -632,7 +632,7 @@ test("all memory chapters show distinct illustrated keepsake hotspots", async ({
     lenin:[["summer","Вернуться в то лето","lenin-summer"],["festival","Вспомнить концерты","lenin-festivals"],["mirror","Найти очередное зеркало","lenin-mirrors"],["sing","Танцевать и петь","lenin-joy"]],
     iris:[["iris-photo","Рассмотреть фотографии","iris-session"],["pendants","Посмотреть на кулоны","iris-gift"]],
     studio:[["ring","Вспомнить кольцо","studio-ring"],["camera","Выставить свет","studio-setup"],["camera","Настроить камеру","studio-setup"],["video","Снять TikTok","studio-fun"]],
-    home:[["watercolor","Акварельные шалости","home-watercolor"],["cooking","Приготовить что-нибудь","home-everyday"],["cleaning","Навести порядок","home-everyday"],["holiday","Вспомнить праздники","home-holidays"]]
+    home:[["watercolor","Акварельные шалости","home-watercolor"],["cooking","Приготовить что-нибудь","home-cooking"],["cleaning","Навести порядок","home-cleaning"],["holiday","Вспомнить праздники","home-holidays"]]
   };
   for (const [id, objects] of Object.entries(expected)) {
     const place = await page.evaluate(id => window.__goatTest.locations().find(p => p.id === id), id);

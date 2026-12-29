@@ -443,3 +443,33 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
   .dialog-art{height:clamp(170px,48vw,220px)}
   .dialog-art[data-scene="iris"]:after{background-size:100% 100%}
 }
+
+
+/* Separate everyday home memories into two distinct visual beats. */
+.dialog-art[data-moment="home-cooking"]{
+  background-image:
+    radial-gradient(ellipse at 50% 40%,#e6c99c 0 9%,transparent 10%),
+    linear-gradient(180deg,#566b68 0%,#c0b096 57%,#675748 58%,#342e29 100%);
+}
+.dialog-art[data-moment="home-cooking"]:after{
+  background-image:
+    radial-gradient(ellipse at 50% 63%,#9b7860 0 15%,transparent 16%),
+    radial-gradient(ellipse at 50% 59%,#d7c5a3 0 12%,transparent 13%),
+    radial-gradient(circle at 46% 54%,#e9d9b9 0 2px,transparent 3px),
+    radial-gradient(circle at 54% 54%,#e9d9b9 0 2px,transparent 3px),
+    linear-gradient(0deg,#4d4035 0 17%,transparent 18%),
+    radial-gradient(ellipse at 50% 28%,#f3d9a5 0 7%,transparent 22%);
+}
+.dialog-art[data-moment="home-cleaning"]{
+  background-image:
+    linear-gradient(180deg,#647975 0%,#c9baa0 56%,#766453 57%,#39322d 100%),
+    radial-gradient(ellipse at 50% 25%,#f1d9a7 0 8%,transparent 24%);
+}
+.dialog-art[data-moment="home-cleaning"]:after{
+  background-image:
+    linear-gradient(112deg,transparent 0 47%,#b9a17d 47.5% 49%,transparent 49.5%),
+    linear-gradient(68deg,transparent 0 51%,#8f9d91 51.5% 53%,transparent 53.5%),
+    radial-gradient(ellipse at 47% 77%,#b5a38b 0 10%,transparent 11%),
+    radial-gradient(ellipse at 56% 77%,#d2c0a0 0 10%,transparent 11%),
+    linear-gradient(0deg,#4c4036 0 17%,transparent 18%);
+}

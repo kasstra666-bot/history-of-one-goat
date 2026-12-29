@@ -490,7 +490,7 @@
   document.addEventListener("goat:request-memory-state",()=>document.dispatchEvent(new CustomEvent("goat:memory-state",{detail:{saved:saved.has("japan")}})));
   document.addEventListener("goat:next-chapter",()=>{const next=nextChapterFor("japan");if(next)chooseDestination(next)});
   function closeDialog(){document.getElementById("scene-interactions").replaceChildren();document.getElementById("scene-interactions").hidden=true;document.querySelector("#dialog-art .scene-hotspots")?.remove();const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}
-  function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%"}
+  function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%";const next=storyOrder.find(id=>!saved.has(id));const button=document.getElementById("continue-story"),guidance=document.getElementById("journey-guidance");if(button&&guidance){if(next){const place=locations.find(item=>item.id===next);button.textContent="Продолжить: "+place.name+" →";guidance.textContent=count?"Следующее несохранённое воспоминание ждёт впереди.":"Начните с первой главы — я проведу вас по нашей истории.";button.setAttribute("aria-label","Продолжить историю: "+place.name)}else{button.textContent="Прочитать последнее письмо →";guidance.textContent="Все девять воспоминаний собраны. Осталась последняя страница.";button.setAttribute("aria-label","Открыть последнее письмо")}}}
   function renderAlbum(){
     const root=document.getElementById("album-list"),empty=document.getElementById("album-empty");
     if(!root||!empty)return;
@@ -601,6 +601,7 @@
   const clearMovement=()=>keys.clear();
   window.addEventListener("blur",clearMovement);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)clearMovement();});
+  document.getElementById("continue-story").onclick=()=>{const next=storyOrder.find(id=>!saved.has(id));if(!next){openEpilogue();return;}chooseDestination(locations.find(place=>place.id===next));};
   document.getElementById("interact").onclick=interact;document.getElementById("affection-button").onclick=sayAffection;document.getElementById("dialog-close").onclick=closeDialog;document.getElementById("map-toggle").onclick=()=>{closeAlbum();panelReturnFocus=document.activeElement;const p=document.getElementById("places-panel");p.classList.add("open");p.setAttribute("aria-hidden","false");focusPanel(p)};
   document.getElementById("album-toggle").onclick=()=>{closePlaces();panelReturnFocus=document.activeElement;const a=document.getElementById("album-panel");renderAlbum();a.classList.add("open");a.setAttribute("aria-hidden","false");focusPanel(a)};
   document.getElementById("close-album").onclick=closeAlbum;document.getElementById("close-panel").onclick=closePlaces;

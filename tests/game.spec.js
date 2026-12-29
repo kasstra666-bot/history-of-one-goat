@@ -35,6 +35,10 @@ test("reduced-motion preference stops decorative snow and pulses without disabli
 test("map panel receives keyboard focus and Escape returns it to the opener", async ({ page }) => {
   await page.locator("#map-toggle").click();
   await expect(page.locator("#close-panel")).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.locator("#places-list .place-row").last()).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#close-panel")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.locator("#map-toggle")).toBeFocused();
   await expect(page.locator("#places-panel")).not.toHaveClass(/open/);
@@ -45,6 +49,10 @@ test("memory dialog receives focus and Escape restores the previous control", as
   await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
   await page.locator("#interact").click();
   await expect(page.locator("#dialog")).toHaveClass(/open/);
+  await expect(page.locator("#dialog-close")).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.locator("#dialog-done")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.locator("#dialog-close")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.locator("#interact")).toBeFocused();

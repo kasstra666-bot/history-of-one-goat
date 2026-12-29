@@ -510,6 +510,21 @@
     // Some remote keyboards/browsers omit physical e.code; accept Russian-layout labels and legacy keyCode too.
     return codeMap[e.code] || keyMap[e.key] || ({69:"e",81:"q",87:"w",65:"a",83:"s",68:"d"}[e.keyCode]) || (e.key.length===1?e.key.toLowerCase():e.key);
   }
+  // Keep keyboard focus inside the active modal or drawer.
+  window.addEventListener("keydown",e=>{
+    if(e.key!=="Tab")return;
+    const restaurant=document.getElementById("restaurant-scene");
+    const dialog=document.getElementById("dialog");
+    const album=document.getElementById("album-panel");
+    const places=document.getElementById("places-panel");
+    const scope=restaurant&&!restaurant.hidden?restaurant:dialog.classList.contains("open")?dialog:album.classList.contains("open")?album:places.classList.contains("open")?places:null;
+    if(!scope)return;
+    const focusable=[...scope.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>!el.hidden&&getComputedStyle(el).visibility!=="hidden"&&el.getClientRects().length);
+    if(!focusable.length){e.preventDefault();return;}
+    const first=focusable[0],last=focusable[focusable.length-1],active=document.activeElement;
+    if(e.shiftKey&&(active===first||!scope.contains(active))){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&(active===last||!scope.contains(active))){e.preventDefault();first.focus();}
+  },{capture:true});
   window.addEventListener("keydown",e=>{
     const k=movementKey(e);
     if(["w","a","s","d","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(k))e.preventDefault();

@@ -307,7 +307,7 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 @media(prefers-reduced-motion:reduce){.dialog-art,.dialog-art:after{transition:none}}
 
 /* Clickable keepsakes and environmental details inside each illustrated memory scene. */
-.dialog-art{overflow:hidden}.scene-hotspots{position:absolute;inset:0;z-index:4;pointer-events:none}.scene-hotspots[hidden]{display:none}
+.dialog-art{position:relative;overflow:hidden}.scene-hotspots{position:absolute;inset:0;z-index:4;pointer-events:none}.scene-hotspots[hidden]{display:none}
 .scene-hotspot{position:absolute;left:var(--hotspot-x,50%);top:var(--hotspot-y,48%);transform:translate(-50%,-50%);max-width:clamp(74px,15%,126px);min-height:34px;padding:7px 10px;border:1px solid #f5e5c6cc;border-radius:999px;background:#172b35c9;color:#fff5df;font:600 10px/1.15 system-ui,sans-serif;box-shadow:0 4px 18px #07151b88,0 0 0 3px #f2dfbd22;backdrop-filter:blur(5px);cursor:pointer;pointer-events:auto;white-space:normal;animation:hotspot-arrive .35s ease both}
 .scene-hotspot:before{content:"";position:absolute;inset:-5px;border:1px solid #f7e8c455;border-radius:inherit;pointer-events:none}
 .scene-hotspot:hover,.scene-hotspot:focus-visible{background:#f0d8aa;color:#263b42;outline:2px solid #fff2d8;outline-offset:3px}

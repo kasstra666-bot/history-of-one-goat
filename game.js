@@ -128,31 +128,123 @@
   }
   function draw(){
     ctx.clearRect(0,0,W,H);
-    const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#9eafba");bg.addColorStop(.55,"#c5d0d1");bg.addColorStop(1,"#8fa5a8");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-    // snowy ground and quiet winter texture
-    ctx.fillStyle="#e3e9e7";for(let i=0;i<42;i++){const x=(i*173)%W,y=(i*97)%H;ctx.globalAlpha=.25;ctx.beginPath();ctx.ellipse(x,y,26+(i%4)*7,9+(i%3)*4,0,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
-    // streets with snow banks
-    ctx.lineCap="round";ctx.strokeStyle="#eef1ed";ctx.lineWidth=43;roads.forEach(r=>{ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke()});
-    ctx.strokeStyle="#89999a";ctx.lineWidth=35;roads.forEach(r=>{ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke()});
-    ctx.strokeStyle="#d9cda9";ctx.lineWidth=2;ctx.setLineDash([12,14]);roads.forEach(r=>{ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke()});ctx.setLineDash([]);
-    // cozy buildings with snowy roofs and glowing windows
-    buildings.forEach((b,i)=>{
-      ctx.fillStyle="#788b8c";roundedRect(ctx,b.x,b.y+5,b.w,b.h,5);ctx.fill();
-      ctx.fillStyle=["#b9c6c3","#d0d2c8","#aebfbd","#d6d3c8"][b.t];roundedRect(ctx,b.x-3,b.y-1,b.w+6,b.h*.34,5);ctx.fill();
-      ctx.fillStyle="#fff8e2";for(let wx=b.x+9;wx<b.x+b.w-4;wx+=17){ctx.shadowColor="#ffd88b";ctx.shadowBlur=7;ctx.fillRect(wx,b.y+13,5,7);ctx.fillRect(wx,b.y+b.h-15,5,6)}ctx.shadowBlur=0;
-      ctx.strokeStyle="#eef4f1";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(b.x-2,b.y+5);ctx.lineTo(b.x+b.w+2,b.y+5);ctx.stroke();
+    // A hand-illustrated winter town: layered paper, painted snow, warm windows and
+    // recognizable silhouettes make this a story map rather than a flat board.
+    const bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#728c98");bg.addColorStop(.38,"#b4c6c8");bg.addColorStop(1,"#dce2d9");
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    // Distant roofs and soft atmospheric ridges.
+    for(let i=0;i<7;i++){
+      const x=i*165-45,y=35+(i%3)*18;
+      ctx.fillStyle=i%2?"#9cabb0":"#879ca3";
+      ctx.beginPath();ctx.moveTo(x,y+58);ctx.lineTo(x+52,y+5);ctx.lineTo(x+110,y+58);ctx.lineTo(x+158,y+18);ctx.lineTo(x+205,y+68);ctx.lineTo(x+205,y+125);ctx.lineTo(x,y+125);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#edf0e9";ctx.globalAlpha=.7;ctx.beginPath();ctx.moveTo(x+39,y+20);ctx.lineTo(x+52,y+5);ctx.lineTo(x+67,y+20);ctx.lineTo(x+57,y+16);ctx.lineTo(x+51,y+23);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+    }
+    // Snow drifts and fine paper-grain flecks.
+    for(let i=0;i<115;i++){
+      const x=(i*137+19)%W,y=(i*83+31)%H;
+      ctx.fillStyle=i%3?"#f7f7ed":"#91a8a9";ctx.globalAlpha=.08+(i%5)*.025;
+      ctx.beginPath();ctx.ellipse(x,y,8+(i%6)*5,2+(i%3)*2,(i%7)*.2,0,Math.PI*2);ctx.fill();
+    }ctx.globalAlpha=1;
+    // Snow-covered neighborhood courtyards with irregular paths.
+    const courtyards=[[35,140,170,115],[330,55,215,105],[615,45,280,105],[45,345,205,115],[310,315,210,110],[620,300,270,115],[65,500,165,65],[710,500,220,65]];
+    courtyards.forEach(([x,y,w,h],i)=>{
+      ctx.fillStyle=i%2?"#b7c9c0":"#c6d2ca";roundedRect(ctx,x,y,w,h,18);ctx.fill();
+      ctx.strokeStyle="#e9eee5";ctx.lineWidth=2;ctx.setLineDash([3,7]);ctx.stroke();ctx.setLineDash([]);
+      for(let k=0;k<7;k++){const tx=x+15+(k*37)%(w-25),ty=y+13+(k*29)%(h-25);ctx.fillStyle="#f4f4e9";ctx.beginPath();ctx.ellipse(tx,ty,11,5,-.3,0,Math.PI*2);ctx.fill();}
     });
-    // park and its decorated New Year tree
-    ctx.fillStyle="#9fb4a8";roundedRect(ctx,360,320,155,95,18);ctx.fill();
-    for(let i=0;i<9;i++){const x=378+(i%3)*55,y=338+Math.floor(i/3)*29;ctx.fillStyle="#eaf0ed";ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill();drawTree(x,y-7,.42)}
-    drawTree(438,359,1.35);
-    // festive lights over the central street
-    ctx.strokeStyle="#5d5149";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(55,70);ctx.quadraticCurveTo(470,145,905,65);ctx.stroke();
-    const bulbs=["#e7b96d","#d77f78","#d9e6d7","#9ebbc5"];for(let i=0;i<23;i++){const x=65+i*37,y=75+Math.sin(i/22*Math.PI)*55;ctx.fillStyle=bulbs[i%4];ctx.shadowColor=bulbs[i%4];ctx.shadowBlur=10;ctx.beginPath();ctx.arc(x,y,3.2,0,Math.PI*2);ctx.fill()}ctx.shadowBlur=0;
-    // subtle map labels make the illustrated city feel like a readable game map
-    ctx.save();ctx.textAlign="left";ctx.fillStyle="#40585a";ctx.font="bold 10px system-ui";ctx.globalAlpha=.55;
-    ctx.fillText("МОЯ ИСТОРИЯ",48,48);
-    ctx.font="9px system-ui";ctx.fillText("НАШИ ВОСПОМИНАНИЯ",48,62);
+    // Main streets, sidewalks, plowed edges and fine dashed center markings.
+    ctx.lineCap="round";
+    roads.forEach((r,i)=>{
+      ctx.strokeStyle="#edf0e8";ctx.lineWidth=56;ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke();
+      ctx.strokeStyle="#c5ceca";ctx.lineWidth=45;ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke();
+      ctx.strokeStyle=i%2?"#8b9da1":"#87979b";ctx.lineWidth=34;ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke();
+      ctx.strokeStyle="#dce1d8";ctx.lineWidth=1.5;ctx.setLineDash([3,13]);ctx.beginPath();ctx.moveTo(r[0],r[1]);ctx.lineTo(r[2],r[3]);ctx.stroke();ctx.setLineDash([]);
+    });
+    // Crosswalks at the central junction.
+    ctx.save();ctx.translate(300,275);for(let i=0;i<8;i++){ctx.fillStyle="#e7e9df";ctx.globalAlpha=.78;ctx.fillRect(-34+i*10,-24,5,15);ctx.fillRect(-34+i*10,9,5,15);}ctx.restore();ctx.globalAlpha=1;
+    // Detailed low-rise houses: wall planes, deep roof shadows, snowy eaves,
+    // warm windows, chimneys and small entrance lights.
+    buildings.forEach((b,i)=>{
+      ctx.save();
+      ctx.fillStyle="#52676c55";roundedRect(ctx,b.x-2,b.y+12,b.w+9,b.h+7,7);ctx.fill();
+      const wall=["#8c9d9b","#b6b6a9","#84999a","#c1b9a9"][b.t];
+      ctx.fillStyle=wall;roundedRect(ctx,b.x,b.y+7,b.w,b.h,5);ctx.fill();
+      ctx.fillStyle=["#657e82","#8a9996","#6e8588","#9c9183"][b.t];ctx.beginPath();ctx.moveTo(b.x-7,b.y+11);ctx.lineTo(b.x+b.w*.48,b.y-9);ctx.lineTo(b.x+b.w+7,b.y+11);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#edf0e7";ctx.beginPath();ctx.moveTo(b.x-9,b.y+8);ctx.lineTo(b.x+b.w*.48,b.y-13);ctx.lineTo(b.x+b.w+9,b.y+8);ctx.lineTo(b.x+b.w+4,b.y+11);ctx.lineTo(b.x+b.w*.48,b.y-7);ctx.lineTo(b.x-4,b.y+11);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#fff0c8";ctx.shadowColor="#ffd78e";ctx.shadowBlur=9;
+      for(let wx=b.x+9;wx<b.x+b.w-5;wx+=17){ctx.fillRect(wx,b.y+19,7,9);ctx.fillRect(wx,b.y+b.h-13,6,7);}
+      ctx.shadowBlur=0;
+      ctx.fillStyle="#514b43";ctx.fillRect(b.x+b.w*.67,b.y-12,5,13);
+      ctx.fillStyle="#dce2d9";ctx.fillRect(b.x+b.w*.67-2,b.y-14,9,3);
+      ctx.fillStyle="#725b4b";ctx.fillRect(b.x+b.w*.42,b.y+b.h-12,9,19);
+      ctx.strokeStyle="#d9e1d9";ctx.lineWidth=1;ctx.strokeRect(b.x+5,b.y+14,b.w-10,b.h-19);
+      ctx.restore();
+    });
+    // Courtyard fences, benches and evergreen clusters.
+    for(let i=0;i<12;i++){
+      const x=28+(i*79)%900,y=120+(i*61)%420;
+      if(roads.some(r=>segmentNear(x,y,r,30)))continue;
+      ctx.strokeStyle="#e8e9df";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-12,y+7);ctx.lineTo(x+13,y+7);ctx.stroke();
+      ctx.strokeStyle="#8b9891";ctx.lineWidth=1;for(let n=0;n<5;n++){ctx.beginPath();ctx.moveTo(x-10+n*5,y+1);ctx.lineTo(x-10+n*5,y+12);ctx.stroke();}
+      if(i%2===0)drawTree(x+20,y+4,.55);
+    }
+    // A pocket park, winding paths, a fountain and the decorated tree.
+    ctx.fillStyle="#829f91";roundedRect(ctx,350,320,170,104,20);ctx.fill();
+    ctx.strokeStyle="#e6eee4";ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(365,385);ctx.quadraticCurveTo(430,330,505,395);ctx.stroke();
+    ctx.fillStyle="#b5c7c0";ctx.beginPath();ctx.ellipse(434,370,21,12,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#dce9e6";ctx.beginPath();ctx.ellipse(434,366,12,6,0,0,Math.PI*2);ctx.fill();
+    for(let i=0;i<12;i++){const x=365+(i*43)%145,y=330+(i*31)%83;drawTree(x,y,.36+(i%3)*.08);}
+    drawTree(438,359,1.28);
+    // Warm street lamps and their amber pools.
+    for(const [x,y] of [[110,270],[300,145],[590,245],[805,275],[450,490],[90,455],[875,85]]){
+      ctx.fillStyle="#f5d69a18";ctx.beginPath();ctx.arc(x,y,24,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle="#46585b";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y+10);ctx.lineTo(x,y-18);ctx.stroke();
+      ctx.fillStyle="#34494c";ctx.fillRect(x-6,y-20,12,5);
+      ctx.fillStyle="#ffe0a0";ctx.shadowColor="#ffcf83";ctx.shadowBlur=13;ctx.beginPath();ctx.arc(x,y-17,3.5,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+    }
+    // Landmark illustrations around the remembered places. The map is an
+    // intentionally stylized memory atlas, not a geographically exact street plan.
+    function landmark(x,y,type){
+      ctx.save();ctx.translate(x,y);
+      if(type==="japan"){
+        ctx.fillStyle="#634d43";ctx.fillRect(-24,-16,48,29);ctx.fillStyle="#a75e4e";ctx.beginPath();ctx.moveTo(-31,-14);ctx.lineTo(0,-36);ctx.lineTo(31,-14);ctx.closePath();ctx.fill();
+        ctx.fillStyle="#eee2c8";ctx.fillRect(-18,-12,36,24);ctx.fillStyle="#8c5145";ctx.fillRect(-5,-10,10,22);
+        ctx.fillStyle="#e6bd7a";ctx.fillRect(-21,-8,6,9);ctx.fillRect(15,-8,6,9);
+        ctx.fillStyle="#fff1d3";ctx.font="bold 8px Georgia";ctx.textAlign="center";ctx.fillText("和",0,-20);
+      }else if(type==="village"){
+        for(let n=0;n<3;n++){const xx=-24+n*23;ctx.fillStyle="#826c59";ctx.fillRect(xx,-5,19,18);ctx.fillStyle="#e8e7dc";ctx.beginPath();ctx.moveTo(xx-4,-5);ctx.lineTo(xx+9,-17);ctx.lineTo(xx+23,-5);ctx.closePath();ctx.fill();ctx.fillStyle="#e6bd7a";ctx.fillRect(xx+5,1,5,7);}
+        ctx.strokeStyle="#f0eee3";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-32,15);ctx.lineTo(34,15);ctx.stroke();
+      }else if(type==="arena"||type==="rink"){
+        ctx.fillStyle="#526d77";ctx.beginPath();ctx.roundRect(-33,-18,66,34,14);ctx.fill();
+        ctx.fillStyle="#e5ece8";ctx.beginPath();ctx.ellipse(0,-17,34,12,0,Math.PI,Math.PI*2);ctx.fill();
+        ctx.strokeStyle="#f0d9aa";ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,26,8,0,0,Math.PI*2);ctx.stroke();
+        ctx.fillStyle="#b9d7d7";ctx.fillRect(-25,-3,50,15);
+        ctx.fillStyle="#fff";ctx.font="bold 8px system-ui";ctx.textAlign="center";ctx.fillText(type==="arena"?"ARENA":"ICE",0,9);
+      }else if(type==="dk"){
+        ctx.fillStyle="#8a6d5d";ctx.fillRect(-25,-17,50,31);ctx.fillStyle="#e6e0d1";ctx.beginPath();ctx.moveTo(-31,-16);ctx.lineTo(0,-32);ctx.lineTo(31,-16);ctx.closePath();ctx.fill();
+        ctx.fillStyle="#d9bd84";ctx.fillRect(-5,-11,10,25);ctx.fillRect(-18,-7,7,8);ctx.fillRect(11,-7,7,8);
+      }else if(type==="lenin"){
+        ctx.strokeStyle="#f5e7c7";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-35,8);ctx.lineTo(35,8);ctx.stroke();
+        for(let n=0;n<5;n++){ctx.fillStyle=["#d9a96e","#c77e79","#e7e5d7"][n%3];ctx.beginPath();ctx.arc(-28+n*14,Math.sin(n)*6,3,0,Math.PI*2);ctx.fill();}
+      }else if(type==="iris"||type==="studio"){
+        ctx.fillStyle="#6e8585";ctx.fillRect(-22,-18,44,34);ctx.fillStyle="#e8d7b8";ctx.fillRect(-15,-12,30,22);
+        ctx.strokeStyle="#d9bd84";ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-1,9,0,Math.PI*2);ctx.stroke();
+        ctx.fillStyle="#7e9ca0";ctx.beginPath();ctx.arc(0,-1,4,0,Math.PI*2);ctx.fill();
+      }else if(type==="home"){
+        ctx.fillStyle="#8c7568";ctx.fillRect(-25,-16,50,31);ctx.fillStyle="#e7e4d8";ctx.beginPath();ctx.moveTo(-30,-15);ctx.lineTo(0,-33);ctx.lineTo(30,-15);ctx.closePath();ctx.fill();
+        ctx.fillStyle="#e6bd7a";ctx.fillRect(-15,-8,8,9);ctx.fillRect(7,-8,8,9);ctx.fillStyle="#60483c";ctx.fillRect(-4,0,9,15);
+      }
+      ctx.restore();
+    }
+    landmark(210,210,"japan");landmark(745,120,"village");landmark(710,390,"arena");
+    landmark(825,190,"dk");landmark(490,440,"rink");landmark(390,160,"lenin");
+    landmark(145,445,"iris");landmark(285,520,"studio");landmark(855,500,"home");
+    // Hand-lettered neighborhood labels, tiny compass and decorative cartography.
+    ctx.save();ctx.textAlign="left";ctx.fillStyle="#344f56";ctx.font="bold 11px Georgia";ctx.globalAlpha=.8;
+    ctx.fillText("ТИХИЕ УЛОЧКИ",42,32);ctx.font="9px system-ui";ctx.fillStyle="#536b70";ctx.fillText("СНЕЖНЫЙ ГОРОД НАШИХ ВСТРЕЧ",42,46);
+    ctx.textAlign="right";ctx.font="bold 10px Georgia";ctx.fillStyle="#47636a";ctx.fillText("СЕВЕР ↑",918,38);
+    ctx.globalAlpha=.45;ctx.strokeStyle="#47636a";ctx.lineWidth=1;ctx.beginPath();ctx.arc(900,72,13,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(900,56);ctx.lineTo(900,88);ctx.moveTo(884,72);ctx.lineTo(916,72);ctx.stroke();
     ctx.globalAlpha=1;ctx.restore();
     // A dotted guide marks the selected destination.
     if(destination){

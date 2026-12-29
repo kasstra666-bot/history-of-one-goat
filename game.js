@@ -28,7 +28,7 @@
   function readStoryProgress(){try{const value=JSON.parse(localStorage.getItem(STORY_PROGRESS_KEY)||"{}");const result={};if(value&&typeof value==="object"&&!Array.isArray(value))Object.entries(value).forEach(([id,index])=>{if(storyProgressIds.has(id)&&Number.isInteger(index)&&index>=0)result[id]=index;});return result;}catch{return {};}}
   const savedStoryProgress=readStoryProgress();
   function persistStoryProgress(){try{localStorage.setItem(STORY_PROGRESS_KEY,JSON.stringify(savedStoryProgress));}catch{}}
-  function mergeStoryProgress(incoming){let changed=false;if(incoming&&typeof incoming==="object"&&!Array.isArray(incoming))Object.entries(incoming).forEach(([id,index])=>{if(!storyProgressIds.has(id)||!Number.isInteger(index)||index<0)return;const bounded=Math.min(index,storyCollections[id].length-1);if(bounded>(savedStoryProgress[id]??-1)){savedStoryProgress[id]=bounded;changed=true;}});return changed;}
+  function mergeStoryProgress(incoming){let changed=false;if(incoming&&typeof incoming==="object"&&!Array.isArray(incoming))Object.entries(incoming).forEach(([id,index])=>{if(!storyProgressIds.has(id)||!Number.isInteger(index)||index<0)return;const bounded=Math.min(index,storyCollections[id].length-1),current=savedStoryProgress[id]??-1;if(bounded>current){savedStoryProgress[id]=bounded;changed=true;}else if(current>bounded)changed=true;});Object.entries(savedStoryProgress).forEach(([id,index])=>{if(!incoming||incoming[id]===undefined||incoming[id]<index)changed=true;});return changed;}
   function readSaved() {
     try {
       const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");

@@ -381,7 +381,9 @@
     let root=art.querySelector(".scene-hotspots");
     if(!root){root=document.createElement("div");root.className="scene-hotspots";root.setAttribute("aria-label","Интерактивные предметы и детали воспоминания");art.insertBefore(root,art.querySelector("small"));}
     root.replaceChildren();
-    (sceneHotspotObjects[id]||[]).forEach(([symbol,label,kind,actionId],index)=>{
+    const hotspotObjects=sceneHotspotObjects[id]||[];
+    root.dataset.count=String(hotspotObjects.length);
+    hotspotObjects.forEach(([symbol,label,kind,actionId],index)=>{
       const button=document.createElement("button");button.type="button";button.className="scene-hotspot";button.dataset.hotspot=String(index);button.dataset.object=kind;if(actionId)button.dataset.action=actionId;
       button.setAttribute("aria-label","Осмотреть: "+label);button.title=label;
       const glyph=document.createElement("span");glyph.className="hotspot-glyph";glyph.setAttribute("aria-hidden","true");glyph.textContent=symbol;

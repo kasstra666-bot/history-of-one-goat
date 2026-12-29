@@ -690,6 +690,12 @@ test("mobile memory hotspots stay inside the scene and respond to touch at compa
         expect(box.y + box.height).toBeLessThanOrEqual(artBox.y + artBox.height + 1);
         expect(box.width, id + " hotspot " + index + " should be finger-friendly").toBeGreaterThanOrEqual(44);
         expect(box.height, id + " hotspot " + index + " should be finger-friendly").toBeGreaterThanOrEqual(44);
+        for (let otherIndex=0; otherIndex<index; otherIndex++) {
+          const other=await hotspots.nth(otherIndex).boundingBox();
+          const overlapX=Math.max(0,Math.min(box.x+box.width,other.x+other.width)-Math.max(box.x,other.x));
+          const overlapY=Math.max(0,Math.min(box.y+box.height,other.y+other.height)-Math.max(box.y,other.y));
+          expect(overlapX===0||overlapY===0, id + " hotspots " + otherIndex + " and " + index + " should not overlap").toBe(true);
+        }
         await hotspot.tap();
         await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", actions[index][1]);
         await expect(page.getByRole("button", {name:actions[index][0]})).toHaveClass(/selected/);

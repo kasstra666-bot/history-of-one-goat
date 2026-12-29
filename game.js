@@ -382,6 +382,7 @@
     document.getElementById("dialog-done").onclick=()=>{const currentIndex=storyMoments?storyIndices[p.id]:0;if(storyMoments&&currentIndex<storyMoments.length-1){closeDialog();return;}if(!saved.has(p.id)){saved.add(p.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}closeDialog()};
   }
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
+  document.addEventListener("goat:request-memory-state",()=>document.dispatchEvent(new CustomEvent("goat:memory-state",{detail:{saved:saved.has("japan")}})));
   document.addEventListener("goat:next-chapter",()=>{const next=nextChapterFor("japan");if(next)chooseDestination(next)});
   function closeDialog(){document.getElementById("scene-interactions").replaceChildren();document.getElementById("scene-interactions").hidden=true;const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}
   function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%"}

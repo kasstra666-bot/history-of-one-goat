@@ -91,7 +91,7 @@ test("Q and E work when the browser reports Russian key labels without physical 
   await expect(page.locator("#restaurant-scene")).toBeVisible();
 });
 
-test("restaurant hotspot, save, return and album flow work", async ({ page }) => {
+test("restaurant save, chapter handoff and saved state persist", async ({ page }) => {
   await page.evaluate(() => window.__goatTest.setPlayer(210, 210));
   await page.waitForFunction(() => window.__goatTest.nearby() === "japan");
   await page.keyboard.press("e");
@@ -103,14 +103,18 @@ test("restaurant hotspot, save, return and album flow work", async ({ page }) =>
   await expect(page.locator("#restaurant-next")).toBeVisible();
   await page.locator("#restaurant-next").click();
   expect(await page.evaluate(() => window.__goatTest.destination())).toBe("klyuchi");
-  await page.waitForTimeout(50);
-  await page.locator("#restaurant-exit").click();
+  await expect(page.locator("#restaurant-scene")).toBeHidden();
   await page.locator("#album-toggle").click();
   await expect(page.locator("#album-list")).toContainText("Японский домик");
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("japan");
   await page.reload();
   await page.waitForFunction(() => Boolean(window.__goatTest));
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("japan");
+  await page.evaluate(() => window.__goatTest.setPlayer(210, 210));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "japan");
+  await page.keyboard.press("e");
+  await expect(page.locator("#restaurant-next")).toBeVisible();
+  await expect(page.locator("#restaurant-save")).toHaveText("Сохранено ✓");
 });
 
 

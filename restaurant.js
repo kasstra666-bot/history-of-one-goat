@@ -4,6 +4,17 @@
   if (!scene) return;
   const title = document.getElementById("object-title");
   const copy = document.getElementById("object-copy");
+  let memorySaved = false;
+  const saveButton = document.getElementById("restaurant-save");
+  const nextButton = document.getElementById("restaurant-next");
+  function renderSaveState() {
+    saveButton.textContent = memorySaved ? "Сохранено ✓" : "Сохранить воспоминание";
+    nextButton.hidden = !memorySaved;
+  }
+  document.addEventListener("goat:memory-state", event => {
+    memorySaved = Boolean(event.detail && event.detail.saved);
+    renderSaveState();
+  });
   const descriptions = {
     window: ["Зимнее окно", "За стеклом тихо падает снег. Это художественная деталь сцены, а не утверждение о том, что именно вы видели в тот вечер."],
     table: ["Столик первой встречи", "Здесь отмечено главное подтверждённое воспоминание: ваша первая личная встреча состоялась в суши-баре «Японский домик» на улице Химиков, 7."],
@@ -12,8 +23,9 @@
     af: ["Ваш секретный язык", "«Кис» — ваше ласковое обращение друг к другу. А «аф» — настоящее ваше «аф» друг другу, не аббревиатура, а маленький личный ритуал. Пусть в этой истории оно звучит именно по-вашему: «Кис, аф!»"]
   };
   function open() {
-    document.getElementById("restaurant-save").textContent = "Сохранить воспоминание";
-    document.getElementById("restaurant-next").hidden = true;
+    memorySaved = false;
+    renderSaveState();
+    document.dispatchEvent(new Event("goat:request-memory-state"));
     scene.hidden = false;
     scene.setAttribute("aria-hidden", "false");
     document.querySelector(".game-shell").hidden = true;
@@ -41,10 +53,10 @@
     document.dispatchEvent(new Event("goat:save-memory"));
     title.textContent = "Воспоминание сохранено";
     copy.textContent = "Первая встреча добавлена в ваш альбом воспоминаний.";
-    document.getElementById("restaurant-save").textContent = "Сохранено ✓";
-    document.getElementById("restaurant-next").hidden = false;
+    memorySaved = true;
+    renderSaveState();
   });
-  document.getElementById("restaurant-next").addEventListener("click", () => {
+  nextButton.addEventListener("click", () => {
     document.dispatchEvent(new Event("goat:next-chapter"));
     close();
   });

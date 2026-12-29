@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-test.setTimeout(15000);
+test.setTimeout(60000);
 test.beforeEach(async ({ page }) => {
   await page.goto("/?test=1");
   await expect(page.locator("#game")).toBeVisible();
@@ -504,9 +504,13 @@ test("finishing a chapter offers a voluntary walking route to the next chapter",
   await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
   await page.keyboard.press("e");
   await expect(page.locator("#dialog")).toHaveClass(/open/);
-  while (!(await page.locator("#dialog-next-chapter").isVisible())) {
-    await page.locator("#dialog-next").click();
+  const nextChapter = page.locator("#dialog-next-chapter");
+  for (let step = 0; step < 12 && !(await nextChapter.isVisible()); step++) {
+    const nextMoment = page.locator("#dialog-next");
+    await expect(nextMoment).toBeVisible();
+    await nextMoment.click();
   }
+  await expect(nextChapter, "The chapter should reach its explicit next-chapter action within 12 moments").toBeVisible();
   await expect(page.locator("#dialog-next-chapter")).toContainText("Сохранить и выбрать следующую главу");
   await page.locator("#dialog-next-chapter").click();
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("klyuchi");

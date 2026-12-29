@@ -625,10 +625,14 @@ test("Klyuchi, Arena, DK, Rink and Lenin scenes have grounded interactive memory
 
 test("all memory chapters show distinct illustrated keepsake hotspots", async ({ page }) => {
   const expected = {
-    klyuchi:["keepsake","village","rails"],arena:["tickets","memory","ice","kiss-cheek"],
-    dk:["blue-roses","embrace","dance","kiss-lips"],rink:["rink","skates","gift"],
-    lenin:["summer","festival","mirror","sing"],iris:["iris-photo","pendants"],
-    studio:["ring","camera","camera","video"],home:["watercolor","cooking","cleaning","holiday"]
+    klyuchi:[["keepsake","Вспомнить сюрприз"],["village","Пройтись по посёлку"],["rails","Выйти к рельсам"]],
+    arena:[["tickets","Вспомнить билеты"],["memory","Заговориться перед льдом"],["ice","Посмотреть на неё"],["kiss-cheek","Вспомнить поцелуй в щёчку"]],
+    dk:[["blue-roses","Посмотреть на голубые розы"],["embrace","Вспомнить объятие"],["dance","Вернуться к танцу"],["kiss-lips","Вспомнить первый поцелуй в губы"]],
+    rink:[["rink","Приехать на каток"],["skates","Выйти на лёд"],["gift","Вспомнить коробочку"]],
+    lenin:[["summer","Вернуться в то лето"],["festival","Вспомнить концерты"],["mirror","Найти очередное зеркало"],["sing","Танцевать и петь"]],
+    iris:[["iris-photo","Рассмотреть фотографии"],["pendants","Посмотреть на кулоны"]],
+    studio:[["ring","Вспомнить кольцо"],["camera","Выставить свет"],["camera","Настроить камеру"],["video","Снять TikTok"]],
+    home:[["watercolor","Акварельные шалости"],["cooking","Приготовить что-нибудь"],["cleaning","Навести порядок"],["holiday","Вспомнить праздники"]]
   };
   for (const [id, objects] of Object.entries(expected)) {
     const place = await page.evaluate(id => window.__goatTest.locations().find(p => p.id === id), id);
@@ -639,10 +643,15 @@ test("all memory chapters show distinct illustrated keepsake hotspots", async ({
     await expect(hotspots).toHaveCount(objects.length);
     for (let index=0; index<objects.length; index++) {
       const hotspot = hotspots.nth(index);
-      await expect(hotspot).toHaveAttribute("data-object", objects[index]);
+      await expect(hotspot).toHaveAttribute("data-object", objects[index][0]);
       await expect(hotspot.locator(".hotspot-glyph")).toBeVisible();
       await expect(hotspot.locator(".hotspot-caption")).not.toBeEmpty();
       await expect(hotspot).toHaveAttribute("aria-label", /^Осмотреть: /);
+      await hotspot.click();
+      const selectedAction = page.locator("#scene-interactions .scene-interaction.selected");
+      await expect(selectedAction).toHaveCount(1);
+      await expect(selectedAction).toHaveText(objects[index][1]);
+      await expect(page.locator("#dialog-art")).not.toHaveAttribute("data-moment", "");
     }
     await page.locator("#dialog-close").click();
   }

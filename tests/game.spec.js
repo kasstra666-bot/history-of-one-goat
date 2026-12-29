@@ -1004,11 +1004,11 @@ test("version two backups restore chapter moment positions without downgrading n
   await page.locator("#import-progress-file").setInputFiles({
     name:"complete-backup.json",mimeType:"application/json",
     buffer:Buffer.from(JSON.stringify({
-      format:"history-of-one-goat-save",version:2,saved:["klyuchi","arena"],
+      format:"history-of-one-goat-save",version:2,saved:["japan","klyuchi","arena"],
       storyProgress:{klyuchi:1,arena:3,home:999,unknown:8,dk:-1}
     }))
   });
-  await expect(page.locator("#save-transfer-status")).toHaveText("Добавлено новых воспоминаний: 2 · восстановлено шагов истории: 2. Текущий прогресс сохранён.");
+  await expect(page.locator("#save-transfer-status")).toHaveText("Добавлено новых воспоминаний: 2 · восстановлено шагов истории: 5. Текущий прогресс сохранён.");
   expect(await page.evaluate(() => window.__goatTest.storyProgress())).toEqual({klyuchi:2,arena:3,home:3});
-  await expect(page.locator("#continue-story")).toContainText("Продолжить: Ледовый дворец");
+  await expect(page.locator("#continue-story")).toContainText("Продолжить: ДК в посёлке Ключи");
 });

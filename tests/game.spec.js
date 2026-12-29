@@ -32,6 +32,41 @@ test("memory album shows reading progress for every chapter and full completion 
   await expect(page.locator('[data-chapter-id="japan"] .album-reading-label')).toHaveText("6 МОМЕНТОВ ПЕРВОЙ ВСТРЕЧИ");
 });
 
+test("chapter discoveries persist, appear in the album, and restore their explored state", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(745,120));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
+  await page.keyboard.press("e");
+  const firstDetail=page.locator("#scene-interactions button").first();
+  await expect(firstDetail).toHaveAttribute("aria-pressed","false");
+  await firstDetail.click();
+  await expect(firstDetail).toHaveAttribute("aria-pressed","true");
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("goat-discovered-details")).klyuchi)).toEqual(["klyuchi:0"]);
+  await page.locator("#dialog-close").click();
+  await page.locator("#album-toggle").click();
+  const card=page.locator('[data-chapter-id="klyuchi"]');
+  await expect(card.locator(".album-discovery-label")).toHaveText("ИССЛЕДОВАНО ДЕТАЛЕЙ: 1 ИЗ 3");
+  await expect(card.locator('[aria-label^="Исследованные детали"]')).toHaveAttribute("aria-valuenow","1");
+  await page.locator("#close-album").click();
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  await page.evaluate(() => window.__goatTest.setPlayer(745,120));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
+  await page.keyboard.press("e");
+  await expect(page.locator("#scene-interactions button").first()).toHaveAttribute("aria-pressed","true");
+});
+
+test("discovered details merge between tabs without losing older discoveries", async ({ page, context }) => {
+  const stale=await context.newPage();
+  await stale.goto("/?test=1");
+  await stale.waitForFunction(() => Boolean(window.__goatTest));
+  await page.evaluate(() => localStorage.setItem("goat-discovered-details",JSON.stringify({klyuchi:["klyuchi:0","klyuchi:1"]})));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  await stale.evaluate(() => localStorage.setItem("goat-discovered-details",JSON.stringify({klyuchi:["klyuchi:0","klyuchi:2"]})));
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("goat-discovered-details")).klyuchi.sort())).toEqual(["klyuchi:0","klyuchi:1","klyuchi:2"]);
+  await stale.close();
+});
+
 test("chapter reading position survives reload and continue story resumes the exact moment", async ({ page }) => {
   await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan"])));
   await page.reload();
@@ -594,6 +629,7 @@ test("album progress can be exported and safely merged from a backup", async ({ 
   await page.evaluate(() => window.__goatTest.setPlayer(745, 120));
   await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
   await page.keyboard.press("e");
+  await page.locator("#scene-interactions button").first().click();
   await page.locator("#dialog-next").click();
   await page.locator("#dialog-next").click();
   await page.locator("#dialog-next").click();
@@ -607,9 +643,10 @@ test("album progress can be exported and safely merged from a backup", async ({ 
   const filePath=await download.path();
   const payload=JSON.parse(await fs.readFile(filePath,"utf8"));
   expect(payload.format).toBe("history-of-one-goat-save");
-  expect(payload.version).toBe(2);
+  expect(payload.version).toBe(3);
   expect(payload.saved).toContain("klyuchi");
   expect(payload.storyProgress.klyuchi).toBe(3);
+  expect(payload.discoveries.klyuchi).toContain("klyuchi:0");
   await page.locator("#import-progress-file").setInputFiles({
     name:"backup.json",mimeType:"application/json",
     buffer:Buffer.from(JSON.stringify({format:"history-of-one-goat-save",version:1,saved:["arena","unknown-id"]}))

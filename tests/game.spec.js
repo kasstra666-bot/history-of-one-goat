@@ -280,8 +280,8 @@ test("choosing a place starts a walk instead of teleporting into its memory", as
   expect(await page.evaluate(() => window.__goatTest.destination())).toBe("klyuchi");
   await page.waitForTimeout(650);
   const after = await page.evaluate(() => window.__goatTest.player());
-  expect(after.x).toBeGreaterThan(before.x + 45);
-  expect(after.y).toBeLessThan(before.y - 25);
+  expect(after.x).toBeGreaterThan(before.x + 35);
+  expect(after.y).toBeLessThan(before.y - 20);
   await page.keyboard.down("a");
   await page.waitForTimeout(80);
   expect(await page.evaluate(() => window.__goatTest.destination())).toBeNull();

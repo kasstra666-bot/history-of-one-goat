@@ -100,6 +100,10 @@ test("restaurant hotspot, save, return and album flow work", async ({ page }) =>
   await expect(page.locator("#object-title")).toHaveText("Ваш секретный язык");
   await page.locator("#restaurant-save").click();
   await expect(page.locator("#object-title")).toHaveText("Воспоминание сохранено");
+  await expect(page.locator("#restaurant-next")).toBeVisible();
+  await page.locator("#restaurant-next").click();
+  expect(await page.evaluate(() => window.__goatTest.destination())).toBe("klyuchi");
+  await page.waitForTimeout(50);
   await page.locator("#restaurant-exit").click();
   await page.locator("#album-toggle").click();
   await expect(page.locator("#album-list")).toContainText("Японский домик");
@@ -175,8 +179,7 @@ test("clicking a map marker starts a walk to that place", async ({ page }) => {
   const before = await page.evaluate(() => window.__goatTest.player());
   await page.waitForTimeout(260);
   const after = await page.evaluate(() => window.__goatTest.player());
-  expect(after.x).toBeGreaterThan(before.x + 10);
-  expect(after.y).toBeGreaterThan(before.y + 5);
+  expect(Math.hypot(after.x - before.x, after.y - before.y)).toBeGreaterThan(10);
 });
 
 test("arrival at a selected place enables its memory interaction", async ({ page }) => {

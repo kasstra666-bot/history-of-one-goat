@@ -1112,3 +1112,24 @@ canvas{
     transform:none;
   }
 }
+
+
+/* Real-time 3D room. The old CSS-drawn set remains only as a graceful fallback
+   when WebGL or the external Three.js module is unavailable. */
+.restaurant-room.has-3d-room{background:#34434a}
+.restaurant-room.has-3d-room:before,.restaurant-room.has-3d-room:after{display:none}
+.goat-three-scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.goat-three-scene:active{cursor:grabbing}
+.restaurant-room.has-3d-room>.room-window,
+.restaurant-room.has-3d-room>.room-lantern,
+.restaurant-room.has-3d-room>.room-garland,
+.restaurant-room.has-3d-room>.room-wall-art,
+.restaurant-room.has-3d-room>.room-counter,
+.restaurant-room.has-3d-room>.room-table,
+.restaurant-room.has-3d-room>.room-chair,
+.restaurant-room.has-3d-room>.room-plant,
+.restaurant-room.has-3d-room>.room-character,
+.restaurant-room.has-3d-room>.room-sunbeam{display:none}
+.restaurant-room.has-3d-room>.room-moment{z-index:8;pointer-events:none;top:auto;bottom:16px;transform:translateX(-50%);background:#17262be8}
+.restaurant-room.has-3d-room>.room-hotspot{z-index:9}
+@media(max-width:650px){.restaurant-room.has-3d-room{min-height:490px}.restaurant-room.has-3d-room>.room-moment{bottom:12px;width:90%}}

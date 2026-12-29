@@ -633,13 +633,14 @@ test("the final letter unlocks only after all nine memories are saved", async ({
       await page.evaluate(({x,y})=>window.__goatTest.setPlayer(x,y),place);
       await page.waitForFunction(id=>window.__goatTest.nearby()===id,id);
       await page.keyboard.press("e");
-      const count=await page.locator("#dialog-next").isVisible();
+      await expect(page.locator("#dialog")).toHaveClass(/open/);
+      await expect(page.locator("#dialog-step")).toContainText("Момент 1 из");
       while(await page.locator("#dialog-next").isVisible()) await page.locator("#dialog-next").click();
       await page.locator("#dialog-done").click();
     }
     await expect.poll(() => page.evaluate(() => window.__goatTest.saved())).toContain(id);
   }
-  await expect(page.evaluate(() => window.__goatTest.saved())).toHaveLength(9);
+  expect(await page.evaluate(() => window.__goatTest.saved())).toHaveLength(9);
   await page.locator("#album-toggle").click();
   await expect(page.locator(".album-finale")).toBeVisible();
   await page.locator(".album-finale").click();

@@ -567,6 +567,19 @@
     });
     root.hidden=!root.childElementCount;
   }
+  let sceneAnimationFrame=null,sceneAnimationLast=0;
+  function stopSceneAnimation(){if(sceneAnimationFrame!==null)cancelAnimationFrame(sceneAnimationFrame);sceneAnimationFrame=null;sceneAnimationLast=0;}
+  function scheduleSceneAnimation(){
+    if(sceneAnimationFrame!==null||reduceMotion)return;
+    sceneAnimationFrame=requestAnimationFrame(now=>{
+      sceneAnimationFrame=null;
+      const dialog=document.getElementById("dialog");
+      if(!dialog?.classList.contains("open"))return;
+      if(now-sceneAnimationLast<40){scheduleSceneAnimation();return;}
+      sceneAnimationLast=now;
+      renderSceneArtwork();
+    });
+  }
   // Bespoke painterly scene renderer. Each memory is a complete space, not a gradient slideshow.
   function renderSceneArtwork(){
     const host=document.getElementById("dialog-art");
@@ -619,7 +632,7 @@
       for(let i=0;i<3;i++)ellipse(0,-222+i*27,2.2,2.2,her?"#aaa69c":"#727678");
       g.restore();
     };
-    const snow=(amount=80)=>{g.save();for(let i=0;i<amount;i++){const x=(i*157)%w,y=(i*83)%h;g.globalAlpha=.15+(i%5)*.06;ellipse(x,y,1+(i%3),1+(i%3),"#fff")}g.restore()};
+    const snow=(amount=80)=>{g.save();for(let i=0;i<amount;i++){const x=(i*157+Math.sin(elapsed*.7+i)*5)%w,y=((i*83+elapsed*(10+i%5)*.55)%h);g.globalAlpha=.15+(i%5)*.06;ellipse(x,y,1+(i%3),1+(i%3),"#fff")}g.restore()};
     const building=(x,y,ww,hh,wall,roof)=>{g.save();g.shadowColor="#0008";g.shadowBlur=25;rr(x,y,ww,hh,5,wall);g.restore();poly([[x-18,y+12],[x+ww*.48,y-55],[x+ww+18,y+12]],roof);line([[x-8,y+15],[x+ww*.48,y-48],[x+ww+8,y+15]],"#fff9e8",8);for(let j=0;j<Math.floor(ww/55);j++){rr(x+18+j*55,y+40,25,34,3,"#f5d69b");line([[x+30+j*55,y+42],[x+30+j*55,y+72]],"#604b3d",3)}};
     g.clearRect(0,0,w,h);
     // Scene-specific architecture and light.
@@ -728,6 +741,7 @@
     // Cinematic depth: foreground blur silhouettes, soft vignette and fine film grain.
     g.save();g.fillStyle=radial(600,270,650,"#ffffff18");g.fillRect(0,0,w,h);const v=g.createRadialGradient(600,300,180,600,300,760);v.addColorStop(0,"#00000000");v.addColorStop(1,"#08131b99");g.fillStyle=v;g.fillRect(0,0,w,h);g.restore();
     grain();
+    scheduleSceneAnimation();
   }
   function renderStoryMoment(){
     const moments=storyCollections[activeStoryId];
@@ -780,7 +794,7 @@
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
   document.addEventListener("goat:request-memory-state",()=>document.dispatchEvent(new CustomEvent("goat:memory-state",{detail:{saved:saved.has("japan")}})));
   document.addEventListener("goat:next-chapter",()=>{const next=nextChapterFor("japan");if(next)chooseDestination(next)});
-  function closeDialog(){document.getElementById("scene-interactions").replaceChildren();document.getElementById("scene-interactions").hidden=true;document.querySelector("#dialog-art .scene-hotspots")?.remove();const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}
+  function closeDialog(){stopSceneAnimation();document.getElementById("scene-interactions").replaceChildren();document.getElementById("scene-interactions").hidden=true;document.querySelector("#dialog-art .scene-hotspots")?.remove();const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}
   function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%";const next=storyOrder.find(id=>!saved.has(id));const button=document.getElementById("continue-story"),guidance=document.getElementById("journey-guidance");if(button&&guidance){if(next){const place=locations.find(item=>item.id===next),momentIndex=savedStoryProgress[next]??0,moments=storyCollections[next],resumeLabel=moments&&momentIndex>0?" · момент "+(momentIndex+1)+" из "+moments.length:"";button.textContent="Продолжить: "+place.name+resumeLabel+" →";guidance.textContent=momentIndex>0?"Я сохранила место, на котором остановилась в этой главе.":count?"Следующее несохранённое воспоминание ждёт впереди.":"Начните с первой главы — я проведу вас по нашей истории.";button.setAttribute("aria-label","Продолжить историю: "+place.name+resumeLabel)}else{button.textContent="Прочитать последнее письмо →";guidance.textContent="Все девять воспоминаний собраны. Осталась последняя страница.";button.setAttribute("aria-label","Открыть последнее письмо")}}}
   function renderAlbum(){
     const root=document.getElementById("album-list"),empty=document.getElementById("album-empty");

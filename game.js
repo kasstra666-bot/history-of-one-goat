@@ -524,6 +524,31 @@
       meta.textContent="ГЛАВА "+(index+1)+" ИЗ "+storyOrder.length+" · "+(saved.has(id)?"СОХРАНЕНО В АЛЬБОМ":"ЕЩЁ НЕ СОХРАНЕНО");
       const detail=document.createElement("span");detail.textContent=place.short;
       card.append(name,meta,detail);
+      const moments=storyCollections[id];
+      if(moments){
+        const savedIndex=savedStoryProgress[id];
+        const completed=saved.has(id);
+        const progressLabel=document.createElement("small");
+        progressLabel.className="album-reading-label";
+        progressLabel.textContent=completed?"ГЛАВА СОХРАНЕНА":savedIndex===undefined?"ЧТЕНИЕ НЕ НАЧАТО":"ПРОЧИТАНО: МОМЕНТ "+(savedIndex+1)+" ИЗ "+moments.length;
+        const track=document.createElement("span");
+        track.className="album-reading-track";
+        track.setAttribute("role","progressbar");
+        track.setAttribute("aria-label","Прогресс чтения главы «"+place.name+"»");
+        track.setAttribute("aria-valuemin","0");
+        track.setAttribute("aria-valuemax",String(moments.length));
+        track.setAttribute("aria-valuenow",String(completed?moments.length:savedIndex===undefined?0:savedIndex+1));
+        const fill=document.createElement("i");
+        fill.style.width=((completed?moments.length:savedIndex===undefined?0:savedIndex+1)/moments.length*100)+"%";
+        track.appendChild(fill);
+        card.append(progressLabel,track);
+      }else if(id==="japan"){
+        const progressLabel=document.createElement("small");
+        progressLabel.className="album-reading-label";
+        progressLabel.textContent="6 МОМЕНТОВ ПЕРВОЙ ВСТРЕЧИ";
+        card.appendChild(progressLabel);
+      }
+      card.setAttribute("aria-label",place.name+". "+meta.textContent+". "+detail.textContent);
       card.addEventListener("click",()=>{closeAlbum();openMemory(place)});
       root.appendChild(card);
     });

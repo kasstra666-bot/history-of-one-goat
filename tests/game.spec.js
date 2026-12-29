@@ -307,7 +307,7 @@ test("the G-Drive Arena chapter preserves the first cheek kiss as its final mome
   await expect(page.locator("#dialog-title")).toHaveText("Он смотрел на меня");
   await expect(page.locator("#dialog-text")).toContainText("он смотрел только на меня");
   await page.locator("#dialog-next").click();
-  await expect(page.locator("#dialog-title")).toHaveText("Первый поцелуй");
+  await expect(page.locator("#dialog-title")).toHaveText("Первый поцелуй в щёчку");
   await expect(page.locator("#dialog-text")).toContainText("впервые поцеловала его — в щёчку");
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "arena-kiss");
   await expect(page.locator("#dialog-next")).toBeHidden();
@@ -402,7 +402,7 @@ test("the iris surprise preserves the two pendants, two photos and her happiness
   await expect(page.locator("#dialog-title")).toHaveText("Сюрприз в Youreyes");
   await expect(page.locator("#dialog-text")).toContainText("я не люблю сюрпризы");
   await page.locator("#dialog-next").click();
-  await expect(page.locator("#dialog-title")).toHaveText("Две пары глаз");
+  await expect(page.locator("#dialog-title")).toHaveText("Две фотографии и два кулона");
   await expect(page.locator("#dialog-text")).toContainText("два кулона");
   await expect(page.locator("#dialog-text")).toContainText("две фотографии");
   await page.locator("#dialog-next").click();
@@ -420,7 +420,7 @@ test("the photo studio chapter gives the ring before the playful DIY photoshoot"
   await expect(page.locator("#dialog-text")).toContainText("до фотосъёмки");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Сами себе фотографы");
-  await expect(page.locator("#dialog-text")).toContainText("сами выставляли свет");
+  await expect(page.locator("#dialog-text")).toContainText("Сами выставляли свет");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Смех между кадрами");
   await expect(page.locator("#dialog-text")).toContainText("снимали TikTok");
@@ -637,7 +637,9 @@ test("the final letter unlocks only after all nine memories are saved", async ({
       while(await page.locator("#dialog-next").isVisible()) await page.locator("#dialog-next").click();
       await page.locator("#dialog-done").click();
     }
+    await expect.poll(() => page.evaluate(() => window.__goatTest.saved())).toContain(id);
   }
+  await expect(page.evaluate(() => window.__goatTest.saved())).toHaveLength(9);
   await page.locator("#album-toggle").click();
   await expect(page.locator(".album-finale")).toBeVisible();
   await page.locator(".album-finale").click();

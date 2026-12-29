@@ -45,21 +45,23 @@
       <div><span class="eyebrow">ГЛАВА ПЕРВАЯ · ЗИМА</span><h1>Японский домик</h1><p>Омск · улица Химиков, 7</p></div>
       <button id="restaurant-exit" class="primary-button">Вернуться на улицу</button>
     </header>
-    <div class="restaurant-room" role="group" aria-label="Зимний интерьер суши-бара">
-      <div class="room-window"><span class="window-snow"></span><i>❄</i><i>❄</i><i>❄</i></div>
-      <div class="room-lantern">✦</div><div class="room-garland">✧　●　✧　●　✧　●　✧</div>
-      <div class="room-wall-art">冬</div>
-      <div class="room-counter"></div><div class="room-table"><span></span></div>
-      <div class="room-chair chair-one"></div><div class="room-chair chair-two"></div>
-      <div class="room-plant">🌿</div>
-      <button class="room-hotspot hotspot-window" data-object="window">Окно <small>❄</small></button>
-      <button class="room-hotspot hotspot-table" data-object="table">Столик <small>✦</small></button>
-      <button class="room-hotspot hotspot-lantern" data-object="lantern">Фонарь <small>灯</small></button>
-      <button class="room-hotspot hotspot-entry" data-object="entry">Вход <small>↗</small></button>
+    <div class="restaurant-room" role="group" aria-label="Интерактивная сцена первой встречи в суши-баре">
+      <div class="room-depth room-ceiling"></div><div class="room-depth room-floor"></div>
+      <div class="room-window"><span class="window-snow"></span><i>❄</i><i>❄</i><i>❄</i><span class="window-glow"></span></div>
+      <div class="room-lantern">✦</div><div class="room-garland">✧　●　✧　●　✧　●　✧</div><div class="room-wall-art">冬</div>
+      <div class="room-counter"><span class="counter-shelf"></span></div><div class="room-table"><span class="table-glint"></span><span class="table-center"></span></div>
+      <div class="room-chair chair-one"></div><div class="room-chair chair-two"></div><div class="room-plant">🌿</div>
+      <div class="room-character heroine" aria-label="Девушка в белой водолазке и чёрных брюках"><span class="character-hair"></span><span class="character-head"></span><span class="character-body"></span><span class="character-legs"></span></div>
+      <div class="room-character player-character" aria-label="Парень в чёрной одежде и ушанке"><span class="character-hair"></span><span class="character-head"></span><span class="character-body"></span><span class="character-legs"></span><span class="character-hat"></span></div>
+      <div class="room-sunbeam" aria-hidden="true"></div>
+      <div class="room-moment" id="restaurant-moment" aria-live="polite"><span>ПЕРВАЯ ВСТРЕЧА</span><strong id="restaurant-moment-title">Вы увидели друг друга впервые</strong><p id="restaurant-moment-copy">Нажмите «Начать воспоминание», чтобы пройти эту встречу по её важным моментам.</p></div>
+      <button class="room-hotspot hotspot-window" data-object="window">Окно <small>❄</small></button><button class="room-hotspot hotspot-table" data-object="table">Столик <small>✦</small></button>
+      <button class="room-hotspot hotspot-lantern" data-object="lantern">Фонарь <small>灯</small></button><button class="room-hotspot hotspot-entry" data-object="entry">Вход <small>↗</small></button>
       <button class="room-hotspot hotspot-af" data-object="af">Наше «аф» <small>♥</small></button>
-      <div class="room-caption">Тёплый свет · зимний вечер · начало вашей истории</div>
+      <div class="room-caption">Первая встреча · «Японский домик» · Химиков, 7</div>
     </div>
-    <aside class="restaurant-note" aria-live="polite"><strong id="object-title">Осмотритесь вокруг</strong><p id="object-copy">Нажмите на подсвеченные предметы. Сцена передаёт настроение места, но не добавляет неподтверждённых деталей вашей встречи.</p></aside>
+    <div class="restaurant-story-controls"><span id="restaurant-story-progress">История ещё не началась</span><button id="restaurant-story-next" class="secondary-button">Начать воспоминание</button></div>
+    <aside class="restaurant-note" aria-live="polite"><strong id="object-title">Осмотритесь вокруг</strong><p id="object-copy">Можно изучить предметы или пройти отдельную последовательность первой встречи. Декорации художественные; события основаны на твоём рассказе.</p></aside>
     <div class="restaurant-actions"><button id="restaurant-save" class="primary-button">Сохранить воспоминание</button><button id="restaurant-next" class="secondary-button" hidden>Перейти к главе «Ключи»</button></div>
   </section>
   <section id="places-panel" class="side-panel" aria-hidden="true">

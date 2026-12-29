@@ -495,3 +495,14 @@ test("finishing a chapter offers a voluntary walking route to the next chapter",
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("klyuchi");
   expect(await page.evaluate(() => window.__goatTest.destination())).toBe("arena");
 });
+
+
+test("Japanese House plays the six confirmed first-meeting moments as an interactive scene", async ({ page }) => {
+ await page.evaluate(() => window.__goatTest.setPlayer(210,210));await page.waitForFunction(()=>window.__goatTest.nearby()==="japan");await page.keyboard.press("e");await expect(page.locator("#restaurant-scene")).toBeVisible();await expect(page.locator("#restaurant-story-progress")).toHaveText("История ещё не началась");
+ const next=page.locator("#restaurant-story-next"),moments=[["Она смутилась","покраснела, словно помидор"],["Вы обнялись","обнялись и вместе зашли внутрь"],["За одним столиком","заказали суши"],["Облака разошлись","солнечный свет осветил её лицо"],["Какие красивые глаза","Какие же у неё красивые глаза"]];
+ await next.click();await expect(page.locator("#restaurant-moment-title")).toHaveText("Вы увидели друг друга впервые");await expect(page.locator(".restaurant-room")).toHaveAttribute("data-story-step","meeting");
+ for(const [heading,detail] of moments){await next.click();await expect(page.locator("#restaurant-moment-title")).toHaveText(heading);await expect(page.locator("#restaurant-moment-copy")).toContainText(detail);}
+ await expect(page.locator(".restaurant-room")).toHaveAttribute("data-story-step","eyes");await expect(page.locator("#restaurant-story-progress")).toContainText("Момент 6 из 6");await expect(next).toHaveText("Пройти встречу ещё раз");
+ await page.locator('[data-object="table"]').click();await expect(page.locator("#object-copy")).toContainText("сидели друг напротив друга");await page.locator("#restaurant-save").click();await expect(page.locator("#restaurant-save")).toHaveText("Сохранено ✓");
+ await page.reload();await page.waitForFunction(()=>Boolean(window.__goatTest));await page.evaluate(()=>window.__goatTest.setPlayer(210,210));await page.waitForFunction(()=>window.__goatTest.nearby()==="japan");await page.keyboard.press("e");await expect(page.locator("#restaurant-next")).toBeVisible();await expect(page.locator("#restaurant-save")).toHaveText("Сохранено ✓");
+});

@@ -913,3 +913,22 @@ test("keyboard input never moves the heroine behind an open map, album, or memor
   expect(await page.evaluate(() => window.__goatTest.player())).toEqual(dialogPosition);
   await page.keyboard.press("Escape");
 });
+
+test("stale tab writes merge chapter progress instead of erasing newer saves", async ({ page, context }) => {
+  await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan"])));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  const staleTab = await context.newPage();
+  await staleTab.goto("/?test=1");
+  await staleTab.waitForFunction(() => Boolean(window.__goatTest));
+
+  await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan", "klyuchi", "home"])));
+  await expect.poll(() => staleTab.evaluate(() => window.__goatTest.saved())).toEqual(["japan", "klyuchi", "home"]);
+
+  // Simulate an old tab writing a snapshot that does not contain the newer chapters.
+  await staleTab.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan", "studio"])));
+  await expect.poll(() => page.evaluate(() => window.__goatTest.saved())).toEqual(["japan", "klyuchi", "home", "studio"]);
+  await expect.poll(() => staleTab.evaluate(() => window.__goatTest.saved())).toEqual(["japan", "klyuchi", "home", "studio"]);
+  await expect(page.locator("#progress-label")).toHaveText("4 из 9");
+  await staleTab.close();
+});

@@ -670,6 +670,7 @@
       reducedMotion:()=>reduceMotion,
       saved:()=>[...saved],
       storyProgress:()=>({...savedStoryProgress}),
+      recordStoryProgress:(id,index)=>{if(!storyProgressIds.has(id)||!Number.isInteger(index)||index<0)return;savedStoryProgress[id]=Math.min(index,storyCollections[id].length-1);persistStoryProgress();renderProgress();},
       nearby:()=>nearby?.id||null,
       locations:()=>locations.map(({id,x,y})=>({id,x,y}))
     };

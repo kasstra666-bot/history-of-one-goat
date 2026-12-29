@@ -765,3 +765,312 @@ canvas{position:relative;z-index:0}
 @keyframes character-breathe{0%,100%{translate:0 0}50%{translate:0 -2px}}
 @media(max-width:650px){.dialog-art{height:clamp(235px,62vw,330px)}.dialog-card{width:min(100%,620px);padding:18px 16px}.restaurant-room{min-height:clamp(430px,118vw,560px)}}
 @media(prefers-reduced-motion:reduce){.room-character{animation:none!important}}
+
+
+/* Cinematic no-generation visual pass: richer materials, depth and character detail. */
+:root{
+  --gold:#efd09a;
+  --cream:#f6efe3;
+  --muted:#b9c4c4;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% 0%,#8ca2a0 0,#344b52 30%,#17272e 66%,#080f15 100%);
+  background-attachment:fixed;
+}
+.game-shell{
+  gap:clamp(11px,1.5vw,18px);
+  filter:drop-shadow(0 24px 34px #0005);
+}
+.topbar{
+  padding:5px 3px 8px;
+}
+.brand-mark{
+  border-color:#f1d7a988;
+  background:radial-gradient(circle at 35% 25%,#fff3d522,#ffffff05 65%);
+  box-shadow:0 0 26px #f2d5a833,inset 0 1px #fff5;
+}
+.icon-button{
+  border-color:#f4e4ca35;
+  background:linear-gradient(145deg,#ffffff1c,#ffffff06);
+  box-shadow:inset 0 1px #ffffff20,0 5px 14px #0003;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.icon-button:hover{transform:translateY(-2px);border-color:#f0d39c99;background:#ffffff18}
+.scene-wrap{
+  border:1px solid #f1dfbd88;
+  border-radius:20px;
+  background:#263b43;
+  box-shadow:0 28px 85px #000a,0 0 0 5px #ffffff08,inset 0 1px #fff7;
+}
+.scene-wrap:before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,#dce9e91a,transparent 18%,transparent 75%,#07141b35),
+    radial-gradient(ellipse at 50% 45%,transparent 48%,#101f2b35 100%);
+  mix-blend-mode:soft-light;
+}
+.scene-wrap:after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+  background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 4px);
+  mask-image:linear-gradient(180deg,#000,transparent 25%,transparent 80%,#000);
+}
+canvas{
+  filter:saturate(1.08) contrast(1.035);
+}
+.location-chip,.hint-chip,.map-guide{
+  border-color:#f7e5c955;
+  background:linear-gradient(145deg,#172a31eF,#101d25d9);
+  box-shadow:0 8px 25px #07131a55,inset 0 1px #ffffff20;
+}
+.interact-button,.primary-button{
+  background:linear-gradient(145deg,#fff0c9,#e7c58d 48%,#bd8958);
+  box-shadow:0 8px 22px #0006,inset 0 1px #fff9,inset 0 -2px #815b3d33;
+  transition:transform .18s,filter .18s,box-shadow .18s;
+}
+.interact-button:hover,.primary-button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+  box-shadow:0 12px 26px #0007,inset 0 1px #fff9;
+}
+.secondary-button{
+  border:1px solid #e8c99577;
+  background:linear-gradient(145deg,#ffffff18,#ffffff08);
+  box-shadow:inset 0 1px #ffffff20,0 5px 16px #0003;
+}
+.bottom-bar{
+  padding:7px 5px 2px;
+}
+.progress-track{
+  height:6px;
+  background:#ffffff20;
+  box-shadow:inset 0 1px 3px #0007;
+}
+.progress-track i{
+  background:linear-gradient(90deg,#a9775c,#f0d19a 70%,#fff0c7);
+  box-shadow:0 0 12px #edca8a99;
+}
+.dialog-backdrop{
+  background:radial-gradient(ellipse at 50% 35%,#20343bd9,#050b11f2 75%);
+  backdrop-filter:blur(9px);
+}
+.dialog-card{
+  border:1px solid #f0d39c88;
+  background:
+    radial-gradient(ellipse at 10% 0%,#62736b44,transparent 42%),
+    linear-gradient(145deg,#344b50f7,#17272ffb 72%);
+  box-shadow:0 38px 110px #000e,0 0 0 1px #fff1,inset 0 1px #ffffff20;
+}
+.dialog-card .eyebrow{color:#f1d29a}
+.dialog-card p{color:#e9e8df}
+
+/* More dimensional illustrated chapter frames; the artwork remains procedural CSS/canvas. */
+.dialog-art{
+  height:clamp(230px,34vw,390px);
+  border:1px solid #f0d39c88;
+  border-radius:14px;
+  box-shadow:0 16px 38px #0007,inset 0 1px #fff7;
+  background-color:#263a43;
+}
+.dialog-art>.scene-renderer{
+  filter:saturate(1.12) contrast(1.06) brightness(1.015);
+  transform:scale(1.006);
+}
+.dialog-art:after{
+  display:block!important;
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,#08141b55,transparent 22%,transparent 70%,#07121966),
+    radial-gradient(ellipse at 50% 45%,transparent 48%,#07131b55 100%);
+}
+.dialog-art>small{
+  left:16px;
+  bottom:14px;
+  padding:7px 10px;
+  border:1px solid #ffffff35;
+  border-radius:20px;
+  background:#10212ac9;
+  backdrop-filter:blur(8px);
+  letter-spacing:.1em;
+}
+
+/* Japanese House: stronger perspective, practical light and tactile surfaces. */
+.restaurant-scene{
+  border-color:#f0d39c88;
+  background:
+    radial-gradient(ellipse at 50% 0%,#53676a55,transparent 50%),
+    linear-gradient(145deg,#263b40,#101b22 78%);
+  box-shadow:0 28px 85px #000a,inset 0 1px #ffffff1c;
+}
+.restaurant-room{
+  min-height:clamp(390px,58vw,600px);
+  border-color:#efd5a477;
+  background:
+    radial-gradient(ellipse at 76% 24%,#f8d99b35,transparent 24%),
+    linear-gradient(180deg,#172b34 0%,#40565a 42%,#554537 43%,#171c20 100%);
+  box-shadow:inset 0 0 130px #071016d9,0 24px 65px #000a;
+  perspective:1100px;
+}
+.restaurant-room:before{
+  background:
+    radial-gradient(ellipse at 72% 28%,#f4c87b40,transparent 26%),
+    linear-gradient(90deg,#0b171eaa,transparent 17% 83%,#0b171e99),
+    repeating-linear-gradient(90deg,transparent 0 112px,#101b204d 114px 118px),
+    linear-gradient(180deg,#172830,#405157 72%,#29373a);
+}
+.restaurant-room:after{
+  background:
+    repeating-linear-gradient(90deg,#211e1b 0 4px,#49372a 5px 104px,#29221e 106px 110px),
+    repeating-linear-gradient(0deg,transparent 0 35px,#d7b58a10 36px 38px),
+    linear-gradient(180deg,#795b40,#211c19);
+  box-shadow:inset 0 20px 36px #0b1115bb,0 -7px 20px #e5c18a20;
+}
+.room-window{
+  border-width:11px;
+  box-shadow:0 0 0 2px #d9bd91,0 0 42px #c7e3ed55,inset 0 0 30px #fff8;
+  transform:perspective(700px) rotateY(-3deg);
+}
+.room-window:after{
+  box-shadow:0 0 0 1px #d9c7a4;
+}
+.room-lantern{
+  box-shadow:0 0 55px #f4b96a99,0 12px 22px #0007,inset 0 0 12px #ffe9c655;
+}
+.room-table{
+  background:
+    radial-gradient(ellipse at 38% 22%,#e0bd8e 0,#a47b53 38%,#624632 74%,#30251e 100%);
+  box-shadow:0 18px 25px #0009,inset 0 4px 8px #fff3,inset 0 -10px 15px #1c1511aa;
+  transform:perspective(700px) rotateX(8deg);
+}
+.room-chair{
+  box-shadow:0 12px 18px #0008,inset 0 5px 8px #ffffff20;
+}
+.room-counter{
+  background:linear-gradient(180deg,#b08a63 0 8%,#76543c 10%,#49372d 100%);
+  box-shadow:0 16px 26px #0009,inset 0 8px 10px #fff2;
+}
+.room-character{
+  filter:drop-shadow(0 15px 12px #0009);
+  transform-style:preserve-3d;
+  translate:0 0;
+  animation:character-idle 4.8s ease-in-out infinite;
+}
+.room-character.player-character{animation-delay:-2.2s}
+.room-character .character-head{
+  background:
+    radial-gradient(ellipse at 34% 25%,#f1c8a5 0,#d8a27f 38%,#b77d60 72%,#875744 100%);
+  box-shadow:inset -6px -5px 0 #784d4238,inset 4px 3px 8px #fff4,0 5px 9px #0003;
+}
+.room-character .character-head:before{
+  content:"";
+  position:absolute;
+  left:7px;right:7px;top:19px;height:5px;
+  background:radial-gradient(ellipse at 22% 50%,#332a28 0 2px,transparent 3px),
+             radial-gradient(ellipse at 78% 50%,#332a28 0 2px,transparent 3px);
+  opacity:.9;
+}
+.room-character .character-head:after{
+  content:"";
+  position:absolute;
+  left:17px;top:34px;width:9px;height:4px;
+  border-bottom:1px solid #89574d;
+  border-radius:50%;
+  transform:rotate(-3deg);
+}
+.room-character .character-body{
+  box-shadow:inset 8px 0 12px #ffffff22,inset -9px 0 12px #0002,0 8px 12px #0003;
+}
+.room-character .character-body:before{
+  content:"";
+  position:absolute;
+  left:23%;right:23%;top:0;height:18px;
+  border-top:2px solid #ffffff55;
+  border-radius:50%;
+  opacity:.85;
+}
+.room-character .character-body:after{
+  content:"";
+  position:absolute;
+  left:50%;top:25px;bottom:10px;width:1px;
+  background:linear-gradient(transparent,#ffffff45 25%,#00000018 80%,transparent);
+}
+.room-character .character-legs{
+  filter:drop-shadow(0 4px 3px #0004);
+}
+.room-character .character-legs:after{
+  content:"";
+  position:absolute;
+  left:-2px;right:-2px;bottom:0;height:9px;
+  border-radius:50%;
+  background:linear-gradient(90deg,#080b0e,#44464a 48%,#0a0d10);
+  box-shadow:0 2px 4px #0008;
+}
+.room-character .character-hair{
+  background:linear-gradient(110deg,#171719,#4b3631 42%,#211b1a 75%,#100f10);
+  box-shadow:inset 0 4px 5px #ffffff18,0 3px 5px #0005;
+}
+.room-character.heroine .character-hair:after{
+  content:"";
+  position:absolute;
+  left:10px;top:4px;width:24px;height:3px;
+  border-radius:50%;
+  background:#8c6b5d88;
+  transform:rotate(-12deg);
+}
+.room-character.player-character .character-hat{
+  box-shadow:inset 0 4px 7px #ffffff20,0 4px 8px #0006;
+  border-bottom-color:#697272;
+}
+.room-sunbeam{
+  filter:blur(1px);
+  mix-blend-mode:screen;
+}
+.room-moment{
+  border:1px solid #f1d39b66;
+  background:linear-gradient(145deg,#17272de8,#101a20d9);
+  box-shadow:0 14px 35px #0007,inset 0 1px #ffffff20;
+  backdrop-filter:blur(12px);
+}
+.room-hotspot{
+  border-color:#f1d39b99;
+  background:linear-gradient(145deg,#243b42ed,#111e25e8);
+  box-shadow:0 8px 22px #0008,inset 0 1px #ffffff28,0 0 18px #f2d39a22;
+  transition:transform .18s,filter .18s,box-shadow .18s;
+}
+.room-hotspot:hover{
+  transform:translateY(-3px);
+  filter:brightness(1.12);
+  box-shadow:0 12px 26px #0009,0 0 24px #f2d39a55;
+}
+.restaurant-note{
+  border-left-color:#f0d39c;
+  background:linear-gradient(90deg,#f0d39c12,#ffffff06);
+  box-shadow:inset 0 1px #ffffff0d;
+}
+@keyframes character-idle{
+  0%,100%{translate:0 0}
+  50%{translate:0 -2px}
+}
+@media(max-width:650px){
+  .scene-wrap{border-radius:15px}
+  .restaurant-room{min-height:500px}
+  .dialog-art{height:clamp(210px,56vw,300px)}
+  .map-guide{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .room-character{animation:none}
+  .icon-button,.interact-button,.primary-button,.room-hotspot{transition:none}
+}

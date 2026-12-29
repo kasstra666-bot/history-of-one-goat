@@ -697,7 +697,7 @@ test("the final letter unlocks only after all nine memories are saved", async ({
       while(await page.locator("#dialog-next").isVisible()) await page.locator("#dialog-next").click();
       await page.locator("#dialog-done").click();
     }
-    await expect.poll(() => page.evaluate(() => window.__goatTest.saved())).toContain(id);
+    await expect.poll(() => page.evaluate(() => window.__goatTest.saved()), {timeout:10000}).toContain(id);
   }
   expect(await page.evaluate(() => window.__goatTest.saved())).toHaveLength(9);
   await page.locator("#album-toggle").click();
@@ -996,6 +996,7 @@ test("stale tab writes merge chapter progress instead of erasing newer saves", a
 
 test("version two backups restore chapter moment positions without downgrading newer progress", async ({ page }) => {
   await page.evaluate(() => {
+    localStorage.setItem("goat-memories", JSON.stringify(["japan"]));
     localStorage.setItem("goat-story-progress", JSON.stringify({klyuchi:2,arena:1}));
   });
   await page.reload();

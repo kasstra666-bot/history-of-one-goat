@@ -635,6 +635,15 @@
       }else if(pose==="skate"){
         line([[-39,-236],[-82,-195],[-100,-181]],coat,19);line([[39,-236],[82,-195],[100,-181]],coat,19);
         ellipse(-100,-181,10,12,"#c99675");ellipse(100,-181,10,12,"#c99675");
+      }else if(pose==="paint"){
+        const lift=Math.sin(elapsed*2.1+(her?0:1.1))*5;
+        line([[-39,-236],[-64,-190-lift],[-78,-155-lift]],coat,19);
+        line([[39,-236],[65,-190+lift],[78,-155+lift]],coat,19);
+        ellipse(-78,-153-lift,10,12,"#c99675");ellipse(78,-153+lift,10,12,"#c99675");
+      }else if(pose==="ring"){
+        line([[-39,-236],[-57,-177],[-46,-143]],coat,19);
+        line([[39,-236],[55,-196],[26,-180]],coat,19);
+        ellipse(-46,-141,10,12,"#c99675");ellipse(26,-180,10,12,"#c99675");
       }else{
         line([[-39,-236],[-57+sway,-177],[-46+sway,-143]],coat,19);line([[39,-236],[57-sway,-177],[46-sway,-143]],coat,19);
         ellipse(-46+sway,-141,10,12,"#c99675");ellipse(46-sway,-141,10,12,"#c99675");
@@ -713,7 +722,7 @@
       for(const x of [210,990]){line([[x,180],[x,490]],"#303b40",9);line([[x-42,180],[x+42,180]],"#303b40",9);rr(x-48,95,96,85,8,"#f1ead9","#a6a69a");glow(x,140,180,"#fff0c588")}
       line([[600,210],[600,490]],"#1c262b",13);rr(565,185,70,55,8,"#202c33","#65727a");ellipse(600,212,17,17,"#111b23","#a8b2ae");
       if(moment==="studio-ring"){glow(475,380,55,"#f5d9a0aa");ellipse(475,380,12,12,"#d7bd83")}
-      person(460,565,.65,"her");person(720,565,.65,"him");
+      person(460,565,.65,"her",moment==="studio-ring"?"ring":"stand");person(720,565,.65,"him","stand");
     }else{
       backdrop("#6f786f","#b5a48d","#8c7864");floor("#665448");
       // Modest one-room home, lived-in rather than luxurious.
@@ -723,8 +732,9 @@
       rr(150,350,360,125,22,"#7b6556");rr(170,330,320,70,16,"#a28a72");rr(555,390,230,45,9,"#806447");line([[585,435],[585,540]],"#40342b",12);line([[755,435],[755,540]],"#40342b",12);
       rr(830,280,250,75,5,"#8a765f");for(let i=0;i<4;i++)rr(850+i*55,220,38,55,3,"#665443");
       if(moment==="home-watercolor"){ellipse(570,385,10,7,"#b77f8c");ellipse(610,378,8,6,"#7e9eae");ellipse(640,390,9,6,"#c8a66c")}
-      if(moment==="home-cooking"){rr(855,320,110,24,5,"#c1b4a0");ellipse(910,312,24,7,"#ded4c0")}
-      person(485,560,.62,"her");person(700,560,.62,"him");
+      if(moment==="home-everyday"){rr(855,320,110,24,5,"#c1b4a0");ellipse(910,312,24,7,"#ded4c0")}
+      const homePose=moment==="home-watercolor"?"paint":"stand";
+      person(485,560,.62,"her",homePose);person(700,560,.62,"him",homePose);
     }
     // Shared 2.5D finishing pass: atmospheric perspective, reflected light and foreground depth.
     // These layers are deliberately procedural and do not invent story props or photo details.

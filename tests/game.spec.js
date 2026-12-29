@@ -20,13 +20,13 @@ test("memory album shows reading progress for every chapter and full completion 
 
   const klyuchi=page.locator('[data-chapter-id="klyuchi"]');
   await expect(klyuchi.locator(".album-reading-label")).toHaveText("ПРОЧИТАНО: МОМЕНТ 2 ИЗ 4");
-  await expect(klyuchi.locator('[role="progressbar"]')).toHaveAttribute("aria-valuenow","2");
-  const klyuchiWidth=await klyuchi.locator('[role="progressbar"] i').evaluate(el=>parseFloat(el.style.width));
+  await expect(klyuchi.locator(".album-reading-track")).toHaveAttribute("aria-valuenow","2");
+  const klyuchiWidth=await klyuchi.locator(".album-reading-track i").evaluate(el=>parseFloat(el.style.width));
   expect(klyuchiWidth).toBe(50);
 
   const arena=page.locator('[data-chapter-id="arena"]');
   await expect(arena.locator(".album-reading-label")).toHaveText("ГЛАВА СОХРАНЕНА");
-  await expect(arena.locator('[role="progressbar"]')).toHaveAttribute("aria-valuenow","4");
+  await expect(arena.locator(".album-reading-track")).toHaveAttribute("aria-valuenow","4");
   const home=page.locator('[data-chapter-id="home"]');
   await expect(home.locator(".album-reading-label")).toHaveText("ПРОЧИТАНО: МОМЕНТ 1 ИЗ 4");
   await expect(page.locator('[data-chapter-id="japan"] .album-reading-label')).toHaveText("6 МОМЕНТОВ ПЕРВОЙ ВСТРЕЧИ");
@@ -969,7 +969,7 @@ test("save import merges valid unique memories and reports only newly added chap
       saved: ["japan", "klyuchi", "home", "unknown", "klyuchi", 42]
     }))
   });
-  await expect(page.locator("#save-transfer-status")).toHaveText("Добавлено новых воспоминаний: 2 · восстановлено шагов истории: 0. Текущий прогресс сохранён.");
+  await expect(page.locator("#save-transfer-status")).toHaveText("Добавлено новых воспоминаний: 2 · восстановлено шагов истории: 0 · исследовано деталей: 0. Текущий прогресс сохранён.");
   expect(await page.evaluate(() => window.__goatTest.saved())).toEqual(["japan", "klyuchi", "home"]);
   await expect(page.locator("#progress-label")).toHaveText("3 из 9");
 });
@@ -1076,7 +1076,7 @@ test("version two backups restore chapter moment positions without downgrading n
       storyProgress:{klyuchi:1,arena:3,home:999,unknown:8,dk:-1}
     }))
   });
-  await expect(page.locator("#save-transfer-status")).toHaveText("Добавлено новых воспоминаний: 2 · восстановлено шагов истории: 5. Текущий прогресс сохранён.");
+  await expect(page.locator("#save-transfer-status")).toHaveText("Добавлено новых воспоминаний: 2 · восстановлено шагов истории: 5 · исследовано деталей: 0. Текущий прогресс сохранён.");
   expect(await page.evaluate(() => window.__goatTest.storyProgress())).toEqual({klyuchi:2,arena:3,home:3});
   await expect(page.locator("#continue-story")).toContainText("Продолжить: ДК в посёлке Ключи");
   await page.locator('[data-chapter-id="arena"]').click();

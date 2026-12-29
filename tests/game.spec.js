@@ -885,3 +885,31 @@ test("map and album drawers expose modal dialog semantics while open", async ({ 
   await page.keyboard.press("Escape");
   await expect(album).toHaveAttribute("aria-hidden", "true");
 });
+
+test("keyboard input never moves the heroine behind an open map, album, or memory dialog", async ({ page }) => {
+  await page.locator("#map-toggle").click();
+  const mapPosition = await page.evaluate(() => window.__goatTest.player());
+  await page.keyboard.down("d");
+  await page.waitForTimeout(180);
+  await page.keyboard.up("d");
+  expect(await page.evaluate(() => window.__goatTest.player())).toEqual(mapPosition);
+  await page.keyboard.press("Escape");
+
+  await page.locator("#album-toggle").click();
+  const albumPosition = await page.evaluate(() => window.__goatTest.player());
+  await page.keyboard.down("d");
+  await page.waitForTimeout(180);
+  await page.keyboard.up("d");
+  expect(await page.evaluate(() => window.__goatTest.player())).toEqual(albumPosition);
+  await page.keyboard.press("Escape");
+
+  await page.evaluate(() => window.__goatTest.setPlayer(745, 120));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
+  await page.keyboard.press("e");
+  const dialogPosition = await page.evaluate(() => window.__goatTest.player());
+  await page.keyboard.down("d");
+  await page.waitForTimeout(180);
+  await page.keyboard.up("d");
+  expect(await page.evaluate(() => window.__goatTest.player())).toEqual(dialogPosition);
+  await page.keyboard.press("Escape");
+});

@@ -300,3 +300,13 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 .dialog-art[data-moment="home-nest"]:after{background-image:linear-gradient(90deg,#37493f 0 9%,transparent 9.5% 90.5%,#37493f 91%),linear-gradient(0deg,#594a3e 0 22%,transparent 22.5%),linear-gradient(90deg,transparent 0 28%,#b38f68 28.5% 71.5%,transparent 72%),radial-gradient(ellipse at 50% 27%,#f8dfa8 0 9%,transparent 24%),radial-gradient(circle at 20% 32%,#e4c993 0 2px,transparent 3px),radial-gradient(circle at 80% 32%,#e4c993 0 2px,transparent 3px)}
 .dialog-art[data-moment="home-everyday"]:after{background-image:linear-gradient(90deg,transparent 0 26%,#b38f68 26.5% 73.5%,transparent 74%),radial-gradient(ellipse at 43% 57%,#e8d7ba 0 11%,transparent 12%),radial-gradient(ellipse at 58% 57%,#d7b38b 0 10%,transparent 11%),linear-gradient(0deg,#5a4b40 0 19%,transparent 20%),radial-gradient(ellipse at 50% 27%,#f7dca1 0 8%,transparent 24%)}
 @media(prefers-reduced-motion:reduce){.dialog-art,.dialog-art:after{transition:none}}
+
+/* Clickable keepsakes and environmental details inside each illustrated memory scene. */
+.dialog-art{overflow:hidden}.scene-hotspots{position:absolute;inset:0;z-index:4;pointer-events:none}.scene-hotspots[hidden]{display:none}
+.scene-hotspot{position:absolute;left:var(--hotspot-x,50%);top:var(--hotspot-y,48%);transform:translate(-50%,-50%);max-width:clamp(74px,15%,126px);min-height:34px;padding:7px 10px;border:1px solid #f5e5c6cc;border-radius:999px;background:#172b35c9;color:#fff5df;font:600 10px/1.15 system-ui,sans-serif;box-shadow:0 4px 18px #07151b88,0 0 0 3px #f2dfbd22;backdrop-filter:blur(5px);cursor:pointer;pointer-events:auto;white-space:normal;animation:hotspot-arrive .35s ease both}
+.scene-hotspot:before{content:"";position:absolute;inset:-5px;border:1px solid #f7e8c455;border-radius:inherit;pointer-events:none}
+.scene-hotspot:hover,.scene-hotspot:focus-visible{background:#f0d8aa;color:#263b42;outline:2px solid #fff2d8;outline-offset:3px}
+.scene-hotspot:nth-child(1){--hotspot-x:20%;--hotspot-y:43%}.scene-hotspot:nth-child(2){--hotspot-x:50%;--hotspot-y:28%}.scene-hotspot:nth-child(3){--hotspot-x:78%;--hotspot-y:48%}.scene-hotspot:nth-child(4){--hotspot-x:50%;--hotspot-y:70%}
+@keyframes hotspot-arrive{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
+@media(max-width:650px){.scene-hotspot{max-width:29%;min-height:30px;padding:6px 7px;font-size:9px}.scene-hotspot:nth-child(1){--hotspot-x:17%;--hotspot-y:40%}.scene-hotspot:nth-child(2){--hotspot-x:50%;--hotspot-y:25%}.scene-hotspot:nth-child(3){--hotspot-x:83%;--hotspot-y:42%}.scene-hotspot:nth-child(4){--hotspot-x:50%;--hotspot-y:72%}}
+@media(prefers-reduced-motion:reduce){.scene-hotspot{animation:none}}

@@ -465,6 +465,23 @@ test("the home scene offers interactive watercolor, cooking, cleaning and holida
 });
 
 
+test("illustrated scene hotspots activate the matching memory objects", async ({ page }) => {
+ const scenes={klyuchi:["Сюрприз","Посёлок","Рельсы"],arena:["Билеты","Разговор","Лёд","Поцелуй в щёчку"],dk:["Голубые розы","Объятие","Танец","Первый поцелуй"],rink:["Каток","Лёд","Подарок"],lenin:["Летние прогулки","Фестивали","Зеркало","Песни и танцы"],iris:["Фотографии","Два кулона"],studio:["Кольцо","Свет и камера","TikTok"],home:["Акварель","Готовка","Уборка","Праздники"]};
+ for(const [id,labels] of Object.entries(scenes)){
+  const place=await page.evaluate(id=>window.__goatTest.locations().find(p=>p.id===id),id);
+  await page.evaluate(({x,y})=>window.__goatTest.setPlayer(x,y),place);
+  await page.waitForFunction(id=>window.__goatTest.nearby()===id,id);await page.keyboard.press("e");
+  const hotspots=page.locator("#dialog-art .scene-hotspot");await expect(hotspots).toHaveCount(labels.length);
+  for(let index=0;index<labels.length;index++){
+   await hotspots.nth(index).click();
+   await expect(hotspots.nth(index)).toHaveAttribute("aria-label","Осмотреть: "+labels[index]);
+   await expect(page.locator("#scene-interactions button").nth(index)).toHaveClass(/selected/);
+   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment",/.+/);
+  }
+  await page.locator("#dialog-close").click();
+ }
+});
+
 test("memory album shows all nine chapters in the told order and preserves saved progress", async ({ page }) => {
   await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan","lenin"])));
   await page.reload();

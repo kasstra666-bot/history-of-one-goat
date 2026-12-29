@@ -365,6 +365,20 @@
       root.appendChild(button);
     });
   }
+  const sceneHotspotLabels={klyuchi:["Сюрприз","Посёлок","Рельсы"],arena:["Билеты","Разговор","Лёд","Поцелуй в щёчку"],dk:["Голубые розы","Объятие","Танец","Первый поцелуй"],rink:["Каток","Лёд","Подарок"],lenin:["Летние прогулки","Фестивали","Зеркало","Песни и танцы"],iris:["Фотографии","Два кулона"],studio:["Кольцо","Свет и камера","TikTok"],home:["Акварель","Готовка","Уборка","Праздники"]};
+  function renderSceneHotspots(id){
+    const art=document.getElementById("dialog-art");
+    let root=art.querySelector(".scene-hotspots");
+    if(!root){root=document.createElement("div");root.className="scene-hotspots";root.setAttribute("aria-label","Предметы и детали сцены");art.insertBefore(root,art.querySelector("small"));}
+    root.replaceChildren();
+    (sceneHotspotLabels[id]||[]).forEach((label,index)=>{
+      const button=document.createElement("button");button.type="button";button.className="scene-hotspot";button.dataset.hotspot=String(index);
+      button.setAttribute("aria-label","Осмотреть: "+label);button.title=label;button.textContent=label;
+      button.addEventListener("click",()=>document.querySelectorAll("#scene-interactions .scene-interaction")[index]?.click());
+      root.appendChild(button);
+    });
+    root.hidden=!root.childElementCount;
+  }
   function renderStoryMoment(){
     const moments=storyCollections[activeStoryId];
     const index=storyIndices[activeStoryId];
@@ -400,6 +414,7 @@
     document.getElementById("dialog-art-caption").textContent=sceneCaptions[p.id]||"Фрагмент вашей истории";
     const step=document.getElementById("dialog-step"),next=document.getElementById("dialog-next");
     renderSceneInteractions(p.id);
+    renderSceneHotspots(p.id);
     if(storyCollections[p.id]){activeStoryId=p.id;storyIndices[p.id]=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
     else{activeStoryId=null;document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;document.getElementById("dialog-next-chapter").hidden=true;}
     document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
@@ -412,7 +427,7 @@
   document.addEventListener("goat:save-memory",()=>{saved.add("japan");persistSaved();renderPlaces();renderProgress();renderAlbum()});
   document.addEventListener("goat:request-memory-state",()=>document.dispatchEvent(new CustomEvent("goat:memory-state",{detail:{saved:saved.has("japan")}})));
   document.addEventListener("goat:next-chapter",()=>{const next=nextChapterFor("japan");if(next)chooseDestination(next)});
-  function closeDialog(){document.getElementById("scene-interactions").replaceChildren();document.getElementById("scene-interactions").hidden=true;const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}
+  function closeDialog(){document.getElementById("scene-interactions").replaceChildren();document.getElementById("scene-interactions").hidden=true;document.querySelector("#dialog-art .scene-hotspots")?.remove();const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}
   function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%"}
   function renderAlbum(){
     const root=document.getElementById("album-list"),empty=document.getElementById("album-empty");

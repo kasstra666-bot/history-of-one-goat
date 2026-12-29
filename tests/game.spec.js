@@ -8,6 +8,29 @@ test.beforeEach(async ({ page }) => {
   await page.waitForFunction(() => Boolean(window.__goatTest));
 });
 
+test("continue story guides a new player to chapter one and skips saved chapters", async ({ page }) => {
+  const button=page.locator("#continue-story");
+  await expect(button).toHaveText("Продолжить: Японский домик →");
+  await button.click();
+  expect(await page.evaluate(() => window.__goatTest.destination())).toBe("japan");
+  await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan", "klyuchi"])));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  await expect(button).toHaveText("Продолжить: G-Drive Арена →");
+  await button.click();
+  expect(await page.evaluate(() => window.__goatTest.destination())).toBe("arena");
+});
+
+test("continue story opens the final letter after all nine memories are saved", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan","klyuchi","arena","dk","rink","lenin","iris","studio","home"])));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  await expect(page.locator("#continue-story")).toHaveText("Прочитать последнее письмо →");
+  await page.locator("#continue-story").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Я собрала нашу историю");
+  await expect(page.locator("#dialog-kicker")).toHaveText("ПОСЛЕДНЯЯ СТРАНИЦА");
+});
+
 test("sound control toggles optional winter ambience and exposes its state", async ({ page }) => {
   const sound = page.locator("#sound-toggle");
   await expect(sound).toHaveAttribute("aria-pressed", "false");

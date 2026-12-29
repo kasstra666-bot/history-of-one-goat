@@ -21,7 +21,6 @@ test("memory album shows reading progress for every chapter and full completion 
   const klyuchi=page.locator('[data-chapter-id="klyuchi"]');
   await expect(klyuchi.locator(".album-reading-label")).toHaveText("ПРОЧИТАНО: МОМЕНТ 2 ИЗ 4");
   await expect(klyuchi.locator('[role="progressbar"]')).toHaveAttribute("aria-valuenow","2");
-  await expect(klyuchi.locator('[role="progressbar"] i')).toHaveCSS("width", ""); // width is asserted numerically below
   const klyuchiWidth=await klyuchi.locator('[role="progressbar"] i').evaluate(el=>parseFloat(el.style.width));
   expect(klyuchiWidth).toBe(50);
 

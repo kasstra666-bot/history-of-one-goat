@@ -604,7 +604,7 @@
       const her=kind==="her";
       // Ground contact and soft cast shadow.
       g.save();g.filter="blur(9px)";ellipse(0,4,68,17,"#07111688");g.restore();
-      const sway=pose==="walk"?Math.sin(elapsed*5)*5:0;
+      const moving=["walk","skate","dance"].includes(pose),phase=elapsed*4.2+(her?0:Math.PI),sway=moving?Math.sin(phase)*7:0,breath=Math.sin(elapsed*1.8+(her?0:.8))*2.2,lean=pose==="kiss"?(her?7:-7):0;
       // Legs, trousers and shoes.
       line([[-19,-105],[-25+sway,-28],[-34+sway,-5]],her?"#171a20":"#11171b",25);
       line([[19,-105],[25-sway,-28],[34-sway,-5]],her?"#24252b":"#202328",25);
@@ -615,16 +615,30 @@
       poly([[-43,-255],[-20,-246],[-18,-112],[-36,-108],[-53,-124]],side);
       line([[-3,-246],[-3,-112]],her?"#c7c4bb":"#3b4144",3);
       // Neck and head.
-      rr(-13,-278,27,31,8,"#b98568");
-      ellipse(0,-302,36,43,grad(-35,-330,36,-275,[[0,"#875c4b"],[.45,"#d7aa89"],[1,"#9c6c56"]]));
+      rr(-13+lean,-278+breath,27,31,8,"#b98568");
+      ellipse(lean,-302+breath,36,43,grad(-35,-330,36,-275,[[0,"#875c4b"],[.45,"#d7aa89"],[1,"#9c6c56"]]));
       // Hair silhouette, kept illustrative rather than claiming a precise likeness.
       if(her){g.fillStyle="#392d2d";g.beginPath();g.moveTo(-37,-311);g.quadraticCurveTo(-43,-354,0,-356);g.quadraticCurveTo(43,-354,38,-307);g.lineTo(30,-272);g.quadraticCurveTo(15,-289,9,-310);g.quadraticCurveTo(-7,-290,-29,-281);g.closePath();g.fill();line([[-30,-305],[-34,-272]],"#614443",5);line([[28,-306],[33,-274]],"#614443",5);}
       else{g.fillStyle="#292725";g.beginPath();g.arc(0,-317,37,Math.PI,Math.PI*2);g.lineTo(37,-294);g.quadraticCurveTo(18,-286,0,-298);g.quadraticCurveTo(-20,-284,-37,-298);g.closePath();g.fill();rr(-43,-329,86,17,7,"#252a2d");rr(-35,-316,70,15,5,"#33393b");}
       // Face planes, eyes and restrained expression.
       ellipse(-12,-303,3,4,"#342a28");ellipse(12,-303,3,4,"#342a28");line([[-7,-284],[0,-281],[7,-284]],"#865a4c",2);
-      // Arms follow the walk cycle.
-      line([[-39,-236],[-57+sway,-177],[-46+sway,-143]],coat,19);line([[39,-236],[57-sway,-177],[46-sway,-143]],coat,19);
-      ellipse(-46+sway,-141,10,12,"#c99675");ellipse(46-sway,-141,10,12,"#c99675");
+      // Story-specific silhouettes: embrace, first kiss, dancing and skating.
+      if(pose==="hug"||pose==="kiss"){
+        const reach=pose==="hug"?94:83,inward=her?1:-1;
+        line([[-39,-236],[-57,-177],[-46,-143]],coat,19);
+        line([[39,-236],[inward*reach*.78,-205],[inward*reach,-164]],coat,19);
+        ellipse(-46,-141,10,12,"#c99675");ellipse(inward*reach,-162,10,12,"#c99675");
+      }else if(pose==="dance"){
+        line([[-39,-236],[-66,-198+Math.sin(phase)*12],[-78,-156]],coat,19);
+        line([[39,-236],[58,-190-Math.sin(phase)*10],[76,-171]],coat,19);
+        ellipse(-78,-154,10,12,"#c99675");ellipse(76,-169,10,12,"#c99675");
+      }else if(pose==="skate"){
+        line([[-39,-236],[-82,-195],[-100,-181]],coat,19);line([[39,-236],[82,-195],[100,-181]],coat,19);
+        ellipse(-100,-181,10,12,"#c99675");ellipse(100,-181,10,12,"#c99675");
+      }else{
+        line([[-39,-236],[-57+sway,-177],[-46+sway,-143]],coat,19);line([[39,-236],[57-sway,-177],[46-sway,-143]],coat,19);
+        ellipse(-46+sway,-141,10,12,"#c99675");ellipse(46-sway,-141,10,12,"#c99675");
+      }
       if(her){rr(-42,-251,84,15,7,"#f4f1e7");}
       else{rr(-39,-252,78,12,5,"#242a2e");}
       // Fine garment construction.
@@ -651,7 +665,7 @@
       for(let row=0;row<5;row++){const yy=150+row*30;line([[30,yy],[1170,yy]],row%2?"#bb7e64":"#647f91",14)}
       rr(100,300,1000,240,75,grad(0,300,0,540,[[0,"#f8ffff"],[.55,"#d9eeee"],[1,"#a8c9d0"]]),"#e8f4ed");for(let i=0;i<12;i++)line([[150+i*80,330],[110+i*85,520]],"#ffffff66",2);
       glow(600,250,400,"#fff9e6aa");
-      person(moment==="arena-kiss"?520:470,545,.62,"her");person(moment==="arena-kiss"?590:650,545,.62,"him");
+      person(moment==="arena-kiss"?520:470,545,.62,"her",moment==="arena-kiss"?"kiss":"stand");person(moment==="arena-kiss"?590:650,545,.62,"him",moment==="arena-kiss"?"kiss":"stand");
       if(moment==="arena-kiss"){glow(555,365,110,"#f7d5ad66")}
     }else if(id==="dk"){
       backdrop("#101c31","#344b5a","#544b43");floor("#493b35");
@@ -662,7 +676,8 @@
       // Tree with layered branches and ornaments.
       poly([[840,320],[950,320],[895,105]],"#24483e");poly([[850,250],[940,250],[895,65]],"#2b5948");line([[895,105],[895,340]],"#72533a",10);
       for(let i=0;i<16;i++){const x=855+(i*37)%80,y=140+(i*47)%180;ellipse(x,y,5,5,i%2?"#d9a7a0":"#e8c98a")}
-      person(510,560,.68,"her",moment==="dk-dance"?"walk":"stand");person(moment==="dk-hug"?570:675,560,.68,"him",moment==="dk-dance"?"walk":"stand");
+      const closePose=moment==="dk-hug"||moment==="dk-first-kiss",herPose=moment==="dk-hug"?"hug":moment==="dk-first-kiss"?"kiss":moment==="dk-dance"?"dance":"stand",himPose=herPose;
+      person(closePose?535:510,560,.68,"her",herPose);person(closePose?650:675,560,.68,"him",himPose);
       if(moment==="dk-roses"||moment===""){g.save();g.translate(610,430);for(let i=0;i<7;i++){const a=i*Math.PI*2/7;line([[0,0],[Math.cos(a)*36,Math.sin(a)*-42-45]],"#66876b",5);ellipse(Math.cos(a)*36,Math.sin(a)*-42-45,12,16,"#7ea8c8")}g.restore()}
       if(moment==="dk-first-kiss"||moment==="dk-hug")glow(585,335,110,"#f4c5a866");
     }else if(id==="rink"){
@@ -671,7 +686,7 @@
       poly([[0,0],[1200,0],[1200,250],[0,250]],"#6d8b9a");for(let i=0;i<8;i++){rr(i*160+20,80,135,115,3,i%2?"#a9b9b8":"#778e9a")}
       rr(30,280,1140,260,55,"#eef9f5","#ffffff");line([[35,450],[1165,450]],"#d56e70",8);line([[35,470],[1165,470]],"#527e9a",4);
       for(let i=0;i<30;i++){const x=(i*197)%w,y=300+(i*71)%220;line([[x,y],[x+24,y-10]],"#ffffff88",3)}
-      person(450,545,.64,"her","walk");person(moment==="rink-skating"?700:650,550,.64,"him",moment==="rink-skating"?"walk":"stand");
+      person(450,545,.64,"her",moment==="rink-skating"?"skate":"walk");person(moment==="rink-skating"?700:650,550,.64,"him",moment==="rink-skating"?"skate":"stand");
       if(moment==="rink-gift"){rr(555,390,92,65,7,"#b58a69","#e8d6bd");line([[555,410],[647,410]],"#e7d3b7",4)}
     }else if(id==="lenin"){
       backdrop("#75a4b2","#d8d1b4","#a9b99f");floor("#887d68");

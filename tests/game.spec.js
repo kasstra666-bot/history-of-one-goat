@@ -526,3 +526,28 @@ test("every chapter opens a wide illustrated scene on desktop and mobile", async
 test("the memory progress counter starts with all nine chapters", async ({ page }) => {
   await expect(page.locator("#progress-label")).toHaveText("0 из 9");
 });
+
+
+test("all memory chapters advance through their complete distinct visual moments", async ({ page }) => {
+  const expected = {
+    klyuchi:["surprise","meeting","village","rails"],
+    arena:["arena-tickets","arena-talk","arena-look","arena-kiss"],
+    dk:["dk-roses","dk-hug","dk-dance","dk-first-kiss"],
+    rink:["rink-arrival","rink-skating","rink-gift"],
+    lenin:["lenin-summer","lenin-festivals","lenin-mirrors","lenin-joy"],
+    iris:["iris-surprise","iris-session","iris-gift"],
+    studio:["studio-ring","studio-setup","studio-fun"],
+    home:["home-nest","home-watercolor","home-everyday","home-holidays"]
+  };
+  for (const [id, moments] of Object.entries(expected)) {
+    const place = await page.evaluate(id => window.__goatTest.locations().find(p => p.id === id), id);
+    await page.evaluate(({x,y}) => window.__goatTest.setPlayer(x,y), place);
+    await page.waitForFunction(id => window.__goatTest.nearby() === id, id);
+    await page.keyboard.press("e");
+    for (let index=0; index<moments.length; index++) {
+      await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", moments[index]);
+      if (index < moments.length-1) await page.locator("#dialog-next").click();
+    }
+    await page.locator("#dialog-close").click();
+  }
+});

@@ -521,3 +521,13 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 .journey-resume .secondary-button{flex:0 0 auto;min-height:38px;padding:8px 13px;font-size:11px}
 @media(max-width:650px){.journey-resume{align-items:stretch;flex-direction:column;gap:8px}.journey-resume .secondary-button{width:100%;min-height:42px}}
 @media(prefers-reduced-motion:reduce){.journey-resume .secondary-button{transition:none}}
+
+
+/* Chapter discoveries are persistent collectibles, separate from reading progress. */
+.album-card .album-discovery-label{margin-top:8px;color:#d8bda0;font-size:9px;letter-spacing:.07em}
+.album-discovery-track{display:block;height:4px;margin-top:6px!important;border-radius:8px;background:#ffffff14;overflow:hidden}
+.album-discovery-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8caeaa,#e2c38d);transition:width .25s ease}
+.scene-interaction.discovered{border-color:#d9bd84;background:#d9bd8418;color:#f4dfb6}
+.scene-interaction.discovered:after{content:" ✓";color:#d9bd84}
+.scene-interaction[aria-pressed="true"]:focus-visible{outline:2px solid #e6bd7a;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.album-discovery-track i{transition:none}}

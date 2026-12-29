@@ -1,5 +1,5 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js";
-
+const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js";
+import(THREE_URL).then((THREE) => {
 (() => {
   const root = document.querySelector(".restaurant-room");
   if (!root || !("WebGLRenderingContext" in window)) return;
@@ -34,7 +34,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.m
   const mat = (color, roughness = .78, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...extra });
   const wood = mat("#76543d"), darkWood = mat("#3b302a"), floorMat = mat("#59483b");
   const plaster = mat("#c5b9a2"), trim = mat("#403a34"), paper = mat("#e5d9bd", .9);
-  const snow = mat("#e3e9e7", .95), glass = new THREE.MeshPhysicalMaterial({ color: "#a8c2ca", roughness: .18, transmission: .25, transparent: true, opacity: .48 });
+  const snow = mat("#e3e9e7", .95);
   const warm = new THREE.PointLight("#ffc77e", 26, 8, 2);
   warm.position.set(3.2, 3.0, -1.2); scene.add(warm);
   scene.add(new THREE.HemisphereLight("#dce9ef", "#5b4638", 2.0));
@@ -82,7 +82,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.m
   // Low counter and a real table-and-chair arrangement.
   block("service-counter-body", [8.8,1.0,.72], [.1,.7,-4.95], darkWood);
   block("counter-top", [9.0,.14,.9], [.1,1.27,-4.86], wood);
-  const table = cylinder("round-table-top", 1.42, 1.42, .16, [0,1.18,.35], wood, 48);
+  cylinder("round-table-top", 1.42, 1.42, .16, [0,1.18,.35], wood, 48);
   cylinder("table-pedestal", .22,.34,.95,[0,.62,.35],darkWood);
   cylinder("table-foot", .68,.68,.12,[0,.12,.35],darkWood);
   for (const x of [-2.55,2.55]) {
@@ -154,3 +154,6 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.m
   animate();
   window.addEventListener("pagehide",()=>{observer.disconnect();renderer.dispose();},{once:true});
 })();
+}).catch(() => {
+  // CDN or WebGL failures leave the accessible CSS fallback intact.
+});

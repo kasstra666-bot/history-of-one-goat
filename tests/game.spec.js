@@ -488,6 +488,8 @@ test("album progress can be exported and safely merged from a backup", async ({ 
   await page.evaluate(() => window.__goatTest.setPlayer(745, 120));
   await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
   await page.keyboard.press("e");
+  await page.locator("#dialog-next").click();
+  await page.locator("#dialog-next").click();
   await page.locator("#dialog-done").click();
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("klyuchi");
   await page.locator("#album-toggle").click();

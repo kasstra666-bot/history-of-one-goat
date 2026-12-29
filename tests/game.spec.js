@@ -420,7 +420,7 @@ test("the photo studio chapter gives the ring before the playful DIY photoshoot"
   await expect(page.locator("#dialog-text")).toContainText("до фотосъёмки");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Сами себе фотографы");
-  await expect(page.locator("#dialog-text")).toContainText("Сами выставляли свет");
+  await expect(page.locator("#dialog-text")).toContainText("сами выставляли свет");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Смех между кадрами");
   await expect(page.locator("#dialog-text")).toContainText("снимали TikTok");

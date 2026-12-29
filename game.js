@@ -460,7 +460,7 @@
     if(storyCollections[p.id]){activeStoryId=p.id;storyIndices[p.id]=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
     else{activeStoryId=null;document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;document.getElementById("dialog-next-chapter").hidden=true;}
     document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
-    dialogReturnFocus=document.activeElement;const dialog=document.getElementById("dialog");const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};dialog.addEventListener("transitionend",focusClose,{once:true});dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");requestAnimationFrame(focusClose);setTimeout(focusClose,0);setTimeout(focusClose,300);
+    dialogReturnFocus=document.activeElement;const dialog=document.getElementById("dialog");const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};dialog.addEventListener("transitionend",focusClose,{once:true});dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");requestAnimationFrame(focusClose);setTimeout(focusClose,0);
     const storyMoments=storyCollections[p.id]||null;
     const storyIndex=storyMoments?storyIndices[p.id]:0;
     document.getElementById("dialog-done").textContent=storyMoments&&storyIndex<storyMoments.length-1?"Закрыть главу":(saved.has(p.id)?"Закрыть":"Сохранить в альбом");

@@ -336,9 +336,10 @@
       {label:"Посмотреть на кулоны",moment:"iris-gift",caption:"Два кулона для вас двоих",text:"Для вас изготовили два кулона. Их внешний вид здесь не придумывается — важен сам памятный подарок."}
     ],
     studio:[
-      {label:"Выставить свет",moment:"studio-setup",caption:"Вы сами настраиваете свет",text:"Вы вместе выставляли свет, чтобы подготовить фотостудию к съёмке."},
-      {label:"Настроить камеру",moment:"studio-setup",caption:"Ищете подходящий ракурс",text:"Вы сами ставили камеру и подбирали ракурс — не ждали готовой постановки, а делали всё вместе."},
-      {label:"Снять TikTok",moment:"studio-fun",caption:"Съёмка превращается в веселье",text:"Между фотографиями вы снимали TikTok, шутили и смеялись."}
+      {id:"ring",label:"Вспомнить кольцо",moment:"studio-ring",caption:"Подарок до фотосъёмки",text:"В этот день ты подарил ей кольцо, которое она хотела получить именно от тебя. Подарок был до фотосъёмки."},
+      {id:"light",label:"Выставить свет",moment:"studio-setup",caption:"Вы сами настраиваете свет",text:"Вы вместе выставляли свет, чтобы подготовить фотостудию к съёмке."},
+      {id:"camera",label:"Настроить камеру",moment:"studio-setup",caption:"Ищете подходящий ракурс",text:"Вы сами ставили камеру и подбирали ракурс — не ждали готовой постановки, а делали всё вместе."},
+      {id:"video",label:"Снять TikTok",moment:"studio-fun",caption:"Съёмка превращается в веселье",text:"Между фотографиями вы снимали TikTok, шутили и смеялись."}
     ],
     home:[
       {label:"Акварельные шалости",moment:"home-watercolor",caption:"Цветные следы ваших проделок",text:"Вы красили друг друга акварелью и вместе дурачились."},
@@ -354,7 +355,7 @@
     root.hidden=actions.length===0;
     actions.forEach(action=>{
       const button=document.createElement("button");
-      button.type="button";button.className="scene-interaction";button.textContent=action.label;
+      button.type="button";button.className="scene-interaction";if(action.id)button.dataset.action=action.id;button.textContent=action.label;
       button.addEventListener("click",()=>{
         const art=document.getElementById("dialog-art");
         art.dataset.moment=action.moment;
@@ -372,7 +373,7 @@
     rink:[["✧","Каток","rink"],["〰","Лёд","skates"],["▣","Подарок","gift"]],
     lenin:[["⌁","Летние прогулки","summer"],["♫","Фестивали","festival"],["▯","Зеркало","mirror"],["♪","Песни и танцы","sing"]],
     iris:[["◎","Фотографии","iris-photo"],["◉","Два кулона","pendants"]],
-    studio:[["◇","Кольцо","ring"],["◫","Свет и камера","camera"],["▶","TikTok","video"]],
+    studio:[["◇","Кольцо","ring","ring"],["◫","Свет","camera","light"],["◫","Камера","camera","camera"],["▶","TikTok","video","video"]],
     home:[["✎","Акварель","watercolor"],["♨","Готовка","cooking"],["⌁","Уборка","cleaning"],["✧","Праздники","holiday"]]
   };
   function renderSceneHotspots(id){
@@ -380,13 +381,13 @@
     let root=art.querySelector(".scene-hotspots");
     if(!root){root=document.createElement("div");root.className="scene-hotspots";root.setAttribute("aria-label","Интерактивные предметы и детали воспоминания");art.insertBefore(root,art.querySelector("small"));}
     root.replaceChildren();
-    (sceneHotspotObjects[id]||[]).forEach(([symbol,label,kind],index)=>{
-      const button=document.createElement("button");button.type="button";button.className="scene-hotspot";button.dataset.hotspot=String(index);button.dataset.object=kind;
+    (sceneHotspotObjects[id]||[]).forEach(([symbol,label,kind,actionId],index)=>{
+      const button=document.createElement("button");button.type="button";button.className="scene-hotspot";button.dataset.hotspot=String(index);button.dataset.object=kind;if(actionId)button.dataset.action=actionId;
       button.setAttribute("aria-label","Осмотреть: "+label);button.title=label;
       const glyph=document.createElement("span");glyph.className="hotspot-glyph";glyph.setAttribute("aria-hidden","true");glyph.textContent=symbol;
       const caption=document.createElement("span");caption.className="hotspot-caption";caption.textContent=label;
       button.append(glyph,caption);
-      button.addEventListener("click",()=>document.querySelectorAll("#scene-interactions .scene-interaction")[index]?.click());
+      button.addEventListener("click",()=>{const action=actionId?document.querySelector('#scene-interactions [data-action="'+actionId+'"]'):document.querySelectorAll("#scene-interactions .scene-interaction")[index];action?.click();});
       root.appendChild(button);
     });
     root.hidden=!root.childElementCount;

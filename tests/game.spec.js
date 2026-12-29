@@ -624,7 +624,7 @@ test("all memory chapters show distinct illustrated keepsake hotspots", async ({
     klyuchi:["keepsake","village","rails"],arena:["tickets","memory","ice","kiss-cheek"],
     dk:["blue-roses","embrace","dance","kiss-lips"],rink:["rink","skates","gift"],
     lenin:["summer","festival","mirror","sing"],iris:["iris-photo","pendants"],
-    studio:["ring","camera","video"],home:["watercolor","cooking","cleaning","holiday"]
+    studio:["ring","camera","camera","video"],home:["watercolor","cooking","cleaning","holiday"]
   };
   for (const [id, objects] of Object.entries(expected)) {
     const place = await page.evaluate(id => window.__goatTest.locations().find(p => p.id === id), id);

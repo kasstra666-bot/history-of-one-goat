@@ -328,3 +328,118 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
 .scene-hotspot:nth-child(1){left:18%;top:42%}.scene-hotspot:nth-child(2){left:50%;top:25%}.scene-hotspot:nth-child(3){left:82%;top:46%}.scene-hotspot:nth-child(4){left:50%;top:72%}
 @media(max-width:650px){.scene-hotspot{gap:4px;max-width:35%;min-height:32px;padding:4px 6px 4px 4px;border-radius:11px;font-size:9px}.scene-hotspot .hotspot-glyph{flex-basis:23px;width:23px;height:23px;font-size:14px}.scene-hotspot:nth-child(1){left:17%;top:40%}.scene-hotspot:nth-child(2){left:50%;top:25%}.scene-hotspot:nth-child(3){left:83%;top:42%}.scene-hotspot:nth-child(4){left:50%;top:73%}}
 @media(prefers-reduced-motion:reduce){.scene-hotspot{transition:none}}
+
+
+/* Richer depth for the three intimate keepsake scenes. All shapes remain symbolic:
+   no invented furniture, jewelry design, photographs, or apartment layout. */
+.dialog-art[data-scene="iris"]{
+  background-image:
+    radial-gradient(ellipse at 50% 42%,#d7b99a 0 18%,transparent 19%),
+    radial-gradient(ellipse at 50% 42%,#dce5dc 0 24%,transparent 25%),
+    linear-gradient(180deg,#132b3b 0%,#42616c 48%,#9eafa5 49%,#263e48 100%);
+}
+.dialog-art[data-scene="iris"]:after{
+  background-image:
+    radial-gradient(ellipse 58px 44px at 35% 48%,#e7d0b5 0 56%,#a78370 58% 64%,#253f4c 66% 73%,transparent 75%),
+    radial-gradient(ellipse 58px 44px at 65% 48%,#e7d0b5 0 56%,#a78370 58% 64%,#253f4c 66% 73%,transparent 75%),
+    radial-gradient(circle at 35% 48%,#91b5a8 0 12%,#3e6270 13% 22%,#152d3b 23% 28%,transparent 29%),
+    radial-gradient(circle at 65% 48%,#b1aa83 0 12%,#536c72 13% 22%,#152d3b 23% 28%,transparent 29%),
+    linear-gradient(115deg,transparent 0 16%,#f2e4c233 17% 18%,transparent 19% 81%,#f2e4c233 82% 83%,transparent 84%);
+  filter:drop-shadow(0 8px 12px #0b1a25aa);
+}
+.dialog-art[data-moment="iris-session"]:after{
+  background-image:
+    radial-gradient(ellipse 62px 48px at 35% 48%,#e7d0b5 0 55%,#a78370 57% 64%,#253f4c 66% 73%,transparent 75%),
+    radial-gradient(ellipse 62px 48px at 65% 48%,#e7d0b5 0 55%,#a78370 57% 64%,#253f4c 66% 73%,transparent 75%),
+    radial-gradient(circle at 35% 48%,#91b5a8 0 12%,#3e6270 13% 22%,#152d3b 23% 28%,transparent 29%),
+    radial-gradient(circle at 65% 48%,#b1aa83 0 12%,#536c72 13% 22%,#152d3b 23% 28%,transparent 29%),
+    radial-gradient(ellipse at 50% 88%,#f3e3c7 0 18%,transparent 19%);
+}
+.dialog-art[data-moment="iris-gift"]:after{
+  background-image:
+    radial-gradient(circle at 42% 52%,#7f9eaa 0 12px,transparent 13px),
+    radial-gradient(circle at 58% 52%,#a8b7a0 0 12px,transparent 13px),
+    radial-gradient(ellipse at 42% 52%,transparent 0 17px,#e0c48e 18px 20px,transparent 21px),
+    radial-gradient(ellipse at 58% 52%,transparent 0 17px,#e0c48e 18px 20px,transparent 21px),
+    linear-gradient(180deg,transparent 0 76%,#172c36aa 77%);
+}
+.dialog-art[data-scene="studio"]{
+  background-image:
+    linear-gradient(90deg,#273c4b 0 9%,transparent 9.5% 90.5%,#273c4b 91%),
+    radial-gradient(ellipse at 50% 28%,#fff0c7 0 9%,transparent 31%),
+    linear-gradient(180deg,#354f60 0%,#8da5a7 57%,#d8d8c8 58%,#4d5a59 100%);
+}
+.dialog-art[data-scene="studio"]:after{
+  background-image:
+    radial-gradient(ellipse at 19% 33%,transparent 0 17px,#f6e6bf 18px 21px,transparent 22px),
+    radial-gradient(ellipse at 81% 33%,transparent 0 17px,#f6e6bf 18px 21px,transparent 22px),
+    linear-gradient(105deg,transparent 18%,#263b49 18.5% 19.5%,transparent 20%),
+    linear-gradient(75deg,transparent 80%,#263b49 80.5% 81.5%,transparent 82%),
+    linear-gradient(0deg,#263944 0 12%,transparent 12.5%);
+}
+.dialog-art[data-moment="studio-setup"]:after{
+  background-image:
+    radial-gradient(circle at 18% 34%,#fff2ce 0 17px,transparent 19px),
+    radial-gradient(circle at 82% 34%,#fff2ce 0 17px,transparent 19px),
+    linear-gradient(105deg,transparent 17%,#293d49 17.5% 18.5%,transparent 19%),
+    linear-gradient(75deg,transparent 81%,#293d49 81.5% 82.5%,transparent 83%),
+    radial-gradient(ellipse at 50% 57%,#243945 0 15px,transparent 16px),
+    linear-gradient(0deg,#263944 0 12%,transparent 12.5%);
+}
+.dialog-art[data-moment="studio-ring"]:after{
+  background-image:
+    radial-gradient(circle at 50% 57%,transparent 0 19px,#e9cc91 20px 23px,transparent 24px),
+    radial-gradient(circle at 50% 57%,#fff2cf 0 3px,transparent 4px),
+    radial-gradient(ellipse at 50% 82%,#253a45 0 20%,transparent 21%);
+}
+.dialog-art[data-moment="studio-fun"]:after{
+  background-image:
+    radial-gradient(ellipse at 47% 52%,#e9c4a8 0 7%,transparent 8%),
+    radial-gradient(ellipse at 55% 52%,#e9c4a8 0 7%,transparent 8%),
+    radial-gradient(ellipse at 47% 85%,#293e4c 0 13%,transparent 14%),
+    radial-gradient(ellipse at 55% 85%,#e9e4d9 0 13%,transparent 14%),
+    radial-gradient(circle at 14% 19%,#f5d28e 0 3px,transparent 4px),
+    radial-gradient(circle at 86% 19%,#e4aaa2 0 4px,transparent 5px),
+    linear-gradient(0deg,#253a45 0 12%,transparent 13%);
+}
+.dialog-art[data-scene="home"]{
+  background-image:
+    linear-gradient(90deg,#37483f 0 8%,transparent 8.5% 91.5%,#37483f 92%),
+    radial-gradient(ellipse at 50% 29%,#f4d9a4 0 9%,transparent 28%),
+    linear-gradient(180deg,#475e5d 0%,#a99b81 57%,#665648 58%,#342f2b 100%);
+}
+.dialog-art[data-scene="home"]:after{
+  background-image:
+    linear-gradient(90deg,transparent 0 14%,#d8c6a7 14.5% 15.5%,transparent 16% 84%,#d8c6a7 84.5% 85.5%,transparent 86%),
+    linear-gradient(0deg,#493d34 0 17%,transparent 17.5%),
+    linear-gradient(90deg,transparent 0 24%,#8b7965 24.5% 75.5%,transparent 76%),
+    radial-gradient(ellipse at 50% 26%,#f5dba8 0 7%,transparent 22%);
+}
+.dialog-art[data-moment="home-watercolor"]:after{
+  background-image:
+    radial-gradient(ellipse at 31% 66%,#9c8db8 0 8%,transparent 9%),
+    radial-gradient(ellipse at 46% 60%,#cf8995 0 8%,transparent 9%),
+    radial-gradient(ellipse at 62% 67%,#86a9a1 0 8%,transparent 9%),
+    linear-gradient(0deg,#6c5545 0 18%,transparent 19%),
+    radial-gradient(ellipse at 50% 85%,#c7b18f 0 18%,transparent 19%);
+}
+.dialog-art[data-moment="home-everyday"]:after{
+  background-image:
+    linear-gradient(90deg,transparent 0 22%,#b99b78 22.5% 77.5%,transparent 78%),
+    radial-gradient(ellipse at 41% 58%,#e8d8bc 0 10%,transparent 11%),
+    radial-gradient(ellipse at 59% 58%,#c9a47c 0 10%,transparent 11%),
+    linear-gradient(0deg,#564638 0 17%,transparent 18%),
+    radial-gradient(ellipse at 50% 27%,#f4d9a2 0 7%,transparent 23%);
+}
+.dialog-art[data-moment="home-holidays"]:after{
+  background-image:
+    radial-gradient(circle at 22% 20%,#f5d28c 0 3px,transparent 4px),
+    radial-gradient(circle at 78% 18%,#f5d28c 0 3px,transparent 4px),
+    radial-gradient(circle at 50% 22%,#f5d28c 0 3px,transparent 4px),
+    repeating-linear-gradient(90deg,transparent 0 18%,#e8c98e55 18.5% 19%,transparent 19.5% 36%),
+    linear-gradient(0deg,#443a32 0 17%,transparent 18%);
+}
+@media(max-width:560px){
+  .dialog-art{height:clamp(170px,48vw,220px)}
+  .dialog-art[data-scene="iris"]:after{background-size:100% 100%}
+}

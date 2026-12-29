@@ -625,14 +625,14 @@ test("Klyuchi, Arena, DK, Rink and Lenin scenes have grounded interactive memory
 
 test("all memory chapters show distinct illustrated keepsake hotspots", async ({ page }) => {
   const expected = {
-    klyuchi:[["keepsake","Вспомнить сюрприз"],["village","Пройтись по посёлку"],["rails","Выйти к рельсам"]],
-    arena:[["tickets","Вспомнить билеты"],["memory","Заговориться перед льдом"],["ice","Посмотреть на неё"],["kiss-cheek","Вспомнить поцелуй в щёчку"]],
-    dk:[["blue-roses","Посмотреть на голубые розы"],["embrace","Вспомнить объятие"],["dance","Вернуться к танцу"],["kiss-lips","Вспомнить первый поцелуй в губы"]],
-    rink:[["rink","Приехать на каток"],["skates","Выйти на лёд"],["gift","Вспомнить коробочку"]],
-    lenin:[["summer","Вернуться в то лето"],["festival","Вспомнить концерты"],["mirror","Найти очередное зеркало"],["sing","Танцевать и петь"]],
-    iris:[["iris-photo","Рассмотреть фотографии"],["pendants","Посмотреть на кулоны"]],
-    studio:[["ring","Вспомнить кольцо"],["camera","Выставить свет"],["camera","Настроить камеру"],["video","Снять TikTok"]],
-    home:[["watercolor","Акварельные шалости"],["cooking","Приготовить что-нибудь"],["cleaning","Навести порядок"],["holiday","Вспомнить праздники"]]
+    klyuchi:[["keepsake","Вспомнить сюрприз","surprise"],["village","Пройтись по посёлку","village"],["rails","Выйти к рельсам","rails"]],
+    arena:[["tickets","Вспомнить билеты","arena-tickets"],["memory","Заговориться перед льдом","arena-talk"],["ice","Посмотреть на неё","arena-look"],["kiss-cheek","Вспомнить поцелуй в щёчку","arena-kiss"]],
+    dk:[["blue-roses","Посмотреть на голубые розы","dk-roses"],["embrace","Вспомнить объятие","dk-hug"],["dance","Вернуться к танцу","dk-dance"],["kiss-lips","Вспомнить первый поцелуй в губы","dk-first-kiss"]],
+    rink:[["rink","Приехать на каток","rink-arrival"],["skates","Выйти на лёд","rink-skating"],["gift","Вспомнить коробочку","rink-gift"]],
+    lenin:[["summer","Вернуться в то лето","lenin-summer"],["festival","Вспомнить концерты","lenin-festivals"],["mirror","Найти очередное зеркало","lenin-mirrors"],["sing","Танцевать и петь","lenin-joy"]],
+    iris:[["iris-photo","Рассмотреть фотографии","iris-session"],["pendants","Посмотреть на кулоны","iris-gift"]],
+    studio:[["ring","Вспомнить кольцо","studio-ring"],["camera","Выставить свет","studio-setup"],["camera","Настроить камеру","studio-setup"],["video","Снять TikTok","studio-fun"]],
+    home:[["watercolor","Акварельные шалости","home-watercolor"],["cooking","Приготовить что-нибудь","home-everyday"],["cleaning","Навести порядок","home-everyday"],["holiday","Вспомнить праздники","home-holidays"]]
   };
   for (const [id, objects] of Object.entries(expected)) {
     const place = await page.evaluate(id => window.__goatTest.locations().find(p => p.id === id), id);
@@ -651,7 +651,7 @@ test("all memory chapters show distinct illustrated keepsake hotspots", async ({
       const selectedAction = page.locator("#scene-interactions .scene-interaction.selected");
       await expect(selectedAction).toHaveCount(1);
       await expect(selectedAction).toHaveText(objects[index][1]);
-      await expect(page.locator("#dialog-art")).not.toHaveAttribute("data-moment", "");
+      await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", objects[index][2]);
     }
     await page.locator("#dialog-close").click();
   }

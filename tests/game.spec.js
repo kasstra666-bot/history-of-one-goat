@@ -50,10 +50,13 @@ test("memory dialog receives focus and Escape restores the previous control", as
   await page.locator("#interact").click();
   await expect(page.locator("#dialog")).toHaveClass(/open/);
   await expect(page.locator("#dialog-close")).toBeFocused();
+  const firstDialogButton=page.locator("#dialog button:visible").first();
+  const lastDialogButton=page.locator("#dialog button:visible").last();
+  await firstDialogButton.focus();
   await page.keyboard.press("Shift+Tab");
-  await expect(page.locator("#dialog-done")).toBeFocused();
+  await expect(lastDialogButton).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.locator("#dialog-close")).toBeFocused();
+  await expect(firstDialogButton).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.locator("#interact")).toBeFocused();
   await expect(page.locator("#dialog")).not.toHaveClass(/open/);

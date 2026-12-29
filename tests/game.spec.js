@@ -62,6 +62,20 @@ test("memory dialog receives focus and Escape restores the previous control", as
   await expect(page.locator("#dialog")).not.toHaveClass(/open/);
 });
 
+test("the game is narrated from the heroine's first-person perspective", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(745, 120));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
+  await page.locator("#interact").click();
+  await expect(page.locator("#dialog-title")).toHaveText("Он приехал без приглашения");
+  await expect(page.locator("#dialog-text")).toContainText("Я сказала ему, что скучаю");
+  await page.locator("#dialog-close").click();
+  await page.evaluate(() => window.__goatTest.setPlayer(710, 390));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "arena");
+  await page.locator("#interact").click();
+  await expect(page.locator("#dialog-text")).toContainText("Мои родители подарили мне два билета");
+  await expect(page.locator("#dialog-text")).not.toContainText("ты смотрел");
+});
+
 test("loads without page errors and renders the game canvas", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));

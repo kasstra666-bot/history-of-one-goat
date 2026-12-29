@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#263b43">
-  <meta name="description" content="История одной козы — зимняя история любви, рассказанная через прогулку по памятным местам Омска.">
+  <meta name="description" content="История одной козы — зимняя история любви, которую девушка проживает от первого лица.">
   <title>История одной козы · Зимняя история</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="game-shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">✦</span><div><strong>История одной козы</strong><small>❄ зимняя прогулка по большим воспоминаниям</small></div></div>
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>История одной козы</strong><small>❄ моя история · наши воспоминания</small></div></div>
       <div class="top-actions">
         <button id="map-toggle" class="icon-button" aria-label="Открыть список мест" title="Места">⌖</button>
         <button id="album-toggle" class="icon-button" aria-label="Открыть альбом воспоминаний" title="Альбом">♡</button>
@@ -19,25 +19,25 @@
       </div>
     </header>
     <section class="scene-wrap" aria-label="Зимняя игровая сцена">
-      <canvas id="game" width="960" height="600" tabindex="0" aria-label="Заснеженная карта города. Перемещайтесь стрелками или WASD."></canvas>
+      <canvas id="game" width="960" height="600" tabindex="0" aria-label="Заснеженный город глазами главной героини. Перемещайтесь стрелками или WASD."></canvas>
       <div class="scene-vignette"></div>
       <div class="location-chip"><span class="live-dot"></span><span id="current-location">Омск · зимняя прогулка</span></div>
       <div class="hint-chip" id="hint">WASD / стрелки — идти · E — осмотреться</div>
       <aside class="map-guide" aria-label="Обозначения карты">
         <div class="map-guide-title">КАРТА ВОСПОМИНАНИЙ</div>
-        <div class="map-guide-row"><i class="guide-dot guide-player"></i><span>Вы</span><i class="guide-dot guide-new"></i><span>Новое место</span></div>
+        <div class="map-guide-row"><i class="guide-dot guide-player"></i><span>Я</span><i class="guide-dot guide-new"></i><span>Новое место</span></div>
         <div class="map-guide-row"><i class="guide-dot guide-saved">✓</i><span>Сохранено</span><small>Схема · не в масштабе</small></div>
       </aside>
       <div class="mobile-controls" aria-label="Мобильное управление">
         <button data-dir="up" aria-label="Вверх">▲</button>
         <div><button data-dir="left" aria-label="Влево">◀</button><button data-dir="down" aria-label="Вниз">▼</button><button data-dir="right" aria-label="Вправо">▶</button></div>
       </div>
-      <button id="affection-button" class="affection-button" aria-label="Сказать парню «аф» или «кис»">Сказать «аф» ♥ <span>Q</span></button>
+      <button id="affection-button" class="affection-button" aria-label="Сказать ему «аф» или «кис»">Сказать «аф» ♥ <span>Q</span></button>
       <button id="interact" class="interact-button">Осмотреть место <span>↵</span></button>
     </section>
     <footer class="bottom-bar">
       <div class="progress-block"><div class="progress-copy"><span>СОХРАНЁННЫЕ ВОСПОМИНАНИЯ</span><b id="progress-label">0 из 9</b></div><div class="progress-track"><i id="progress-fill"></i></div></div>
-      <p>Пусть снег укроет город, но не ваши общие воспоминания. ✨</p>
+      <p>Я иду по знакомым местам и собираю нашу историю. ✨</p>
     </footer>
   </main>
   <section id="restaurant-scene" class="restaurant-scene" aria-hidden="true" hidden>
@@ -51,10 +51,10 @@
       <div class="room-lantern">✦</div><div class="room-garland">✧　●　✧　●　✧　●　✧</div><div class="room-wall-art">冬</div>
       <div class="room-counter"><span class="counter-shelf"></span></div><div class="room-table"><span class="table-glint"></span><span class="table-center"></span></div>
       <div class="room-chair chair-one"></div><div class="room-chair chair-two"></div><div class="room-plant">🌿</div>
-      <div class="room-character heroine" aria-label="Девушка в белой водолазке и чёрных брюках"><span class="character-hair"></span><span class="character-head"></span><span class="character-body"></span><span class="character-legs"></span></div>
-      <div class="room-character player-character" aria-label="Парень в чёрной одежде и ушанке"><span class="character-hair"></span><span class="character-head"></span><span class="character-body"></span><span class="character-legs"></span><span class="character-hat"></span></div>
+      <div class="room-character heroine" aria-label="Я — в белой водолазке и чёрных брюках"><span class="character-hair"></span><span class="character-head"></span><span class="character-body"></span><span class="character-legs"></span></div>
+      <div class="room-character player-character" aria-label="Он — в чёрном свитере, чёрных джинсах и ушанке"><span class="character-hair"></span><span class="character-head"></span><span class="character-body"></span><span class="character-legs"></span><span class="character-hat"></span></div>
       <div class="room-sunbeam" aria-hidden="true"></div>
-      <div class="room-moment" id="restaurant-moment" aria-live="polite"><span>ПЕРВАЯ ВСТРЕЧА</span><strong id="restaurant-moment-title">Вы увидели друг друга впервые</strong><p id="restaurant-moment-copy">Нажмите «Начать воспоминание», чтобы пройти эту встречу по её важным моментам.</p></div>
+      <div class="room-moment" id="restaurant-moment" aria-live="polite"><span>ПЕРВАЯ ВСТРЕЧА</span><strong id="restaurant-moment-title">Я впервые увидела его</strong><p id="restaurant-moment-copy">Нажмите «Начать воспоминание», чтобы пройти нашу встречу моими глазами.</p></div>
       <button class="room-hotspot hotspot-window" data-object="window">Окно <small>❄</small></button><button class="room-hotspot hotspot-table" data-object="table">Столик <small>✦</small></button>
       <button class="room-hotspot hotspot-lantern" data-object="lantern">Фонарь <small>灯</small></button><button class="room-hotspot hotspot-entry" data-object="entry">Вход <small>↗</small></button>
       <button class="room-hotspot hotspot-af" data-object="af">Наше «аф» <small>♥</small></button>
@@ -67,11 +67,11 @@
   <section id="places-panel" class="side-panel" aria-hidden="true">
     <div class="panel-head"><div><span class="eyebrow">ТВОЯ ЗИМНЯЯ КАРТА ВОСПОМИНАНИЙ</span><h2>Куда отправимся?</h2></div><button id="close-panel" class="icon-button" aria-label="Закрыть">×</button></div>
     <div id="places-list" class="places-list"></div>
-    <p class="panel-note">Пока отмечены только места, которые уже удалось точно определить. Остальные добавим, когда восстановим их адреса.</p>
+    <p class="panel-note">Это условная карта моей истории, а не точная навигация. Отметки показывают места воспоминаний и не обещают точный маршрут до входа.</p>
   </section>
   <section id="album-panel" class="side-panel album-panel" aria-hidden="true">
-    <div class="panel-head"><div><span class="eyebrow">ВАША ОБЩАЯ ИСТОРИЯ</span><h2>Альбом воспоминаний</h2></div><button id="close-album" class="icon-button" aria-label="Закрыть альбом">×</button></div>
-    <p class="album-intro">Девять глав в порядке, в котором вы рассказывали эти воспоминания. Это порядок альбома, а не утверждение о точной хронологии. Открывайте любую главу и сохраняйте её, когда будете готовы.</p>
+    <div class="panel-head"><div><span class="eyebrow">МОЯ ИСТОРИЯ</span><h2>Альбом воспоминаний</h2></div><button id="close-album" class="icon-button" aria-label="Закрыть альбом">×</button></div>
+    <p class="album-intro">Девять глав, которые я проживаю и вспоминаю от первого лица. Порядок альбома повторяет порядок рассказанных воспоминаний, но не утверждает точную хронологию. Открывайте любую главу и сохраняйте её, когда будете готовы.</p>
     <div class="album-tools" aria-label="Резервная копия прогресса">
       <button id="export-progress" class="secondary-button" type="button">Скачать копию</button>
       <button id="import-progress" class="secondary-button" type="button">Восстановить копию</button>

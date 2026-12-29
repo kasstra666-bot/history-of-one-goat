@@ -13,6 +13,7 @@
   };
   function open() {
     document.getElementById("restaurant-save").textContent = "Сохранить воспоминание";
+    document.getElementById("restaurant-next").hidden = true;
     scene.hidden = false;
     scene.setAttribute("aria-hidden", "false");
     document.querySelector(".game-shell").hidden = true;
@@ -41,6 +42,11 @@
     title.textContent = "Воспоминание сохранено";
     copy.textContent = "Первая встреча добавлена в ваш альбом воспоминаний.";
     document.getElementById("restaurant-save").textContent = "Сохранено ✓";
+    document.getElementById("restaurant-next").hidden = false;
+  });
+  document.getElementById("restaurant-next").addEventListener("click", () => {
+    document.dispatchEvent(new Event("goat:next-chapter"));
+    close();
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !scene.hidden) close();

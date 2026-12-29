@@ -506,3 +506,23 @@ test("Japanese House plays the six confirmed first-meeting moments as an interac
  await page.locator('[data-object="table"]').click();await expect(page.locator("#object-copy")).toContainText("сидели друг напротив друга");await page.locator("#restaurant-save").click();await expect(page.locator("#restaurant-save")).toHaveText("Сохранено ✓");
  await page.reload();await page.waitForFunction(()=>Boolean(window.__goatTest));await page.evaluate(()=>window.__goatTest.setPlayer(210,210));await page.waitForFunction(()=>window.__goatTest.nearby()==="japan");await page.keyboard.press("e");await expect(page.locator("#restaurant-next")).toBeVisible();await expect(page.locator("#restaurant-save")).toHaveText("Сохранено ✓");
 });
+
+
+test("every chapter opens a wide illustrated scene on desktop and mobile", async ({ page }) => {
+  const ids = ["klyuchi","arena","dk","rink","lenin","iris","studio","home"];
+  for (const id of ids) {
+    const place = await page.evaluate(id => window.__goatTest.locations().find(p => p.id === id), id);
+    await page.evaluate(({x,y}) => window.__goatTest.setPlayer(x,y), place);
+    await page.waitForFunction(id => window.__goatTest.nearby() === id, id);
+    await page.keyboard.press("e");
+    await expect(page.locator("#dialog-art")).toHaveAttribute("data-scene", id);
+    const box = await page.locator("#dialog-art").boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(170);
+    expect(box.width).toBeGreaterThan(250);
+    await page.locator("#dialog-close").click();
+  }
+});
+
+test("the memory progress counter starts with all nine chapters", async ({ page }) => {
+  await expect(page.locator("#progress-label")).toHaveText("0 из 9");
+});

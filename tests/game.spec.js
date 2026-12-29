@@ -694,7 +694,7 @@ test("the final letter unlocks only after all nine memories are saved", async ({
       await page.keyboard.press("e");
       await expect(page.locator("#dialog")).toHaveClass(/open/);
       const firstStep=await page.locator("#dialog-step").textContent();
-      const totalMoments=Number(firstStep.match(/из (\\d+)/)?.[1]||0);
+      const totalMoments=Number(firstStep.match(/из (\d+)/)?.[1]||0);
       expect(totalMoments).toBeGreaterThan(0);
       for(let moment=1;moment<totalMoments;moment++){
         await expect(page.locator("#dialog-next")).toBeVisible();

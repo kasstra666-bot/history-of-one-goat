@@ -36,6 +36,20 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...saved])); }
     catch { document.getElementById("progress-label").textContent = "Не удалось сохранить"; }
   }
+  // Keep multiple open tabs in sync without replacing progress with stale state.
+  window.addEventListener("storage", event => {
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    let incoming = [];
+    try {
+      const value = event.key === null ? null : JSON.parse(event.newValue || "[]");
+      if (Array.isArray(value)) incoming = value.filter(id => typeof id === "string" && validStoryIds.has(id));
+    } catch { return; }
+    saved.clear();
+    incoming.forEach(id => saved.add(id));
+    renderPlaces();
+    renderProgress();
+    renderAlbum();
+  });
   function setTransferStatus(message,isError=false) {
     const status=document.getElementById("save-transfer-status");
     if(status){status.textContent=message;status.dataset.state=isError?"error":"success";}
@@ -54,10 +68,12 @@
     try{
       const payload=JSON.parse(await file.text());
       if(!payload||payload.format!=="history-of-one-goat-save"||payload.version!==1||!Array.isArray(payload.saved))throw new Error("Неподдерживаемый формат");
-      const imported=payload.saved.filter(id=>typeof id==="string"&&validStoryIds.has(id));
+      const imported=[...new Set(payload.saved.filter(id=>typeof id==="string"&&validStoryIds.has(id)))];
+      const before=saved.size;
       imported.forEach(id=>saved.add(id));
+      const added=saved.size-before;
       persistSaved();renderPlaces();renderProgress();renderAlbum();
-      setTransferStatus("Добавлено воспоминаний из копии: "+imported.length+". Текущий прогресс сохранён.");
+      setTransferStatus("Добавлено новых воспоминаний: "+added+". Текущий прогресс сохранён.");
     }catch{
       setTransferStatus("Не удалось прочитать копию. Текущий прогресс не изменён.",true);
     }

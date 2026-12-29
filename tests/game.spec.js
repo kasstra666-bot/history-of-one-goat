@@ -807,3 +807,58 @@ test("mobile memory hotspots stay inside the scene and respond to touch at compa
     }
   }
 });
+
+
+test("progress synchronizes across open tabs without losing saved chapters", async ({ page, context }) => {
+  await page.evaluate(() => {
+    localStorage.setItem("goat-memories", JSON.stringify(["japan"]));
+  });
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  const secondTab = await context.newPage();
+  await secondTab.goto("/?test=1");
+  await secondTab.waitForFunction(() => Boolean(window.__goatTest));
+  await secondTab.evaluate(() => {
+    localStorage.setItem("goat-memories", JSON.stringify(["japan", "klyuchi", "home"]));
+  });
+  await expect.poll(() => page.evaluate(() => window.__goatTest.saved())).toEqual(["japan", "klyuchi", "home"]);
+  await expect(page.locator("#progress-label")).toHaveText("3 из 9");
+  await page.locator("#album-toggle").click();
+  await expect(page.locator('[data-chapter-id="home"]')).toHaveAttribute("data-chapter-status", "saved");
+  await secondTab.close();
+});
+
+test("save import merges valid unique memories and reports only newly added chapters", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan"])));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  await page.locator("#album-toggle").click();
+  await page.locator("#import-progress").click();
+  await page.locator("#import-progress-file").setInputFiles({
+    name: "memories.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({
+      format: "history-of-one-goat-save",
+      version: 1,
+      saved: ["japan", "klyuchi", "home", "unknown", "klyuchi", 42]
+    }))
+  });
+  await expect(page.locator("#save-transfer-status")).toHaveText("Добавлено новых воспоминаний: 2. Текущий прогресс сохранён.");
+  expect(await page.evaluate(() => window.__goatTest.saved())).toEqual(["japan", "klyuchi", "home"]);
+  await expect(page.locator("#progress-label")).toHaveText("3 из 9");
+});
+
+test("invalid save import leaves existing progress untouched", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan"])));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  await page.locator("#album-toggle").click();
+  await page.locator("#import-progress").click();
+  await page.locator("#import-progress-file").setInputFiles({
+    name: "broken.json",
+    mimeType: "application/json",
+    buffer: Buffer.from("{not valid json")
+  });
+  await expect(page.locator("#save-transfer-status")).toHaveText("Не удалось прочитать копию. Текущий прогресс не изменён.");
+  expect(await page.evaluate(() => window.__goatTest.saved())).toEqual(["japan"]);
+});

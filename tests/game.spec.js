@@ -9,6 +9,30 @@ test.beforeEach(async ({ page }) => {
 });
 
 
+test("memory album shows reading progress for every chapter and full completion for saved memories", async ({ page }) => {
+  await page.evaluate(() => {
+    localStorage.setItem("goat-memories", JSON.stringify(["japan","arena"]));
+    localStorage.setItem("goat-story-progress", JSON.stringify({klyuchi:1,arena:2,home:0}));
+  });
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  await page.locator("#album-toggle").click();
+
+  const klyuchi=page.locator('[data-chapter-id="klyuchi"]');
+  await expect(klyuchi.locator(".album-reading-label")).toHaveText("ПРОЧИТАНО: МОМЕНТ 2 ИЗ 4");
+  await expect(klyuchi.locator('[role="progressbar"]')).toHaveAttribute("aria-valuenow","2");
+  await expect(klyuchi.locator('[role="progressbar"] i')).toHaveCSS("width", ""); // width is asserted numerically below
+  const klyuchiWidth=await klyuchi.locator('[role="progressbar"] i').evaluate(el=>parseFloat(el.style.width));
+  expect(klyuchiWidth).toBe(50);
+
+  const arena=page.locator('[data-chapter-id="arena"]');
+  await expect(arena.locator(".album-reading-label")).toHaveText("ГЛАВА СОХРАНЕНА");
+  await expect(arena.locator('[role="progressbar"]')).toHaveAttribute("aria-valuenow","3");
+  const home=page.locator('[data-chapter-id="home"]');
+  await expect(home.locator(".album-reading-label")).toHaveText("ПРОЧИТАНО: МОМЕНТ 1 ИЗ 4");
+  await expect(page.locator('[data-chapter-id="japan"] .album-reading-label')).toHaveText("6 МОМЕНТОВ ПЕРВОЙ ВСТРЕЧИ");
+});
+
 test("chapter reading position survives reload and continue story resumes the exact moment", async ({ page }) => {
   await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan"])));
   await page.reload();

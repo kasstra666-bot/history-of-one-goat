@@ -923,6 +923,8 @@ test("stale tab writes merge chapter progress instead of erasing newer saves", a
   await staleTab.waitForFunction(() => Boolean(window.__goatTest));
 
   await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan", "klyuchi", "home"])));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
   await expect.poll(() => staleTab.evaluate(() => window.__goatTest.saved())).toEqual(["japan", "klyuchi", "home"]);
 
   // Simulate an old tab writing a snapshot that does not contain the newer chapters.

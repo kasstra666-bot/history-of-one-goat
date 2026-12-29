@@ -224,7 +224,7 @@ test("arrival at a selected place enables its memory interaction", async ({ page
   await expect(page.locator("#interact")).toContainText("Открыть воспоминание");
   await page.keyboard.press("e");
   await expect(page.locator("#dialog")).toHaveClass(/open/);
-  await expect(page.locator("#dialog-title")).toHaveText("Неожиданный приезд");
+  await expect(page.locator("#dialog-title")).toHaveText("Он приехал без приглашения");
 });
 
 test("mobile directional control stops cleanly when the finger is released or cancelled", async ({ page, isMobile }) => {
@@ -271,19 +271,19 @@ test("the Klyuchi chapter unfolds the four confirmed moments in order", async ({
   await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
   await page.keyboard.press("e");
   await expect(page.locator("#dialog")).toHaveClass(/open/);
-  await expect(page.locator("#dialog-title")).toHaveText("Неожиданный приезд");
-  await expect(page.locator("#dialog-text")).toContainText("сказала, что скучает");
+  await expect(page.locator("#dialog-title")).toHaveText("Он приехал без приглашения");
+  await expect(page.locator("#dialog-text")).toContainText("сказала ему, что скучаю");
   await expect(page.locator("#dialog-step")).toHaveText("Момент 1 из 4");
   await page.locator("#dialog-next").click();
-  await expect(page.locator("#dialog-title")).toHaveText("Она всё-таки вышла");
+  await expect(page.locator("#dialog-title")).toHaveText("Я всё-таки вышла");
   await expect(page.locator("#dialog-text")).toContainText("не хотела выходить");
   await page.locator("#dialog-next").click();
-  await expect(page.locator("#dialog-title")).toHaveText("Прогулка по посёлку");
-  await expect(page.locator("#dialog-text")).toContainText("показала тебе посёлок");
+  await expect(page.locator("#dialog-title")).toHaveText("Я показала ему посёлок");
+  await expect(page.locator("#dialog-text")).toContainText("показала ему Ключи");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Разговор у рельсов");
   await expect(page.locator("#dialog-text")).toContainText("переживала из-за экзаменов");
-  await expect(page.locator("#dialog-text")).toContainText("у тебя получилось");
+  await expect(page.locator("#dialog-text")).toContainText("он поддержал меня");
   await expect(page.locator("#dialog-next")).toBeHidden();
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "rails");
   await page.locator("#dialog-done").click();
@@ -296,19 +296,19 @@ test("the G-Drive Arena chapter preserves the first cheek kiss as its final mome
   await page.waitForFunction(() => window.__goatTest.nearby() === "arena");
   await page.keyboard.press("e");
   await expect(page.locator("#dialog")).toHaveClass(/open/);
-  await expect(page.locator("#dialog-title")).toHaveText("Два билета");
-  await expect(page.locator("#dialog-text")).toContainText("родители подарили ей два билета");
-  await expect(page.locator("#dialog-text")).toContainText("именно с тобой");
+  await expect(page.locator("#dialog-title")).toHaveText("Два билета на «Щелкунчика»");
+  await expect(page.locator("#dialog-text")).toContainText("Мои родители подарили мне два билета");
+  await expect(page.locator("#dialog-text")).toContainText("именно с ним");
   await expect(page.locator("#dialog-step")).toHaveText("Момент 1 из 4");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Не до Щелкунчика");
-  await expect(page.locator("#dialog-text")).toContainText("почти забыли про представление");
+  await expect(page.locator("#dialog-text")).toContainText("почти забыли о представлении");
   await page.locator("#dialog-next").click();
-  await expect(page.locator("#dialog-title")).toHaveText("Я смотрел только на неё");
-  await expect(page.locator("#dialog-text")).toContainText("ты смотрел только на неё");
+  await expect(page.locator("#dialog-title")).toHaveText("Он смотрел на меня");
+  await expect(page.locator("#dialog-text")).toContainText("он смотрел только на меня");
   await page.locator("#dialog-next").click();
-  await expect(page.locator("#dialog-title")).toHaveText("Первый поцелуй");
-  await expect(page.locator("#dialog-text")).toContainText("впервые поцеловала тебя — в щёчку");
+  await expect(page.locator("#dialog-title")).toHaveText("Первый поцелуй в щёчку");
+  await expect(page.locator("#dialog-text")).toContainText("впервые поцеловала его — в щёчку");
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "arena-kiss");
   await expect(page.locator("#dialog-next")).toBeHidden();
   await page.locator("#dialog-done").click();
@@ -322,20 +322,20 @@ test("the New Year's Eve chapter preserves the surprise, satin-blue roses, defin
   await page.keyboard.press("e");
   await expect(page.locator("#dialog")).toHaveClass(/open/);
   await expect(page.locator("#dialog-title")).toHaveText("Сюрприз и голубые розы");
-  await expect(page.locator("#dialog-text")).toContainText("думала, что тебя не будет");
+  await expect(page.locator("#dialog-text")).toContainText("думала, что его не будет");
   await expect(page.locator("#dialog-text")).toContainText("голубых роз из атласной ленты");
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "dk-roses");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Самое главное объятие");
   await expect(page.locator("#dialog-text")).toContainText("ещё не успел переодеться");
-  await expect(page.locator("#dialog-text")).toContainText("самым главным в ваших отношениях");
+  await expect(page.locator("#dialog-text")).toContainText("самый главный в наших отношениях");
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "dk-hug");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Танцы и праздник");
   await expect(page.locator("#dialog-text")).toContainText("немного выпивали");
   await page.locator("#dialog-next").click();
-  await expect(page.locator("#dialog-title")).toHaveText("Ваш первый поцелуй в губы");
-  await expect(page.locator("#dialog-text")).toContainText("первый поцелуй в губы");
+  await expect(page.locator("#dialog-title")).toHaveText("Наш первый поцелуй в губы");
+  await expect(page.locator("#dialog-text")).toContainText("первый поцелуй именно в губы");
   await expect(page.locator("#dialog-text")).not.toContainText("в щёчку");
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "dk-first-kiss");
   await expect(page.locator("#dialog-next")).toBeHidden();
@@ -348,11 +348,11 @@ test("the skating chapter preserves the falls and the handmade gift", async ({ p
   await page.waitForFunction(() => window.__goatTest.nearby() === "rink");
   await page.keyboard.press("e");
   await expect(page.locator("#dialog")).toHaveClass(/open/);
-  await expect(page.locator("#dialog-title")).toHaveText("Она очень хотела на каток");
-  await expect(page.locator("#dialog-text")).toContainText("очень сильно просила");
+  await expect(page.locator("#dialog-title")).toHaveText("Я очень хотела на каток");
+  await expect(page.locator("#dialog-text")).toContainText("очень просила его");
   await expect(page.locator("#dialog-step")).toHaveText("Момент 1 из 3");
   await page.locator("#dialog-next").click();
-  await expect(page.locator("#dialog-title")).toHaveText("Я не умел кататься");
+  await expect(page.locator("#dialog-title")).toHaveText("Он не умел кататься");
   await expect(page.locator("#dialog-text")).toContainText("пару раз упал");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Маленький подарок");
@@ -368,15 +368,15 @@ test("the Lenin Street memory is a summer-long montage, not a single event", asy
   await page.waitForFunction(() => window.__goatTest.nearby() === "lenin");
   await page.keyboard.press("e");
   await expect(page.locator("#dialog")).toHaveClass(/open/);
-  await expect(page.locator("#dialog-title")).toHaveText("Лето на Ленина");
+  await expect(page.locator("#dialog-title")).toHaveText("Целое лето на Ленина");
   await expect(page.locator("#dialog-text")).toContainText("целый летний период");
   await expect(page.locator("#dialog-step")).toHaveText("Момент 1 из 4");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Концерты и фестивали");
-  await expect(page.locator("#dialog-text")).toContainText("концерты, фестивали");
+  await expect(page.locator("#dialog-text")).toContainText("ходили на концерты, фестивали");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Ни одного зеркала");
-  await expect(page.locator("#dialog-text")).toContainText("не пропустили ни одного зеркала");
+  await expect(page.locator("#dialog-text")).toContainText("не пропускали ни одного");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Танцы, песни и смех");
   await expect(page.locator("#dialog-text")).toContainText("танцевали, смеялись, шутили, пели");
@@ -399,14 +399,14 @@ test("the iris surprise preserves the two pendants, two photos and her happiness
   await page.evaluate(() => window.__goatTest.setPlayer(145, 445));
   await page.waitForFunction(() => window.__goatTest.nearby() === "iris");
   await page.keyboard.press("e");
-  await expect(page.locator("#dialog-title")).toHaveText("Сюрприз для неё");
+  await expect(page.locator("#dialog-title")).toHaveText("Сюрприз в Youreyes");
   await expect(page.locator("#dialog-text")).toContainText("не любит сюрпризы");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Две пары глаз");
   await expect(page.locator("#dialog-text")).toContainText("два кулона");
   await expect(page.locator("#dialog-text")).toContainText("две фотографии");
   await page.locator("#dialog-next").click();
-  await expect(page.locator("#dialog-title")).toHaveText("Она была безумно рада");
+  await expect(page.locator("#dialog-title")).toHaveText("Я была очень рада");
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "iris-gift");
   await page.locator("#dialog-done").click();
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("iris");
@@ -416,7 +416,7 @@ test("the photo studio chapter gives the ring before the playful DIY photoshoot"
   await page.evaluate(() => window.__goatTest.setPlayer(285, 520));
   await page.waitForFunction(() => window.__goatTest.nearby() === "studio");
   await page.keyboard.press("e");
-  await expect(page.locator("#dialog-title")).toHaveText("Кольцо, которого она ждала");
+  await expect(page.locator("#dialog-title")).toHaveText("Кольцо, которого я ждала");
   await expect(page.locator("#dialog-text")).toContainText("до фотосъёмки");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Сами себе фотографы");
@@ -439,11 +439,11 @@ test("the home chapter treats the apartment as a shared lived-in nest, not a lux
   await expect(page.locator("#dialog-text")).toContainText("акварелью");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Обычная жизнь вдвоём");
-  await expect(page.locator("#dialog-text")).toContainText("ругались");
-  await expect(page.locator("#dialog-text")).toContainText("мирились");
+  await expect(page.locator("#dialog-text")).toContainText("иногда ругались");
+  await expect(page.locator("#dialog-text")).toContainText("потом мирились");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Праздники и тихое счастье");
-  await expect(page.locator("#dialog-text")).toContainText("вы были там вместе");
+  await expect(page.locator("#dialog-text")).toContainText("мы были там вместе");
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "home-holidays");
   await page.locator("#dialog-done").click();
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("home");
@@ -469,7 +469,7 @@ test("the studio scene lets the player set up the shoot and revisit the TikTok m
   await page.keyboard.press("e");
   await expect(page.locator("#scene-interactions button")).toHaveCount(4);
   await page.getByRole("button", { name: "Выставить свет" }).click();
-  await expect(page.locator("#dialog-art-caption")).toHaveText("Вы сами настраиваете свет");
+  await expect(page.locator("#dialog-art-caption")).toHaveText("Мы сами настраивали свет");
   await page.getByRole("button", { name: "Снять TikTok" }).click();
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "studio-fun");
   await expect(page.locator("#dialog-text")).toContainText("шутили и смеялись");
@@ -483,7 +483,7 @@ test("the home scene offers interactive watercolor, cooking, cleaning and holida
   await page.getByRole("button", { name: "Акварельные шалости" }).click();
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "home-watercolor");
   await page.getByRole("button", { name: "Приготовить что-нибудь" }).click();
-  await expect(page.locator("#dialog-art-caption")).toHaveText("Готовите вместе");
+  await expect(page.locator("#dialog-art-caption")).toHaveText("Готовим вместе");
   await page.getByRole("button", { name: "Навести порядок" }).click();
   await expect(page.locator("#dialog-text")).toContainText("вместе убирались");
   await page.getByRole("button", { name: "Вспомнить праздники" }).click();
@@ -492,7 +492,7 @@ test("the home scene offers interactive watercolor, cooking, cleaning and holida
 
 
 test("illustrated scene hotspots activate the matching memory objects", async ({ page }) => {
- const scenes={klyuchi:["Сюрприз","Посёлок","Рельсы"],arena:["Билеты","Разговор","Лёд","Поцелуй в щёчку"],dk:["Голубые розы","Объятие","Танец","Первый поцелуй"],rink:["Каток","Лёд","Подарок"],lenin:["Летние прогулки","Фестивали","Зеркало","Песни и танцы"],iris:["Фотографии","Два кулона"],studio:["Кольцо","Свет","Камера","TikTok"],home:["Акварель","Готовка","Уборка","Праздники"]};
+ const scenes={klyuchi:["Сюрприз","Посёлок","Рельсы"],arena:["Билеты","Разговор","Лёд","Поцелуй в щёчку"],dk:["Голубые розы","Объятие","Танец","Первый поцелуй в щёчку"],rink:["Каток","Лёд","Подарок"],lenin:["Летние прогулки","Фестивали","Зеркало","Песни и танцы"],iris:["Фотографии","Два кулона"],studio:["Кольцо","Свет","Камера","TikTok"],home:["Акварель","Готовка","Уборка","Праздники"]};
  for(const [id,labels] of Object.entries(scenes)){
   const place=await page.evaluate(id=>window.__goatTest.locations().find(p=>p.id===id),id);
   await page.evaluate(({x,y})=>window.__goatTest.setPlayer(x,y),place);
@@ -588,7 +588,7 @@ test("finishing a chapter offers a voluntary walking route to the next chapter",
 test("Japanese House plays the six confirmed first-meeting moments as an interactive scene", async ({ page }) => {
  await page.evaluate(() => window.__goatTest.setPlayer(210,210));await page.waitForFunction(()=>window.__goatTest.nearby()==="japan");await page.keyboard.press("e");await expect(page.locator("#restaurant-scene")).toBeVisible();await expect(page.locator("#restaurant-story-progress")).toHaveText("История ещё не началась");
  const next=page.locator("#restaurant-story-next"),moments=[["Она смутилась","покраснела, словно помидор"],["Вы обнялись","обнялись и вместе зашли внутрь"],["За одним столиком","заказали суши"],["Облака разошлись","солнечный свет осветил её лицо"],["Какие красивые глаза","Какие же у неё красивые глаза"]];
- await next.click();await expect(page.locator("#restaurant-moment-title")).toHaveText("Вы увидели друг друга впервые");await expect(page.locator(".restaurant-room")).toHaveAttribute("data-story-step","meeting");
+ await next.click();await expect(page.locator("#restaurant-moment-title")).toHaveText("Я впервые увидела его");await expect(page.locator(".restaurant-room")).toHaveAttribute("data-story-step","meeting");
  for(const [heading,detail] of moments){await next.click();await expect(page.locator("#restaurant-moment-title")).toHaveText(heading);await expect(page.locator("#restaurant-moment-copy")).toContainText(detail);}
  await expect(page.locator(".restaurant-room")).toHaveAttribute("data-story-step","eyes");await expect(page.locator("#restaurant-story-progress")).toContainText("Момент 6 из 6");await expect(next).toHaveText("Пройти встречу ещё раз");
  await page.locator('[data-object="table"]').click();await expect(page.locator("#object-copy")).toContainText("сидели друг напротив друга");await page.locator("#restaurant-save").click();await expect(page.locator("#restaurant-save")).toHaveText("Сохранено ✓");
@@ -643,14 +643,14 @@ test("all memory chapters advance through their complete distinct visual moments
 test("Klyuchi, Arena, DK, Rink and Lenin scenes have grounded interactive memory actions", async ({ page }) => {
   const scenes = {
     klyuchi:[
-      ["Вспомнить сюрприз","surprise","Она сказала, что скучает"],
-      ["Пройтись по посёлку","village","показала тебе посёлок"],
+      ["Вспомнить сюрприз","surprise","Она сказала ему, что скучаю"],
+      ["Пройтись по посёлку","village","показала ему Ключи"],
       ["Выйти к рельсам","rails","переживала из-за экзаменов"]
     ],
     arena:[
       ["Вспомнить билеты","arena-tickets","два билета"],
       ["Заговориться перед льдом","arena-talk","почти забыли о представлении"],
-      ["Посмотреть на неё","arena-look","не мог оторвать от неё глаз"],
+      ["Посмотреть на него","arena-look","не мог оторвать от неё глаз"],
       ["Вспомнить поцелуй в щёчку","arena-kiss","в щёчку"]
     ],
     dk:[
@@ -693,7 +693,7 @@ test("Klyuchi, Arena, DK, Rink and Lenin scenes have grounded interactive memory
 test("all memory chapters show distinct illustrated keepsake hotspots", async ({ page }) => {
   const expected = {
     klyuchi:[["keepsake","Вспомнить сюрприз","surprise"],["village","Пройтись по посёлку","village"],["rails","Выйти к рельсам","rails"]],
-    arena:[["tickets","Вспомнить билеты","arena-tickets"],["memory","Заговориться перед льдом","arena-talk"],["ice","Посмотреть на неё","arena-look"],["kiss-cheek","Вспомнить поцелуй в щёчку","arena-kiss"]],
+    arena:[["tickets","Вспомнить билеты","arena-tickets"],["memory","Заговориться перед льдом","arena-talk"],["ice","Посмотреть на него","arena-look"],["kiss-cheek","Вспомнить поцелуй в щёчку","arena-kiss"]],
     dk:[["blue-roses","Посмотреть на голубые розы","dk-roses"],["embrace","Вспомнить объятие","dk-hug"],["dance","Вернуться к танцу","dk-dance"],["kiss-lips","Вспомнить первый поцелуй в губы","dk-first-kiss"]],
     rink:[["rink","Приехать на каток","rink-arrival"],["skates","Выйти на лёд","rink-skating"],["gift","Вспомнить коробочку","rink-gift"]],
     lenin:[["summer","Вернуться в то лето","lenin-summer"],["festival","Вспомнить концерты","lenin-festivals"],["mirror","Найти очередное зеркало","lenin-mirrors"],["sing","Танцевать и петь","lenin-joy"]],
@@ -728,7 +728,7 @@ test("mobile memory hotspots stay inside the scene and respond to touch at compa
   test.skip(testInfo.project.name !== "mobile-chromium", "Touch target checks run in the mobile browser project");
   const expected = {
     klyuchi:[["Вспомнить сюрприз","surprise"],["Пройтись по посёлку","village"],["Выйти к рельсам","rails"]],
-    arena:[["Вспомнить билеты","arena-tickets"],["Заговориться перед льдом","arena-talk"],["Посмотреть на неё","arena-look"],["Вспомнить поцелуй в щёчку","arena-kiss"]],
+    arena:[["Вспомнить билеты","arena-tickets"],["Заговориться перед льдом","arena-talk"],["Посмотреть на него","arena-look"],["Вспомнить поцелуй в щёчку","arena-kiss"]],
     dk:[["Посмотреть на голубые розы","dk-roses"],["Вспомнить объятие","dk-hug"],["Вернуться к танцу","dk-dance"],["Вспомнить первый поцелуй в губы","dk-first-kiss"]],
     rink:[["Приехать на каток","rink-arrival"],["Выйти на лёд","rink-skating"],["Вспомнить коробочку","rink-gift"]],
     lenin:[["Вернуться в то лето","lenin-summer"],["Вспомнить концерты","lenin-festivals"],["Найти очередное зеркало","lenin-mirrors"],["Танцевать и петь","lenin-joy"]],

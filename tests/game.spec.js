@@ -168,7 +168,10 @@ test("tapping a map marker on mobile starts a walk to that place", async ({ page
   await page.touchscreen.tap(marker.x, marker.y);
   expect(await page.evaluate(() => window.__goatTest.destination())).toBe("arena");
   const before = await page.evaluate(() => window.__goatTest.player());
-  await page.waitForTimeout(260);
+  await page.waitForFunction(({ x, y }) => {
+    const current = window.__goatTest.player();
+    return Math.hypot(current.x - x, current.y - y) > 10;
+  }, before, { timeout: 2000 });
   const after = await page.evaluate(() => window.__goatTest.player());
   expect(Math.hypot(after.x - before.x, after.y - before.y)).toBeGreaterThan(10);
 });

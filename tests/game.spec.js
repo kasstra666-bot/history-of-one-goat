@@ -385,7 +385,7 @@ test("the photo studio chapter gives the ring before the playful DIY photoshoot"
   await expect(page.locator("#dialog-text")).toContainText("до фотосъёмки");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Сами себе фотографы");
-  await expect(page.locator("#dialog-text")).toContainText("сами выставляли свет");
+  await expect(page.locator("#dialog-text")).toContainText("Сами выставляли свет");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Смех между кадрами");
   await expect(page.locator("#dialog-text")).toContainText("снимали TikTok");
@@ -408,7 +408,7 @@ test("the home chapter treats the apartment as a shared lived-in nest, not a lux
   await expect(page.locator("#dialog-text")).toContainText("мирились");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Праздники и тихое счастье");
-  await expect(page.locator("#dialog-text")).toContainText("было хорошо");
+  await expect(page.locator("#dialog-text")).toContainText("вы были там вместе");
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "home-holidays");
   await page.locator("#dialog-done").click();
   expect(await page.evaluate(() => window.__goatTest.saved())).toContain("home");

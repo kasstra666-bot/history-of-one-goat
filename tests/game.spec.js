@@ -35,7 +35,7 @@ test("chapter reading positions merge monotonically between tabs", async ({ page
   const stale=await context.newPage();
   await stale.goto("/?test=1");
   await stale.waitForFunction(() => Boolean(window.__goatTest));
-  await page.evaluate(() => localStorage.setItem("goat-story-progress", JSON.stringify({klyuchi:2,arena:1})));
+  await page.evaluate(() => {window.__goatTest.recordStoryProgress("klyuchi",2);window.__goatTest.recordStoryProgress("arena",1);});
   await expect.poll(() => stale.evaluate(() => window.__goatTest.storyProgress())).toEqual({klyuchi:2,arena:1});
   await stale.evaluate(() => localStorage.setItem("goat-story-progress", JSON.stringify({klyuchi:0,arena:2})));
   await expect.poll(() => page.evaluate(() => window.__goatTest.storyProgress())).toEqual({klyuchi:2,arena:2});

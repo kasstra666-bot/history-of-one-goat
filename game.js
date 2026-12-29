@@ -575,7 +575,15 @@
   },{capture:true});
   window.addEventListener("keydown",e=>{
     const k=movementKey(e);
-    if(["w","a","s","d","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(k))e.preventDefault();
+    const movementKeys=["w","a","s","d","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
+    const restaurant=document.getElementById("restaurant-scene");
+    const modalOpen=(restaurant&&!restaurant.hidden)||document.getElementById("dialog").classList.contains("open")||document.getElementById("places-panel").classList.contains("open")||document.getElementById("album-panel").classList.contains("open");
+    if(movementKeys.includes(k))e.preventDefault();
+    if(modalOpen){
+      keys.clear();
+      if(k==="Escape"&&!e.repeat){closeDialog();closePlaces();closeAlbum();}
+      return;
+    }
     keys.add(k);
     if(e.repeat)return;
     if(k==="e"||k==="Enter")interact();

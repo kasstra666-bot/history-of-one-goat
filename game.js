@@ -90,6 +90,7 @@
           if(bounded>current){advancedMoments+=bounded-Math.max(0,current);savedStoryProgress[id]=bounded;}
         });
       }
+      Object.keys(storyIndices).forEach(id=>{storyIndices[id]=Math.max(storyIndices[id],savedStoryProgress[id]??0);});
       persistSaved();persistStoryProgress();renderPlaces();renderProgress();renderAlbum();
       setTransferStatus("Добавлено новых воспоминаний: "+added+" · восстановлено шагов истории: "+advancedMoments+". Текущий прогресс сохранён.");
     }catch{

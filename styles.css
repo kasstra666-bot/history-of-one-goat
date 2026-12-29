@@ -497,11 +497,11 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
   .scene-hotspot .hotspot-caption{font-size:9px;line-height:1.15}
   .scene-hotspots[data-count="4"] .scene-hotspot:nth-child(1){left:22%;top:30%}
   .scene-hotspots[data-count="4"] .scene-hotspot:nth-child(2){left:78%;top:30%}
-  .scene-hotspots[data-count="4"] .scene-hotspot:nth-child(3){left:22%;top:70%}
-  .scene-hotspots[data-count="4"] .scene-hotspot:nth-child(4){left:78%;top:70%}
+  .scene-hotspots[data-count="4"] .scene-hotspot:nth-child(3){left:22%;top:60%}
+  .scene-hotspots[data-count="4"] .scene-hotspot:nth-child(4){left:78%;top:60%}
   .scene-hotspots[data-count="3"] .scene-hotspot:nth-child(1){left:22%;top:30%}
   .scene-hotspots[data-count="3"] .scene-hotspot:nth-child(2){left:78%;top:30%}
-  .scene-hotspots[data-count="3"] .scene-hotspot:nth-child(3){left:50%;top:70%}
+  .scene-hotspots[data-count="3"] .scene-hotspot:nth-child(3){left:50%;top:60%}
   .scene-hotspots[data-count="2"] .scene-hotspot:nth-child(1){left:22%;top:50%}
   .scene-hotspots[data-count="2"] .scene-hotspot:nth-child(2){left:78%;top:50%}
   .scene-hotspot:hover,.scene-hotspot:focus-visible,.scene-hotspot:active{transform:translate(-50%,-50%)}

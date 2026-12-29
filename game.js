@@ -22,7 +22,13 @@
   const chapterNumber = new Map(storyOrder.map((id,index)=>[id,index+1]));
   function nextChapterFor(id){const index=storyOrder.indexOf(id);return index>=0&&index<storyOrder.length-1?locations.find(place=>place.id===storyOrder[index+1]):null;}
   const STORAGE_KEY = "goat-memories";
+  const STORY_PROGRESS_KEY = "goat-story-progress";
   const validStoryIds = new Set(locations.map(place=>place.id));
+  const storyProgressIds = new Set(["klyuchi","arena","dk","rink","lenin","iris","studio","home"]);
+  function readStoryProgress(){try{const value=JSON.parse(localStorage.getItem(STORY_PROGRESS_KEY)||"{}");const result={};if(value&&typeof value==="object"&&!Array.isArray(value))Object.entries(value).forEach(([id,index])=>{if(storyProgressIds.has(id)&&Number.isInteger(index)&&index>=0)result[id]=index;});return result;}catch{return {};}}
+  const savedStoryProgress=readStoryProgress();
+  function persistStoryProgress(){try{localStorage.setItem(STORY_PROGRESS_KEY,JSON.stringify(savedStoryProgress));}catch{}}
+  function mergeStoryProgress(incoming){let changed=false;if(incoming&&typeof incoming==="object"&&!Array.isArray(incoming))Object.entries(incoming).forEach(([id,index])=>{if(!storyProgressIds.has(id)||!Number.isInteger(index)||index<0)return;const bounded=Math.min(index,storyCollections[id].length-1);if(bounded>(savedStoryProgress[id]??-1)){savedStoryProgress[id]=bounded;changed=true;}});return changed;}
   function readSaved() {
     try {
       const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -38,7 +44,8 @@
   }
   // Progress is additive: a stale tab must never erase chapters saved in another tab.
   window.addEventListener("storage", event => {
-    if (event.key !== STORAGE_KEY && event.key !== null) return;
+    if(event.key!==STORAGE_KEY&&event.key!==STORY_PROGRESS_KEY&&event.key!==null)return;
+    if(event.key===STORY_PROGRESS_KEY){try{const incoming=JSON.parse(event.newValue||"{}");if(mergeStoryProgress(incoming)){persistStoryProgress();if(activeStoryId&&storyCollections[activeStoryId]){storyIndices[activeStoryId]=Math.max(storyIndices[activeStoryId],savedStoryProgress[activeStoryId]??0);renderStoryMoment();}renderProgress();}}catch{}return;}
     let incoming = [];
     try {
       const value = event.key === null ? null : JSON.parse(event.newValue || "[]");
@@ -347,6 +354,7 @@
   ];
   const storyCollections={klyuchi:klyuchiMoments,arena:arenaMoments,dk:dkMoments,rink:rinkMoments,lenin:leninMoments,iris:irisMoments,studio:studioMoments,home:homeMoments};
   const storyIndices={klyuchi:0,arena:0,dk:0,rink:0,lenin:0,iris:0,studio:0,home:0};
+  Object.keys(storyIndices).forEach(id=>{storyIndices[id]=Math.min(savedStoryProgress[id]??0,storyCollections[id].length-1);});
   let activeStoryId=null;
   const sceneInteractions={
     klyuchi:[
@@ -458,7 +466,7 @@
   }
   document.getElementById("dialog-next").addEventListener("click",()=>{
     const moments=storyCollections[activeStoryId];
-    if(moments&&storyIndices[activeStoryId]<moments.length-1){storyIndices[activeStoryId]++;renderStoryMoment();}
+    if(moments&&storyIndices[activeStoryId]<moments.length-1){storyIndices[activeStoryId]++;savedStoryProgress[activeStoryId]=storyIndices[activeStoryId];persistStoryProgress();renderStoryMoment();renderProgress();}
   });
   document.getElementById("dialog-next-chapter").addEventListener("click",()=>{
     const current=locations.find(place=>place.id===activeStoryId);
@@ -476,7 +484,7 @@
     const step=document.getElementById("dialog-step"),next=document.getElementById("dialog-next");
     renderSceneInteractions(p.id);
     renderSceneHotspots(p.id);
-    if(storyCollections[p.id]){activeStoryId=p.id;storyIndices[p.id]=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
+    if(storyCollections[p.id]){activeStoryId=p.id;storyIndices[p.id]=Math.min(savedStoryProgress[p.id]??0,storyCollections[p.id].length-1);renderStoryMoment();step.hidden=false;next.hidden=false;}
     else{activeStoryId=null;document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;document.getElementById("dialog-next-chapter").hidden=true;}
     document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
     document.getElementById("dialog-done").onclick=null;
@@ -490,7 +498,7 @@
   document.addEventListener("goat:request-memory-state",()=>document.dispatchEvent(new CustomEvent("goat:memory-state",{detail:{saved:saved.has("japan")}})));
   document.addEventListener("goat:next-chapter",()=>{const next=nextChapterFor("japan");if(next)chooseDestination(next)});
   function closeDialog(){document.getElementById("scene-interactions").replaceChildren();document.getElementById("scene-interactions").hidden=true;document.querySelector("#dialog-art .scene-hotspots")?.remove();const dialog=document.getElementById("dialog");if(!dialog.classList.contains("open"))return;dialog.classList.remove("open");dialog.setAttribute("aria-hidden","true");if(dialogReturnFocus?.isConnected)dialogReturnFocus.focus();dialogReturnFocus=null}
-  function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%";const next=storyOrder.find(id=>!saved.has(id));const button=document.getElementById("continue-story"),guidance=document.getElementById("journey-guidance");if(button&&guidance){if(next){const place=locations.find(item=>item.id===next);button.textContent="Продолжить: "+place.name+" →";guidance.textContent=count?"Следующее несохранённое воспоминание ждёт впереди.":"Начните с первой главы — я проведу вас по нашей истории.";button.setAttribute("aria-label","Продолжить историю: "+place.name)}else{button.textContent="Прочитать последнее письмо →";guidance.textContent="Все девять воспоминаний собраны. Осталась последняя страница.";button.setAttribute("aria-label","Открыть последнее письмо")}}}
+  function renderProgress(){const count=locations.filter(p=>saved.has(p.id)).length;document.getElementById("progress-label").textContent=count+" из "+locations.length;document.getElementById("progress-fill").style.width=(count/locations.length*100)+"%";const next=storyOrder.find(id=>!saved.has(id));const button=document.getElementById("continue-story"),guidance=document.getElementById("journey-guidance");if(button&&guidance){if(next){const place=locations.find(item=>item.id===next),momentIndex=savedStoryProgress[next]??0,moments=storyCollections[next],resumeLabel=moments&&momentIndex>0?" · момент "+(momentIndex+1)+" из "+moments.length:"";button.textContent="Продолжить: "+place.name+resumeLabel+" →";guidance.textContent=momentIndex>0?"Я сохранила место, на котором остановилась в этой главе.":count?"Следующее несохранённое воспоминание ждёт впереди.":"Начните с первой главы — я проведу вас по нашей истории.";button.setAttribute("aria-label","Продолжить историю: "+place.name+resumeLabel)}else{button.textContent="Прочитать последнее письмо →";guidance.textContent="Все девять воспоминаний собраны. Осталась последняя страница.";button.setAttribute("aria-label","Открыть последнее письмо")}}}
   function renderAlbum(){
     const root=document.getElementById("album-list"),empty=document.getElementById("album-empty");
     if(!root||!empty)return;
@@ -661,6 +669,7 @@
       audioEnabled:()=>ambientEnabled,
       reducedMotion:()=>reduceMotion,
       saved:()=>[...saved],
+      storyProgress:()=>({...savedStoryProgress}),
       nearby:()=>nearby?.id||null,
       locations:()=>locations.map(({id,x,y})=>({id,x,y}))
     };

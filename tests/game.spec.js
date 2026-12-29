@@ -301,13 +301,13 @@ test("the G-Drive Arena chapter preserves the first cheek kiss as its final mome
   await expect(page.locator("#dialog-text")).toContainText("именно с ним");
   await expect(page.locator("#dialog-step")).toHaveText("Момент 1 из 4");
   await page.locator("#dialog-next").click();
-  await expect(page.locator("#dialog-title")).toHaveText("Не до Щелкунчика");
+  await expect(page.locator("#dialog-title")).toHaveText("Мы заговорились");
   await expect(page.locator("#dialog-text")).toContainText("почти забыли о представлении");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Он смотрел на меня");
   await expect(page.locator("#dialog-text")).toContainText("он смотрел только на меня");
   await page.locator("#dialog-next").click();
-  await expect(page.locator("#dialog-title")).toHaveText("Первый поцелуй в щёчку");
+  await expect(page.locator("#dialog-title")).toHaveText("Первый поцелуй");
   await expect(page.locator("#dialog-text")).toContainText("впервые поцеловала его — в щёчку");
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "arena-kiss");
   await expect(page.locator("#dialog-next")).toBeHidden();
@@ -369,7 +369,7 @@ test("the Lenin Street memory is a summer-long montage, not a single event", asy
   await page.keyboard.press("e");
   await expect(page.locator("#dialog")).toHaveClass(/open/);
   await expect(page.locator("#dialog-title")).toHaveText("Целое лето на Ленина");
-  await expect(page.locator("#dialog-text")).toContainText("целый летний период");
+  await expect(page.locator("#dialog-text")).toContainText("целое лето");
   await expect(page.locator("#dialog-step")).toHaveText("Момент 1 из 4");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Концерты и фестивали");
@@ -400,7 +400,7 @@ test("the iris surprise preserves the two pendants, two photos and her happiness
   await page.waitForFunction(() => window.__goatTest.nearby() === "iris");
   await page.keyboard.press("e");
   await expect(page.locator("#dialog-title")).toHaveText("Сюрприз в Youreyes");
-  await expect(page.locator("#dialog-text")).toContainText("не любит сюрпризы");
+  await expect(page.locator("#dialog-text")).toContainText("я не люблю сюрпризы");
   await page.locator("#dialog-next").click();
   await expect(page.locator("#dialog-title")).toHaveText("Две пары глаз");
   await expect(page.locator("#dialog-text")).toContainText("два кулона");
@@ -492,7 +492,7 @@ test("the home scene offers interactive watercolor, cooking, cleaning and holida
 
 
 test("illustrated scene hotspots activate the matching memory objects", async ({ page }) => {
- const scenes={klyuchi:["Сюрприз","Посёлок","Рельсы"],arena:["Билеты","Разговор","Лёд","Поцелуй в щёчку"],dk:["Голубые розы","Объятие","Танец","Первый поцелуй в щёчку"],rink:["Каток","Лёд","Подарок"],lenin:["Летние прогулки","Фестивали","Зеркало","Песни и танцы"],iris:["Фотографии","Два кулона"],studio:["Кольцо","Свет","Камера","TikTok"],home:["Акварель","Готовка","Уборка","Праздники"]};
+ const scenes={klyuchi:["Сюрприз","Посёлок","Рельсы"],arena:["Билеты","Разговор","Лёд","Поцелуй в щёчку"],dk:["Голубые розы","Объятие","Танец","Первый поцелуй"],rink:["Каток","Лёд","Подарок"],lenin:["Летние прогулки","Фестивали","Зеркало","Песни и танцы"],iris:["Фотографии","Два кулона"],studio:["Кольцо","Свет","Камера","TikTok"],home:["Акварель","Готовка","Уборка","Праздники"]};
  for(const [id,labels] of Object.entries(scenes)){
   const place=await page.evaluate(id=>window.__goatTest.locations().find(p=>p.id===id),id);
   await page.evaluate(({x,y})=>window.__goatTest.setPlayer(x,y),place);
@@ -587,7 +587,7 @@ test("finishing a chapter offers a voluntary walking route to the next chapter",
 
 test("Japanese House plays the six confirmed first-meeting moments as an interactive scene", async ({ page }) => {
  await page.evaluate(() => window.__goatTest.setPlayer(210,210));await page.waitForFunction(()=>window.__goatTest.nearby()==="japan");await page.keyboard.press("e");await expect(page.locator("#restaurant-scene")).toBeVisible();await expect(page.locator("#restaurant-story-progress")).toHaveText("История ещё не началась");
- const next=page.locator("#restaurant-story-next"),moments=[["Она смутилась","покраснела, словно помидор"],["Вы обнялись","обнялись и вместе зашли внутрь"],["За одним столиком","заказали суши"],["Облака разошлись","солнечный свет осветил её лицо"],["Какие красивые глаза","Какие же у неё красивые глаза"]];
+ const next=page.locator("#restaurant-story-next"),moments=[["Я смутилась","покраснела, как помидор"],["Мы обнялись","обнялись и вместе зашли внутрь"],["За одним столиком","заказали суши"],["Облака разошлись","солнечный свет осветил меня"],["Его взгляд","Какие же у неё красивые глаза"]];
  await next.click();await expect(page.locator("#restaurant-moment-title")).toHaveText("Я впервые увидела его");await expect(page.locator(".restaurant-room")).toHaveAttribute("data-story-step","meeting");
  for(const [heading,detail] of moments){await next.click();await expect(page.locator("#restaurant-moment-title")).toHaveText(heading);await expect(page.locator("#restaurant-moment-copy")).toContainText(detail);}
  await expect(page.locator(".restaurant-room")).toHaveAttribute("data-story-step","eyes");await expect(page.locator("#restaurant-story-progress")).toContainText("Момент 6 из 6");await expect(next).toHaveText("Пройти встречу ещё раз");
@@ -643,19 +643,19 @@ test("all memory chapters advance through their complete distinct visual moments
 test("Klyuchi, Arena, DK, Rink and Lenin scenes have grounded interactive memory actions", async ({ page }) => {
   const scenes = {
     klyuchi:[
-      ["Вспомнить сюрприз","surprise","Она сказала ему, что скучаю"],
-      ["Пройтись по посёлку","village","показала ему Ключи"],
+      ["Вспомнить сюрприз","surprise","Я сказала ему, что скучаю"],
+      ["Пройтись по посёлку","village","показала ему посёлок"],
       ["Выйти к рельсам","rails","переживала из-за экзаменов"]
     ],
     arena:[
       ["Вспомнить билеты","arena-tickets","два билета"],
       ["Заговориться перед льдом","arena-talk","почти забыли о представлении"],
-      ["Посмотреть на него","arena-look","не мог оторвать от неё глаз"],
+      ["Посмотреть на него","arena-look","он смотрел на меня"],
       ["Вспомнить поцелуй в щёчку","arena-kiss","в щёчку"]
     ],
     dk:[
       ["Посмотреть на голубые розы","dk-roses","голубых роз"],
-      ["Вспомнить объятие","dk-hug","самым главным"],
+      ["Вспомнить объятие","dk-hug","самый главный"],
       ["Вернуться к танцу","dk-dance","танцевали"],
       ["Вспомнить первый поцелуй в губы","dk-first-kiss","первый поцелуй именно в губы"]
     ],
@@ -665,7 +665,7 @@ test("Klyuchi, Arena, DK, Rink and Lenin scenes have grounded interactive memory
       ["Вспомнить коробочку","rink-gift","из-под «Скандика»"]
     ],
     lenin:[
-      ["Вернуться в то лето","lenin-summer","целый летний период"],
+      ["Вернуться в то лето","lenin-summer","целое лето"],
       ["Вспомнить концерты","lenin-festivals","фестивали"],
       ["Найти очередное зеркало","lenin-mirrors","не пропускали ни одного"],
       ["Танцевать и петь","lenin-joy","танцевали, смеялись"]

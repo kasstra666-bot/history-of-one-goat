@@ -1011,4 +1011,6 @@ test("version two backups restore chapter moment positions without downgrading n
   await expect(page.locator("#save-transfer-status")).toHaveText("Добавлено новых воспоминаний: 2 · восстановлено шагов истории: 5. Текущий прогресс сохранён.");
   expect(await page.evaluate(() => window.__goatTest.storyProgress())).toEqual({klyuchi:2,arena:3,home:3});
   await expect(page.locator("#continue-story")).toContainText("Продолжить: ДК в посёлке Ключи");
+  await page.locator('[data-chapter-id="arena"]').click();
+  await expect(page.locator("#dialog-step")).toHaveText("Момент 4 из 4");
 });

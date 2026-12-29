@@ -584,8 +584,9 @@ test("album progress can be exported and safely merged from a backup", async ({ 
   const filePath=await download.path();
   const payload=JSON.parse(await fs.readFile(filePath,"utf8"));
   expect(payload.format).toBe("history-of-one-goat-save");
-  expect(payload.version).toBe(1);
+  expect(payload.version).toBe(2);
   expect(payload.saved).toContain("klyuchi");
+  expect(payload.storyProgress.klyuchi).toBe(3);
   await page.locator("#import-progress-file").setInputFiles({
     name:"backup.json",mimeType:"application/json",
     buffer:Buffer.from(JSON.stringify({format:"history-of-one-goat-save",version:1,saved:["arena","unknown-id"]}))
@@ -901,7 +902,7 @@ test("save import merges valid unique memories and reports only newly added chap
       saved: ["japan", "klyuchi", "home", "unknown", "klyuchi", 42]
     }))
   });
-  await expect(page.locator("#save-transfer-status")).toHaveText("Добавлено новых воспоминаний: 2. Текущий прогресс сохранён.");
+  await expect(page.locator("#save-transfer-status")).toHaveText("Добавлено новых воспоминаний: 2 · восстановлено шагов истории: 0. Текущий прогресс сохранён.");
   expect(await page.evaluate(() => window.__goatTest.saved())).toEqual(["japan", "klyuchi", "home"]);
   await expect(page.locator("#progress-label")).toHaveText("3 из 9");
 });
@@ -991,4 +992,23 @@ test("stale tab writes merge chapter progress instead of erasing newer saves", a
   await expect.poll(() => staleTab.evaluate(() => window.__goatTest.saved())).toEqual(["japan", "klyuchi", "home", "studio"]);
   await expect(page.locator("#progress-label")).toHaveText("4 из 9");
   await staleTab.close();
+});
+
+test("version two backups restore chapter moment positions without downgrading newer progress", async ({ page }) => {
+  await page.evaluate(() => {
+    localStorage.setItem("goat-story-progress", JSON.stringify({klyuchi:2,arena:1}));
+  });
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  await page.locator("#album-toggle").click();
+  await page.locator("#import-progress-file").setInputFiles({
+    name:"complete-backup.json",mimeType:"application/json",
+    buffer:Buffer.from(JSON.stringify({
+      format:"history-of-one-goat-save",version:2,saved:["klyuchi","arena"],
+      storyProgress:{klyuchi:1,arena:3,home:999,unknown:8,dk:-1}
+    }))
+  });
+  await expect(page.locator("#save-transfer-status")).toHaveText("Добавлено новых воспоминаний: 2 · восстановлено шагов истории: 2. Текущий прогресс сохранён.");
+  expect(await page.evaluate(() => window.__goatTest.storyProgress())).toEqual({klyuchi:2,arena:3,home:3});
+  await expect(page.locator("#continue-story")).toContainText("Продолжить: Ледовый дворец");
 });

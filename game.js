@@ -22,10 +22,11 @@
   const chapterNumber = new Map(storyOrder.map((id,index)=>[id,index+1]));
   function nextChapterFor(id){const index=storyOrder.indexOf(id);return index>=0&&index<storyOrder.length-1?locations.find(place=>place.id===storyOrder[index+1]):null;}
   const STORAGE_KEY = "goat-memories";
+  const validStoryIds = new Set(locations.map(place=>place.id));
   function readSaved() {
     try {
       const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      return new Set(Array.isArray(value) ? value.filter(id => typeof id === "string") : []);
+      return new Set(Array.isArray(value) ? value.filter(id => typeof id === "string" && validStoryIds.has(id)) : []);
     } catch {
       return new Set();
     }
@@ -34,6 +35,32 @@
   function persistSaved() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...saved])); }
     catch { document.getElementById("progress-label").textContent = "Не удалось сохранить"; }
+  }
+  function setTransferStatus(message,isError=false) {
+    const status=document.getElementById("save-transfer-status");
+    if(status){status.textContent=message;status.dataset.state=isError?"error":"success";}
+  }
+  function exportProgress() {
+    const payload={format:"history-of-one-goat-save",version:1,saved:[...saved],exportedAt:new Date().toISOString()};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download="istoriya-odnoy-kozy-save.json";
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    setTransferStatus("Резервная копия подготовлена.");
+  }
+  async function importProgress(file) {
+    if(!file)return;
+    try{
+      const payload=JSON.parse(await file.text());
+      if(!payload||payload.format!=="history-of-one-goat-save"||payload.version!==1||!Array.isArray(payload.saved))throw new Error("Неподдерживаемый формат");
+      const imported=payload.saved.filter(id=>typeof id==="string"&&validStoryIds.has(id));
+      imported.forEach(id=>saved.add(id));
+      persistSaved();renderPlaces();renderProgress();renderAlbum();
+      setTransferStatus("Добавлено воспоминаний из копии: "+imported.length+". Текущий прогресс сохранён.");
+    }catch{
+      setTransferStatus("Не удалось прочитать копию. Текущий прогресс не изменён.",true);
+    }
   }
   const player = {x:150,y:330,r:13,speed:190,face:1,faceY:0,moving:false,walkPhase:0,moveX:0,moveY:0};
   // Her boyfriend is a real companion on the walk: he follows with a gentle delay.
@@ -503,6 +530,9 @@
   document.getElementById("interact").onclick=interact;document.getElementById("affection-button").onclick=sayAffection;document.getElementById("dialog-close").onclick=closeDialog;document.getElementById("map-toggle").onclick=()=>{closeAlbum();panelReturnFocus=document.activeElement;const p=document.getElementById("places-panel");p.classList.add("open");p.setAttribute("aria-hidden","false");focusPanel(p)};
   document.getElementById("album-toggle").onclick=()=>{closePlaces();panelReturnFocus=document.activeElement;const a=document.getElementById("album-panel");renderAlbum();a.classList.add("open");a.setAttribute("aria-hidden","false");focusPanel(a)};
   document.getElementById("close-album").onclick=closeAlbum;document.getElementById("close-panel").onclick=closePlaces;
+  document.getElementById("export-progress").addEventListener("click",exportProgress);
+  document.getElementById("import-progress").addEventListener("click",()=>document.getElementById("import-progress-file").click());
+  document.getElementById("import-progress-file").addEventListener("change",event=>{importProgress(event.target.files?.[0]);event.target.value="";});
   document.getElementById("dialog").addEventListener("click",e=>{if(e.target.id==="dialog")closeDialog()});
   document.querySelectorAll("[data-dir]").forEach(b=>{const map={up:"ArrowUp",down:"ArrowDown",left:"ArrowLeft",right:"ArrowRight"};const k=map[b.dataset.dir];b.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(k);b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys.delete(k)))});
 

@@ -72,6 +72,12 @@
   <section id="album-panel" class="side-panel album-panel" aria-hidden="true">
     <div class="panel-head"><div><span class="eyebrow">ВАША ОБЩАЯ ИСТОРИЯ</span><h2>Альбом воспоминаний</h2></div><button id="close-album" class="icon-button" aria-label="Закрыть альбом">×</button></div>
     <p class="album-intro">Девять глав в порядке, в котором вы рассказывали эти воспоминания. Это порядок альбома, а не утверждение о точной хронологии. Открывайте любую главу и сохраняйте её, когда будете готовы.</p>
+    <div class="album-tools" aria-label="Резервная копия прогресса">
+      <button id="export-progress" class="secondary-button" type="button">Скачать копию</button>
+      <button id="import-progress" class="secondary-button" type="button">Восстановить копию</button>
+      <input id="import-progress-file" type="file" accept="application/json,.json" hidden>
+      <p id="save-transfer-status" role="status" aria-live="polite"></p>
+    </div>
     <div id="album-list" class="album-list"></div>
     <p id="album-empty" class="album-empty">Пока альбом пуст. Найдите на карте первое памятное место и сохраните воспоминание — оно появится здесь. ♥</p>
   </section>

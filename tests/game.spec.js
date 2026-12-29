@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const fs = require("node:fs/promises");
 
 test.setTimeout(60000);
 test.beforeEach(async ({ page }) => {
@@ -480,6 +481,44 @@ test("illustrated scene hotspots activate the matching memory objects", async ({
   }
   await page.locator("#dialog-close").click();
  }
+});
+
+
+test("album progress can be exported and safely merged from a backup", async ({ page }) => {
+  await page.evaluate(() => window.__goatTest.setPlayer(745, 120));
+  await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
+  await page.keyboard.press("e");
+  await page.locator("#dialog-done").click();
+  expect(await page.evaluate(() => window.__goatTest.saved())).toContain("klyuchi");
+  await page.locator("#album-toggle").click();
+  const downloadPromise=page.waitForEvent("download");
+  await page.locator("#export-progress").click();
+  const download=await downloadPromise;
+  expect(download.suggestedFilename()).toBe("istoriya-odnoy-kozy-save.json");
+  const filePath=await download.path();
+  const payload=JSON.parse(await fs.readFile(filePath,"utf8"));
+  expect(payload.format).toBe("history-of-one-goat-save");
+  expect(payload.version).toBe(1);
+  expect(payload.saved).toContain("klyuchi");
+  await page.locator("#import-progress-file").setInputFiles({
+    name:"backup.json",mimeType:"application/json",
+    buffer:Buffer.from(JSON.stringify({format:"history-of-one-goat-save",version:1,saved:["arena","unknown-id"]}))
+  });
+  await expect(page.locator("#save-transfer-status")).toContainText("Добавлено воспоминаний из копии: 1");
+  expect(await page.evaluate(() => window.__goatTest.saved())).toEqual(expect.arrayContaining(["klyuchi","arena"]));
+  const before=await page.evaluate(() => window.__goatTest.saved());
+  await page.locator("#import-progress-file").setInputFiles({
+    name:"broken.json",mimeType:"application/json",buffer:Buffer.from('{"format":"wrong","version":9,"saved":["home"]}')
+  });
+  await expect(page.locator("#save-transfer-status")).toContainText("Текущий прогресс не изменён");
+  expect(await page.evaluate(() => window.__goatTest.saved())).toEqual(before);
+});
+
+test("legacy or corrupted local progress ignores unknown chapter identifiers", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("goat-memories",JSON.stringify(["japan","unknown-id",42,null])));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  expect(await page.evaluate(() => window.__goatTest.saved())).toEqual(["japan"]);
 });
 
 test("memory album shows all nine chapters in the told order and preserves saved progress", async ({ page }) => {

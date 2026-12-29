@@ -473,3 +473,9 @@ canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
     radial-gradient(ellipse at 56% 77%,#d2c0a0 0 10%,transparent 11%),
     linear-gradient(0deg,#4c4036 0 17%,transparent 18%);
 }
+
+/* Mobile memory hotspots: comfortable touch targets and predictable tap behavior. */
+@media(max-width:650px){
+  .scene-hotspot{min-width:44px;min-height:44px;max-width:min(36%,168px);padding:5px 7px 5px 5px;gap:5px;touch-action:manipulation}
+  .scene-hotspot .hotspot-glyph{flex-basis:28px;width:28px;height:28px}
+}

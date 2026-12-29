@@ -656,3 +656,45 @@ test("all memory chapters show distinct illustrated keepsake hotspots", async ({
     await page.locator("#dialog-close").click();
   }
 });
+
+test("mobile memory hotspots stay inside the scene and respond to touch at compact widths", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile-chromium", "Touch target checks run in the mobile browser project");
+  const expected = {
+    klyuchi:[["Вспомнить сюрприз","surprise"],["Пройтись по посёлку","village"],["Выйти к рельсам","rails"]],
+    arena:[["Вспомнить билеты","arena-tickets"],["Заговориться перед льдом","arena-talk"],["Посмотреть на неё","arena-look"],["Вспомнить поцелуй в щёчку","arena-kiss"]],
+    dk:[["Посмотреть на голубые розы","dk-roses"],["Вспомнить объятие","dk-hug"],["Вернуться к танцу","dk-dance"],["Вспомнить первый поцелуй в губы","dk-first-kiss"]],
+    rink:[["Приехать на каток","rink-arrival"],["Выйти на лёд","rink-skating"],["Вспомнить коробочку","rink-gift"]],
+    lenin:[["Вернуться в то лето","lenin-summer"],["Вспомнить концерты","lenin-festivals"],["Найти очередное зеркало","lenin-mirrors"],["Танцевать и петь","lenin-joy"]],
+    iris:[["Рассмотреть фотографии","iris-session"],["Посмотреть на кулоны","iris-gift"]],
+    studio:[["Вспомнить кольцо","studio-ring"],["Выставить свет","studio-setup"],["Настроить камеру","studio-setup"],["Снять TikTok","studio-fun"]],
+    home:[["Акварельные шалости","home-watercolor"],["Приготовить что-нибудь","home-cooking"],["Навести порядок","home-cleaning"],["Вспомнить праздники","home-holidays"]]
+  };
+  for (const viewport of [{width:360,height:800},{width:390,height:844}]) {
+    await page.setViewportSize(viewport);
+    for (const [id, actions] of Object.entries(expected)) {
+      const place = await page.evaluate(id => window.__goatTest.locations().find(p => p.id === id), id);
+      await page.evaluate(({x,y}) => window.__goatTest.setPlayer(x,y), place);
+      await page.waitForFunction(id => window.__goatTest.nearby() === id, id);
+      await page.keyboard.press("e");
+      const art = page.locator("#dialog-art");
+      const artBox = await art.boundingBox();
+      const hotspots = art.locator(".scene-hotspot");
+      await expect(hotspots).toHaveCount(actions.length);
+      for (let index=0; index<actions.length; index++) {
+        const hotspot = hotspots.nth(index);
+        const box = await hotspot.boundingBox();
+        expect(box, id + " hotspot " + index + " should have a visible box").not.toBeNull();
+        expect(box.x).toBeGreaterThanOrEqual(artBox.x);
+        expect(box.y).toBeGreaterThanOrEqual(artBox.y);
+        expect(box.x + box.width).toBeLessThanOrEqual(artBox.x + artBox.width + 1);
+        expect(box.y + box.height).toBeLessThanOrEqual(artBox.y + artBox.height + 1);
+        expect(box.width, id + " hotspot " + index + " should be finger-friendly").toBeGreaterThanOrEqual(44);
+        expect(box.height, id + " hotspot " + index + " should be finger-friendly").toBeGreaterThanOrEqual(44);
+        await hotspot.tap();
+        await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", actions[index][1]);
+        await expect(page.getByRole("button", {name:actions[index][0]})).toHaveClass(/selected/);
+      }
+      await page.locator("#dialog-close").click();
+    }
+  }
+});

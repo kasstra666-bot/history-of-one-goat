@@ -65,7 +65,7 @@
     if(status){status.textContent=message;status.dataset.state=isError?"error":"success";}
   }
   function exportProgress() {
-    const payload={format:"history-of-one-goat-save",version:1,saved:[...saved],exportedAt:new Date().toISOString()};
+    const payload={format:"history-of-one-goat-save",version:2,saved:[...saved],storyProgress:{...savedStoryProgress},exportedAt:new Date().toISOString()};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
     const url=URL.createObjectURL(blob),link=document.createElement("a");
     link.href=url;link.download="istoriya-odnoy-kozy-save.json";
@@ -77,13 +77,21 @@
     if(!file)return;
     try{
       const payload=JSON.parse(await file.text());
-      if(!payload||payload.format!=="history-of-one-goat-save"||payload.version!==1||!Array.isArray(payload.saved))throw new Error("Неподдерживаемый формат");
+      if(!payload||payload.format!=="history-of-one-goat-save"||![1,2].includes(payload.version)||!Array.isArray(payload.saved))throw new Error("Неподдерживаемый формат");
       const imported=[...new Set(payload.saved.filter(id=>typeof id==="string"&&validStoryIds.has(id)))];
       const before=saved.size;
       imported.forEach(id=>saved.add(id));
       const added=saved.size-before;
-      persistSaved();renderPlaces();renderProgress();renderAlbum();
-      setTransferStatus("Добавлено новых воспоминаний: "+added+". Текущий прогресс сохранён.");
+      let advancedMoments=0;
+      if(payload.version===2&&payload.storyProgress&&typeof payload.storyProgress==="object"&&!Array.isArray(payload.storyProgress)){
+        Object.entries(payload.storyProgress).forEach(([id,index])=>{
+          if(!storyProgressIds.has(id)||!Number.isInteger(index)||index<0)return;
+          const bounded=Math.min(index,storyCollections[id].length-1),current=savedStoryProgress[id]??-1;
+          if(bounded>current){advancedMoments+=bounded-Math.max(0,current);savedStoryProgress[id]=bounded;}
+        });
+      }
+      persistSaved();persistStoryProgress();renderPlaces();renderProgress();renderAlbum();
+      setTransferStatus("Добавлено новых воспоминаний: "+added+" · восстановлено шагов истории: "+advancedMoments+". Текущий прогресс сохранён.");
     }catch{
       setTransferStatus("Не удалось прочитать копию. Текущий прогресс не изменён.",true);
     }

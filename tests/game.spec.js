@@ -454,3 +454,35 @@ test("the home scene offers interactive watercolor, cooking, cleaning and holida
   await page.getByRole("button", { name: "Вспомнить праздники" }).click();
   await expect(page.locator("#dialog-art")).toHaveAttribute("data-moment", "home-holidays");
 });
+
+
+test("memory album shows all nine chapters in the told order and preserves saved progress", async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem("goat-memories", JSON.stringify(["japan","lenin"])));
+  await page.reload();
+  await page.waitForFunction(() => Boolean(window.__goatTest));
+  await page.locator("#album-toggle").click();
+  const cards = page.locator("#album-list .album-card");
+  await expect(cards).toHaveCount(9);
+  await expect(cards.nth(0)).toContainText("Японский домик");
+  await expect(cards.nth(1)).toContainText("Посёлок Ключи");
+  await expect(cards.nth(8)).toContainText("Наше уютное гнёздышко");
+  await expect(cards.nth(0)).toHaveAttribute("data-chapter-status", "saved");
+  await expect(cards.nth(5)).toHaveAttribute("data-chapter-status", "saved");
+  await expect(cards.nth(1)).toHaveAttribute("data-chapter-status", "unvisited");
+  expect(await page.evaluate(() => window.__goatTest.saved())).toEqual(["japan","lenin"]);
+});
+
+test("finishing a chapter offers a voluntary walking route to the next chapter", async ({ page }) => {
+  const place = await page.evaluate(() => window.__goatTest.locations().find(p => p.id === "klyuchi"));
+  await page.evaluate(({x,y}) => window.__goatTest.setPlayer(x,y), place);
+  await page.waitForFunction(() => window.__goatTest.nearby() === "klyuchi");
+  await page.keyboard.press("e");
+  await expect(page.locator("#dialog")).toHaveClass(/open/);
+  while (!(await page.locator("#dialog-next-chapter").isVisible())) {
+    await page.locator("#dialog-next").click();
+  }
+  await expect(page.locator("#dialog-next-chapter")).toContainText("Сохранить и выбрать следующую главу");
+  await page.locator("#dialog-next-chapter").click();
+  expect(await page.evaluate(() => window.__goatTest.saved())).toContain("klyuchi");
+  expect(await page.evaluate(() => window.__goatTest.destination())).toBe("arena");
+});

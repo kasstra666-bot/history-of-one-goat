@@ -17,6 +17,10 @@
     {id:"studio",name:"Фотостудия",short:"Кольцо · свет · камера · TikTok",x:285,y:520,detail:"В этот день ты подарил ей желанное кольцо, а затем вы сами устроили весёлую фотосессию."},
     {id:"home",name:"Наше уютное гнёздышко",short:"Обычная жизнь, в которой было хорошо",x:855,y:500,detail:"Ваша однокомнатная квартира — место совместной жизни, смеха, примирений, акварели, готовки и праздников."}
   ];
+  // Album order follows the order in which these memories were told, not an assumed chronology.
+  const storyOrder = ["japan","klyuchi","arena","dk","rink","lenin","iris","studio","home"];
+  const chapterNumber = new Map(storyOrder.map((id,index)=>[id,index+1]));
+  function nextChapterFor(id){const index=storyOrder.indexOf(id);return index>=0&&index<storyOrder.length-1?locations.find(place=>place.id===storyOrder[index+1]):null;}
   const STORAGE_KEY = "goat-memories";
   function readSaved() {
     try {
@@ -343,11 +347,22 @@
     document.getElementById("dialog-art").dataset.moment=moment.moment;
     document.getElementById("dialog-step").textContent="Момент "+(index+1)+" из "+moments.length;
     document.getElementById("dialog-next").hidden=index===moments.length-1;
+    const nextChapterButton=document.getElementById("dialog-next-chapter");
+    const nextChapter=nextChapterFor(activeStoryId);
+    nextChapterButton.hidden=index!==moments.length-1||!nextChapter;
+    nextChapterButton.textContent=nextChapter?"Сохранить и выбрать следующую главу":"Следующая глава";
     document.getElementById("dialog-done").textContent=index===moments.length-1?(saved.has(activeStoryId)?"Закрыть":"Сохранить в альбом"):"Закрыть главу";
   }
   document.getElementById("dialog-next").addEventListener("click",()=>{
     const moments=storyCollections[activeStoryId];
     if(moments&&storyIndices[activeStoryId]<moments.length-1){storyIndices[activeStoryId]++;renderStoryMoment();}
+  });
+  document.getElementById("dialog-next-chapter").addEventListener("click",()=>{
+    const current=locations.find(place=>place.id===activeStoryId);
+    const next=nextChapterFor(activeStoryId);
+    if(!current||!next)return;
+    if(!saved.has(current.id)){saved.add(current.id);persistSaved();renderPlaces();renderProgress();renderAlbum();}
+    closeDialog();chooseDestination(next);
   });
   function openMemory(p){if(!p)return;if(p.id==="japan"){document.dispatchEvent(new Event("goat:open-restaurant"));return;}
     const sceneCaptions={klyuchi:"Вторая встреча · посёлок Ключи",arena:"Ледовый спектакль «Щелкунчик»",dk:"Новогодняя ёлка · ДК в Ключах",rink:"Каток · Ледовый дворец имени Ирины Родниной",lenin:"Прогулка и зеркала · улица Ленина",iris:"Сюрприз · фотографии радужек",studio:"Кольцо и совместная фотосессия",home:"Ваш общий дом · уютное гнёздышко"};
@@ -358,7 +373,7 @@
     const step=document.getElementById("dialog-step"),next=document.getElementById("dialog-next");
     renderSceneInteractions(p.id);
     if(storyCollections[p.id]){activeStoryId=p.id;storyIndices[p.id]=0;renderStoryMoment();step.hidden=false;next.hidden=false;}
-    else{activeStoryId=null;document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;}
+    else{activeStoryId=null;document.getElementById("dialog-title").textContent=p.name;document.getElementById("dialog-text").textContent=p.detail;step.hidden=true;next.hidden=true;document.getElementById("dialog-next-chapter").hidden=true;}
     document.getElementById("dialog-kicker").textContent=saved.has(p.id)?"ВОСПОМИНАНИЕ В АЛЬБОМЕ":"НОВАЯ ГЛАВА";
     dialogReturnFocus=document.activeElement;const dialog=document.getElementById("dialog");const focusClose=()=>{if(dialog.classList.contains("open")&&getComputedStyle(dialog).visibility==="visible")document.getElementById("dialog-close").focus({preventScroll:true})};dialog.addEventListener("transitionend",focusClose,{once:true});dialog.classList.add("open");dialog.setAttribute("aria-hidden","false");setTimeout(focusClose,260);
     const storyMoments=storyCollections[p.id]||null;
@@ -373,15 +388,19 @@
     const root=document.getElementById("album-list"),empty=document.getElementById("album-empty");
     if(!root||!empty)return;
     root.replaceChildren();
-    const collected=locations.filter(p=>saved.has(p.id));
-    empty.hidden=collected.length>0;
-    collected.forEach(p=>{
+    empty.hidden=true;
+    storyOrder.forEach((id,index)=>{
+      const place=locations.find(item=>item.id===id);
+      if(!place)return;
       const card=document.createElement("button");card.className="album-card";card.type="button";
-      const name=document.createElement("strong");name.textContent=p.name;
-      const meta=document.createElement("small");meta.textContent="СОХРАНЁННОЕ ВОСПОМИНАНИЕ";
-      const detail=document.createElement("span");detail.textContent=p.short;
+      card.dataset.chapterId=id;
+      card.dataset.chapterStatus=saved.has(id)?"saved":"unvisited";
+      const name=document.createElement("strong");name.textContent=place.name;
+      const meta=document.createElement("small");
+      meta.textContent="ГЛАВА "+(index+1)+" ИЗ "+storyOrder.length+" · "+(saved.has(id)?"СОХРАНЕНО В АЛЬБОМ":"ЕЩЁ НЕ СОХРАНЕНО");
+      const detail=document.createElement("span");detail.textContent=place.short;
       card.append(name,meta,detail);
-      card.addEventListener("click",()=>{closeAlbum();openMemory(p)});
+      card.addEventListener("click",()=>{closeAlbum();openMemory(place)});
       root.appendChild(card);
     });
   }

@@ -49,6 +49,10 @@
 .album-card strong{display:block;font-size:16px;font-weight:normal}
 .album-card small{display:block;margin-top:5px;color:var(--gold);font:10px system-ui,sans-serif;letter-spacing:.05em}
 .album-card span{display:block;margin-top:9px;color:#cbd4d0;font:12px/1.55 system-ui,sans-serif}
+.album-card[data-chapter-status="saved"]{border-color:#d9b77c88}
+.album-card[data-chapter-status="unvisited"] small{color:#aeb9b7}
+.dialog-actions{flex-wrap:wrap}
+#dialog-next-chapter{border-color:#d9b77c88;color:#f3d6a4}
 .album-empty{padding:20px 15px;border:1px dashed #ffffff35;border-radius:12px;color:#c0ccca;font:13px/1.7 system-ui,sans-serif;text-align:center}
 @media(max-width:650px){.album-card{padding:13px}.album-card strong{font-size:15px}}
 

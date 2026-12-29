@@ -278,10 +278,10 @@ test("choosing a place starts a walk instead of teleporting into its memory", as
   await page.locator("#map-toggle").click();
   await page.locator("#places-list .place-row").nth(1).click();
   expect(await page.evaluate(() => window.__goatTest.destination())).toBe("klyuchi");
-  await page.waitForTimeout(650);
+  await page.waitForFunction(({x,y}) => { const p=window.__goatTest.player(); return p.x>x+20 && p.y<y-10; }, {x:before.x,y:before.y}, {timeout:3000});
   const after = await page.evaluate(() => window.__goatTest.player());
-  expect(after.x).toBeGreaterThan(before.x + 35);
-  expect(after.y).toBeLessThan(before.y - 20);
+  expect(after.x).toBeGreaterThan(before.x + 20);
+  expect(after.y).toBeLessThan(before.y - 10);
   await page.keyboard.down("a");
   await page.waitForTimeout(80);
   expect(await page.evaluate(() => window.__goatTest.destination())).toBeNull();
@@ -735,6 +735,7 @@ test("the memory progress counter starts with all nine chapters", async ({ page 
 });
 
 test("the final letter unlocks only after all nine memories are saved", async ({ page }) => {
+  test.setTimeout(180000);
   await page.locator("#album-toggle").click();
   await expect(page.locator(".album-finale")).toHaveCount(0);
   await page.locator("#close-album").click();

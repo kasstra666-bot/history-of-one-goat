@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#263b43">
+  <meta name="description" content="История одной козы — зимняя история любви, которую девушка проживает от первого лица.">
+  <title>История одной козы · Зимняя история</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>История одной козы</strong><small>❄ моя история · наши воспоминания</small></div></div>
+      <div class="top-actions">
+        <button id="map-toggle" class="icon-button" aria-label="Открыть список мест" title="Места">⌖</button>
+        <button id="album-toggle" class="icon-button" aria-label="Открыть альбом воспоминаний" title="Альбом">♡</button>
+        <button id="sound-toggle" class="icon-button" aria-label="Звук" aria-pressed="false" title="Включить тихий синтезированный фон">♪</button>
+      </div>
+    </header>
+    <section class="scene-wrap" aria-label="Зимняя игровая сцена">
+      <canvas id="game" width="960" height="600" tabindex="0" aria-label="Заснеженный город глазами главной героини. Перемещайтесь стрелками или WASD."></canvas>
+      <div class="scene-vignette"></div>
+      <div class="location-chip"><span class="live-dot"></span><span id="current-location">Омск · зимняя прогулка</span></div>
+      <div class="hint-chip" id="hint">WASD / стрелки — идти · E — осмотреться</div>
+      <aside class="map-guide" aria-label="Обозначения карты">
+        <div class="map-guide-title">КАРТА ВОСПОМИНАНИЙ</div>
+        <div class="map-guide-row"><i class="guide-dot guide-player"></i><span>Я</span><i class="guide-dot guide-new"></i><span>Новое место</span></div>
+        <div class="map-guide-row"><i class="guide-dot guide-saved">✓</i><span>Сохранено</span><small>Схема · не в масштабе</small></div>
+      </aside>
+      <div class="mobile-controls" aria-label="Мобильное управление">
+        <button data-dir="up" aria-label="Вверх">▲</button>
+        <div><button data-dir="left" aria-label="Влево">◀</button><button data-dir="down" aria-label="Вниз">▼</button><button data-dir="right" aria-label="Вправо">▶</button></div>
+      </div>
+      <button id="affection-button" class="affection-button" aria-label="Сказать ему «аф» или «кис»">Сказать «аф» ♥ <span>Q</span></button>
+      <button id="interact" class="interact-button">Осмотреть место <span>↵</span></button>
+    </section>
+    <footer class="bottom-bar">
+      <div class="progress-block"><div class="progress-copy"><span>СОХРАНЁННЫЕ ВОСПОМИНАНИЯ</span><b id="progress-label">0 из 9</b></div><div class="progress-track"><i id="progress-fill"></i></div></div>
+      <div class="journey-resume"><p id="journey-guidance">Я иду по знакомым местам и собираю нашу историю. ✨</p><button id="continue-story" class="secondary-button" type="button">Продолжить историю →</button></div>
+    </footer>
+  </main>
+  <section id="restaurant-scene" class="restaurant-scene" aria-hidden="true" hidden>
+    <header class="restaurant-top">
+      <div><span class="eyebrow">ГЛАВА ПЕРВАЯ · ЗИМА</span><h1>Японский домик</h1><p>Омск · улица Химиков, 7</p></div>
+      <button id="restaurant-exit" class="primary-button">Вернуться на улицу</button>
+    </header>
+    <div class="restaurant-room" role="group" aria-label="Интерактивная сцена первой встречи в суши-баре">
+      <div class="room-depth room-ceiling"></div><div class="room-depth room-floor"></div>
+      <div class="room-window"><span class="window-snow"></span><i>❄</i><i>❄</i><i>❄</i><span class="window-glow"></span></div>
+      <div class="room-lantern">✦</div><div class="room-garland">✧　●　✧　●　✧　●　✧</div><div class="room-wall-art">冬</div>
+      <div class="room-counter"><span class="counter-shelf"></span></div><div class="room-table"><span class="table-glint"></span><span class="table-center"></span></div>
+      <div class="room-chair chair-one"></div><div class="room-chair chair-two"></div><div class="room-plant">🌿</div>
+      <div class="room-character heroine" aria-label="Я — в белой водолазке и чёрных брюках"><span class="character-hair"></span><span class="character-head"></span><span class="character-body"></span><span class="character-legs"></span></div>
+      <div class="room-character player-character" aria-label="Он — в чёрном свитере, чёрных джинсах и ушанке"><span class="character-hair"></span><span class="character-head"></span><span class="character-body"></span><span class="character-legs"></span><span class="character-hat"></span></div>
+      <div class="room-sunbeam" aria-hidden="true"></div>
+      <div class="room-moment" id="restaurant-moment" aria-live="polite"><span>ПЕРВАЯ ВСТРЕЧА</span><strong id="restaurant-moment-title">Я впервые увидела его</strong><p id="restaurant-moment-copy">Нажмите «Начать воспоминание», чтобы пройти нашу встречу моими глазами.</p></div>
+      <button class="room-hotspot hotspot-window" data-object="window">Окно <small>❄</small></button><button class="room-hotspot hotspot-table" data-object="table">Столик <small>✦</small></button>
+      <button class="room-hotspot hotspot-lantern" data-object="lantern">Фонарь <small>灯</small></button><button class="room-hotspot hotspot-entry" data-object="entry">Вход <small>↗</small></button>
+      <button class="room-hotspot hotspot-af" data-object="af">Наше «аф» <small>♥</small></button>
+      <div class="room-caption">Первая встреча · «Японский домик» · Химиков, 7</div>
+    </div>
+    <div class="restaurant-story-controls"><span id="restaurant-story-progress">История ещё не началась</span><button id="restaurant-story-next" class="secondary-button">Начать воспоминание</button></div>
+    <aside class="restaurant-note" aria-live="polite"><strong id="object-title">Осмотритесь вокруг</strong><p id="object-copy">Можно изучить предметы или пройти отдельную последовательность первой встречи. Декорации художественные; события основаны на моих воспоминаниях.</p></aside>
+    <div class="restaurant-actions"><button id="restaurant-save" class="primary-button">Сохранить воспоминание</button><button id="restaurant-next" class="secondary-button" hidden>Перейти к главе «Ключи»</button></div>
+  </section>
+  <section id="places-panel" class="side-panel" role="dialog" aria-modal="true" aria-labelledby="places-title" aria-hidden="true">
+    <div class="panel-head"><div><span class="eyebrow">МОЯ ЗИМНЯЯ КАРТА ВОСПОМИНАНИЙ</span><h2 id="places-title">Куда отправимся?</h2></div><button id="close-panel" class="icon-button" aria-label="Закрыть">×</button></div>
+    <div id="places-list" class="places-list"></div>
+    <p class="panel-note">Это условная карта моей истории, а не точная навигация. Отметки показывают места воспоминаний и не обещают точный маршрут до входа.</p>
+  </section>
+  <section id="album-panel" class="side-panel album-panel" role="dialog" aria-modal="true" aria-labelledby="album-title" aria-hidden="true">
+    <div class="panel-head"><div><span class="eyebrow">МОЯ ИСТОРИЯ</span><h2 id="album-title">Альбом воспоминаний</h2></div><button id="close-album" class="icon-button" aria-label="Закрыть альбом">×</button></div>
+    <p class="album-intro">Девять глав, которые я проживаю и вспоминаю от первого лица. Порядок альбома повторяет порядок рассказанных воспоминаний, но не утверждает точную хронологию. Открывайте любую главу и сохраняйте её, когда будете готовы.</p>
+    <div class="album-tools" aria-label="Резервная копия прогресса">
+      <button id="export-progress" class="secondary-button" type="button">Скачать копию</button>
+      <button id="import-progress" class="secondary-button" type="button">Восстановить копию</button>
+      <input id="import-progress-file" type="file" accept="application/json,.json" hidden>
+      <p id="save-transfer-status" role="status" aria-live="polite"></p>
+    </div>
+    <div id="album-list" class="album-list"></div>
+    <p id="album-empty" class="album-empty">Пока альбом пуст. Найдите на карте первое памятное место и сохраните воспоминание — оно появится здесь. ♥</p>
+  </section>
+  <div id="dialog" class="dialog-backdrop" aria-hidden="true">
+    <article class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <button id="dialog-close" class="dialog-close" aria-label="Закрыть">×</button>
+      <div id="dialog-art" class="dialog-art" data-scene="klyuchi">
+        <span class="art-sky"></span><span class="art-landmark"></span><span class="art-detail"></span>
+        <small id="dialog-art-caption">Фрагмент вашей истории</small>
+      </div>
+      <span class="eyebrow" id="dialog-kicker">ВОСПОМИНАНИЕ</span>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <div id="scene-interactions" class="scene-interactions" aria-label="Взаимодействия в сцене" hidden></div>
+      <div class="dialog-story-progress" id="dialog-step" aria-live="polite" hidden></div><div class="dialog-actions"><button id="dialog-next" class="secondary-button" hidden>Дальше</button><button id="dialog-next-chapter" class="secondary-button" hidden>Следующая глава</button><button id="dialog-done" class="primary-button">Сохранить в альбом</button></div>
+    </article>
+  </div>
+  <script src="game.js"></script>
+  <script src="restaurant.js"></script>
+  <script type="module" src="three-room.js"></script>
+</body>
+</html>

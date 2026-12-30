@@ -1,0 +1,1138 @@
+:root{color-scheme:dark;--bg:#101820;--panel:#18232d;--gold:#e6bd7a;--cream:#f3eadb;--muted:#a6b0b5;--line:#ffffff1c}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -20%,#d5e1e1 0,#536a70 24%,#17272e 70%,#0b1117 100%);color:var(--cream);font-family:Georgia,"Times New Roman",serif}body{min-height:100dvh;display:grid;place-items:center;padding:18px}.game-shell{width:min(1120px,100%);display:grid;gap:13px}.topbar,.bottom-bar{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid #d9b77c88;border-radius:50%;color:var(--gold);font-size:23px;background:#ffffff0b;box-shadow:0 0 22px #f0d6a333}.brand strong{display:block;font-size:19px;letter-spacing:.02em;font-weight:normal}.brand small{display:block;color:#c5d2d1;font:11px/1.5 system-ui,sans-serif;letter-spacing:.04em}.top-actions{display:flex;gap:8px}.icon-button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#ffffff10;color:var(--cream);font-size:21px;cursor:pointer}.scene-wrap{position:relative;overflow:hidden;border:1px solid #e7d6b477;border-radius:18px;background:#b9c9c8;box-shadow:0 24px 70px #0008,0 0 36px #dce9e633;isolation:isolate}canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;touch-action:none}.scene-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#eaf3f044,transparent 20%,transparent 76%,#1d343d55)}.location-chip,.hint-chip{position:absolute;top:17px;padding:9px 13px;border:1px solid #ffffff55;border-radius:30px;background:#17272dcc;backdrop-filter:blur(8px);font:12px system-ui,sans-serif;box-shadow:0 4px 18px #10212b33}.location-chip{left:17px;display:flex;align-items:center;gap:8px}.live-dot{width:7px;height:7px;background:#e9bd79;border-radius:50%;box-shadow:0 0 10px #e6bd7a}.hint-chip{right:17px;color:#e5e9e3}.interact-button,.primary-button{border:0;border-radius:30px;background:linear-gradient(135deg,#f0d39c,#d6a96b);color:#241d15;padding:12px 18px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 18px #0005}.interact-button{position:absolute;right:18px;bottom:18px}.interact-button span{margin-left:12px;padding:2px 6px;border-radius:4px;background:#0002}.bottom-bar{padding:3px 4px 0}.progress-block{width:220px;flex-shrink:0}.progress-copy{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font:9px system-ui,sans-serif;letter-spacing:.07em}.progress-copy b{color:var(--gold);font-size:10px}.progress-track{height:4px;margin-top:8px;border-radius:5px;background:#ffffff18;overflow:hidden}.progress-track i{display:block;width:0;height:100%;background:var(--gold);transition:width .3s}.bottom-bar p{margin:0;color:#c0ccca;font:12px/1.5 system-ui,sans-serif;text-align:right}.side-panel{position:fixed;z-index:5;right:0;top:0;bottom:0;width:min(390px,92vw);padding:27px 22px;background:#17272df7;border-left:1px solid var(--line);box-shadow:-20px 0 70px #0008;transform:translateX(105%);transition:transform .25s ease;overflow:auto}.side-panel.open{transform:translateX(0)}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.eyebrow{color:var(--gold);font:10px system-ui,sans-serif;letter-spacing:.16em}.panel-head h2,.dialog-card h2{font-size:27px;font-weight:normal;margin:7px 0}.places-list{display:grid;gap:9px}.place-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:var(--cream);text-align:left;cursor:pointer}.place-row:disabled{opacity:.48;cursor:default}.place-number{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #d9b77c66;color:var(--gold);font:12px system-ui,sans-serif;flex-shrink:0}.place-row strong{display:block;font-size:14px;font-weight:normal}.place-row small{display:block;margin-top:4px;color:var(--muted);font:11px system-ui,sans-serif}.panel-note{margin-top:22px;color:#c0ccca;font:12px/1.6 system-ui,sans-serif}.dialog-backdrop{position:fixed;z-index:10;inset:0;display:grid;place-items:center;padding:18px;background:#071219dc;opacity:0;visibility:hidden;transition:.2s}.dialog-backdrop.open{opacity:1;visibility:visible}.dialog-card{position:relative;width:min(480px,100%);padding:34px;border:1px solid #d7b77b88;border-radius:18px;background:linear-gradient(145deg,#34494e,#17272e);box-shadow:0 25px 90px #000b}.dialog-close{position:absolute;z-index:5;right:15px;top:13px;border:0;background:none;color:var(--cream);font-size:25px;cursor:pointer}.dialog-card h2{margin:12px 0;font-size:30px}.dialog-card p{color:#e0e5df;font:14px/1.8 system-ui,sans-serif}.dialog-actions{display:flex;justify-content:flex-end;margin-top:25px}.mobile-controls{display:none;position:absolute;left:14px;bottom:14px;gap:5px}.mobile-controls>div{display:grid;grid-template-columns:repeat(3,38px);gap:4px}.mobile-controls button{width:38px;height:38px;border:1px solid #ffffff66;border-radius:10px;background:#17272dd9;color:white;font-size:14px;touch-action:none}.panel-head .icon-button{font-size:26px}@media(max-width:650px){body{padding:10px;align-items:start}.game-shell{gap:10px}.brand strong{font-size:16px}.brand small{font-size:9px}.brand-mark{width:34px;height:34px}.topbar{padding:4px 2px}.scene-wrap{border-radius:12px}canvas{aspect-ratio:3/4}.hint-chip{display:none}.location-chip{top:10px;left:10px;font-size:10px;padding:7px 10px}.interact-button{right:10px;bottom:10px;padding:10px 13px;font-size:11px}.mobile-controls{display:grid}.bottom-bar{align-items:flex-start;flex-direction:column;gap:8px}.progress-block{width:100%}.bottom-bar p{text-align:left;font-size:11px}.dialog-card{padding:28px 22px}.dialog-card h2{font-size:25px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Dedicated first-meeting scene: a stylized winter interior, not a documentary reconstruction. */
+.restaurant-scene{width:min(1120px,100%);margin:0 auto;padding:clamp(12px,3vw,28px);border:1px solid #e7d6b477;border-radius:20px;background:linear-gradient(145deg,#24363b,#101b22 78%);box-shadow:0 24px 70px #0008}
+.restaurant-scene[hidden]{display:none}
+.restaurant-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+.restaurant-top h1{font-size:clamp(25px,4vw,38px);font-weight:normal;margin:6px 0;color:#f4e8d4}
+.restaurant-top p{margin:0;color:#c0c9c6;font:12px system-ui,sans-serif}
+.restaurant-room{position:relative;min-height:clamp(340px,55vw,560px);overflow:hidden;border:1px solid #e4c78b66;border-radius:15px;background:linear-gradient(180deg,#263b43 0%,#425052 55%,#302d2b 56%,#1d2527 100%);isolation:isolate}
+.restaurant-room:before{content:"";position:absolute;inset:0 0 43%;background:radial-gradient(ellipse at 50% 15%,#e4bd7b2b,transparent 55%),repeating-linear-gradient(90deg,transparent 0 95px,#0c171b22 96px 99px)}
+.restaurant-room:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:44%;background:repeating-linear-gradient(90deg,#382f2a 0 3px,#47372e 4px 90px,#332b27 92px 95px);border-top:5px solid #8c6b4e}
+.room-window{position:absolute;left:8%;top:13%;width:30%;height:37%;border:9px solid #765d49;background:linear-gradient(#9baeb6,#d5dedd);box-shadow:0 0 35px #d6e7e744,inset 0 0 0 3px #d8c9a5}
+.room-window:before,.room-window:after{content:"";position:absolute;background:#765d49}
+.room-window:before{width:7px;top:0;bottom:0;left:50%}.room-window:after{height:7px;left:0;right:0;top:52%}
+.room-window i{position:absolute;color:#fff;font-style:normal;font-size:22px;animation:flakes 4s linear infinite}.room-window i:nth-of-type(1){left:20%;top:18%}.room-window i:nth-of-type(2){left:70%;top:56%;animation-delay:-2s}
+.window-snow{position:absolute;left:0;right:0;bottom:0;height:25%;background:#e8eeee}
+.room-lantern{position:absolute;right:17%;top:14%;width:66px;height:82px;display:grid;place-items:center;color:#f8d59b;font-size:32px;background:linear-gradient(90deg,#9a5342,#d58b62,#8f493e);border:3px solid #e4c58c;border-radius:18px 18px 12px 12px;box-shadow:0 0 38px #f4b96a88}
+.room-lantern:before{content:"";position:absolute;width:2px;height:44px;bottom:100%;background:#c7a87a}
+.room-garland{position:absolute;left:4%;right:4%;top:4%;text-align:center;color:#eac47e;letter-spacing:9px;text-shadow:0 0 12px #ffd58b;white-space:nowrap}
+.room-wall-art{position:absolute;right:12%;top:43%;width:72px;height:90px;display:grid;place-items:center;border:5px solid #775b43;background:#d4c3a0;color:#8d493c;font-size:42px;box-shadow:0 8px 20px #0005}
+.room-counter{position:absolute;left:0;right:0;bottom:31%;height:14%;background:linear-gradient(#9b7656,#503d31);border-top:7px solid #c19b70;box-shadow:0 12px 24px #0006}
+.room-table{position:absolute;left:39%;bottom:13%;width:27%;height:17%;border-radius:50%;background:radial-gradient(ellipse at 50% 25%,#bd966b,#634934 70%);border:5px solid #d0aa79;box-shadow:0 12px 18px #0007}
+.room-table:before{content:"";position:absolute;left:45%;top:70%;width:10%;height:110%;background:#4b382b}
+.room-table span{position:absolute;left:43%;top:12%;width:14%;height:18%;border-radius:50%;background:#f1dfc0;box-shadow:0 0 12px #ffe2b2}
+.room-chair{position:absolute;bottom:10%;width:10%;height:19%;border:6px solid #77533d;border-bottom:0;border-radius:35px 35px 5px 5px;background:#9b6b4e}
+.chair-one{left:29%}.chair-two{left:68%}
+.room-plant{position:absolute;right:5%;bottom:28%;font-size:48px;filter:drop-shadow(0 5px 5px #0008)}
+.room-hotspot{position:absolute;z-index:2;padding:8px 12px;border:1px solid #f2d39a99;border-radius:22px;background:#17262bd9;color:#f7e8ca;font:12px system-ui,sans-serif;cursor:pointer;box-shadow:0 0 20px #f2d39a33;backdrop-filter:blur(6px)}
+.room-hotspot small{margin-left:5px;color:#f2ca83}
+.room-hotspot:focus-visible,.room-hotspot:hover{outline:2px solid #f2d39a;outline-offset:3px}
+.hotspot-window{left:10%;top:54%}.hotspot-table{left:43%;bottom:7%}.hotspot-lantern{right:12%;top:31%}.hotspot-entry{left:4%;bottom:8%}
+.room-caption{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:85%;color:#f0d7ac;text-align:center;font:italic 12px Georgia,serif;text-shadow:0 2px 6px #000}
+.restaurant-note{margin:15px 2px 0;padding:15px 17px;border-left:2px solid #d9b77c;background:#ffffff08}
+.restaurant-note strong{color:#f0d39c;font-size:16px;font-weight:normal}.restaurant-note p{margin:7px 0 0;color:#d4ddda;font:13px/1.65 system-ui,sans-serif}
+.restaurant-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:14px}
+@keyframes flakes{0%{transform:translateY(-4px);opacity:.2}50%{opacity:1}100%{transform:translateY(18px);opacity:.2}}
+@media(max-width:650px){.restaurant-scene{padding:12px;border-radius:13px}.restaurant-top{align-items:flex-start;flex-direction:column}.restaurant-top .primary-button{align-self:stretch}.restaurant-room{min-height:460px}.room-window{left:7%;width:40%;height:30%}.room-lantern{right:10%;width:52px;height:68px}.room-table{left:34%;width:34%;bottom:18%}.room-chair{bottom:15%}.chair-one{left:18%}.chair-two{left:72%}.room-hotspot{font-size:11px;padding:7px 9px}.hotspot-table{bottom:7%;left:39%}.room-caption{bottom:1%;font-size:10px}.restaurant-actions .primary-button,.restaurant-actions .secondary-button{width:100%}}
+@media(prefers-reduced-motion:reduce){.room-window i{animation:none}}
+
+.game-shell[hidden]{display:none}
+
+.hotspot-af{left:50%;top:53%;transform:translateX(-50%);border-color:#e5b1a8;color:#ffe2d9;box-shadow:0 0 22px #e9a69b55}
+
+/* Memory album */
+.album-intro{margin:-8px 0 20px;color:#c0ccca;font:12px/1.65 system-ui,sans-serif}
+.album-list{display:grid;gap:10px}
+.album-card{display:block;width:100%;padding:15px;border:1px solid #d9b77c55;border-radius:13px;background:linear-gradient(135deg,#ffffff0d,#ffffff04);color:var(--cream);text-align:left;cursor:pointer;transition:border-color .18s,transform .18s}
+.album-card:hover,.album-card:focus-visible{border-color:#e6bd7a;transform:translateY(-1px);outline:none}
+.album-card strong{display:block;font-size:16px;font-weight:normal}
+.album-card small{display:block;margin-top:5px;color:var(--gold);font:10px system-ui,sans-serif;letter-spacing:.05em}
+.album-card span{display:block;margin-top:9px;color:#cbd4d0;font:12px/1.55 system-ui,sans-serif}
+.album-card[data-chapter-status="saved"]{border-color:#d9b77c88}
+.album-card[data-chapter-status="unvisited"] small{color:#aeb9b7}
+.album-card .album-reading-label{margin-top:10px;color:#c6d1cb;font-size:9px;letter-spacing:.08em}
+.album-reading-track{display:block;height:5px;margin-top:7px!important;border-radius:8px;background:#ffffff18;overflow:hidden}
+.album-reading-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c88d72,#e6bd7a);transition:width .25s ease}
+.album-card[data-chapter-status="saved"] .album-reading-track i{background:#d9bd84}
+.album-card:focus-visible .album-reading-track{outline:2px solid #e6bd7a;outline-offset:3px}
+.dialog-actions{flex-wrap:wrap}
+#dialog-next-chapter{border-color:#d9b77c88;color:#f3d6a4}
+.album-empty{padding:20px 15px;border:1px dashed #ffffff35;border-radius:12px;color:#c0ccca;font:13px/1.7 system-ui,sans-serif;text-align:center}
+@media(max-width:650px){.album-card{padding:13px}.album-card strong{font-size:15px}}
+
+/* Map key and visual hierarchy */
+.map-guide{position:absolute;z-index:2;top:62px;right:17px;display:grid;gap:7px;min-width:178px;padding:10px 12px;border:1px solid #ffffff42;border-radius:12px;background:#17272dc9;color:#edf0e9;backdrop-filter:blur(8px);box-shadow:0 5px 20px #10212b35;font:10px/1.2 system-ui,sans-serif}
+.map-guide-title{color:#e6bd7a;font-size:9px;letter-spacing:.13em}
+.map-guide-row{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.map-guide-row small{margin-left:auto;color:#b7c4c2;font-size:8px}
+.guide-dot{display:inline-grid;place-items:center;width:11px;height:11px;border:1px solid #fff;border-radius:50%;font:8px system-ui,sans-serif;font-style:normal}
+.guide-player{background:#a94f4b;border-color:#f4dfc6}
+.guide-new{background:#bd806c}
+.guide-saved{background:#d9bd84;color:#263438;border-color:#fff}
+@media(max-width:650px){.mobile-controls>div{grid-template-columns:repeat(3,46px);gap:6px}.mobile-controls button{width:46px;height:46px;min-width:46px;min-height:46px;padding:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}.map-guide{top:50px;right:9px;min-width:0;padding:7px 9px;gap:5px;font-size:9px}.map-guide-title{font-size:8px}.map-guide-row small{font-size:7px}}
+
+/* A small affectionate interaction shared by the couple. */
+.affection-button{position:absolute;right:18px;bottom:70px;padding:10px 15px;border:1px solid #f0c6b5;border-radius:24px;background:#fff0e4eF;color:#754d48;font:600 12px system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 18px #0004;backdrop-filter:blur(8px)}
+.affection-button span{margin-left:8px;padding:2px 5px;border-radius:4px;background:#754d4818;font-size:10px}
+.affection-button:hover,.affection-button:focus-visible{outline:2px solid #fff0e4;outline-offset:2px}
+@media(max-width:650px){.affection-button{right:10px;bottom:57px;padding:9px 12px;font-size:10px}}
+
+/* Keep keyboard focus visible without changing the normal game frame. */
+canvas:focus-visible{outline:3px solid #f0d39c;outline-offset:-5px}
+
+
+/* Illustrated chapter cards: symbolic scenes based only on confirmed memories. */
+.dialog-card{max-height:90vh;overflow:auto}
+.dialog-art{position:relative;height:156px;margin:-8px -8px 22px;overflow:hidden;border:1px solid #e6c58b55;border-radius:12px;background:linear-gradient(180deg,#526d79 0%,#a7b9b8 62%,#e5e9df 63%,#b5c5bf 100%);isolation:isolate}
+.dialog-art:before{content:"";position:absolute;inset:auto -5% -22px;height:62px;background:repeating-linear-gradient(100deg,#e8efea 0 35px,#cbd9d4 36px 70px);border-radius:50% 50% 0 0}
+.dialog-art .art-sky{position:absolute;inset:0;background:radial-gradient(circle at 80% 18%,#f5d9a4aa,transparent 18%),linear-gradient(120deg,#ffffff18,transparent 45%)}
+.dialog-art .art-landmark{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:42%;height:74px;border:3px solid #e4d5b9;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(90deg,#52616a,#71858a 50%,#42565f);box-shadow:0 0 24px #f4d49a44}
+.dialog-art .art-detail{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:10px;height:54px;background:#f3d18d;box-shadow:0 0 16px #f3d18d}
+.dialog-art small{position:absolute;left:14px;bottom:10px;z-index:2;color:#fff4dd;font:10px system-ui,sans-serif;letter-spacing:.06em;text-shadow:0 2px 5px #17272d}
+.dialog-art[data-scene="klyuchi"]{background:linear-gradient(#718b98 0 55%,#e4e9e3 56%)}
+.dialog-art[data-scene="klyuchi"] .art-landmark{left:50%;width:38%;height:45px;border:0;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#59666a 0 20%,#a5b1aa 21% 79%,#59666a 80%);box-shadow:-90px 22px 0 -8px #697b7b,90px 22px 0 -8px #697b7b}
+.dialog-art[data-scene="klyuchi"] .art-detail{width:24px;height:25px;bottom:48px;background:#f4d59d;box-shadow:0 0 20px #f4d59d}
+.dialog-art[data-scene="arena"]{background:linear-gradient(#293e51,#8fa9b4 58%,#dce9e9 59%,#8daeb6)}
+.dialog-art[data-scene="arena"] .art-landmark{width:68%;height:48px;bottom:27px;border:5px solid #dce9e9;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(#627d8a,#324b5c)}
+.dialog-art[data-scene="arena"] .art-detail{width:5px;height:5px;bottom:90px;border-radius:50%;background:#f6d48c;box-shadow:-110px 5px 0 #f6d48c,-55px -8px 0 #f6d48c,55px -8px 0 #f6d48c,110px 5px 0 #f6d48c,0 0 18px #f6d48c}
+.dialog-art[data-scene="dk"]{background:linear-gradient(#263d4a,#a8c1c1 72%,#e4e9df 73%)}
+.dialog-art[data-scene="dk"] .art-landmark{width:0;height:0;bottom:28px;border:0;border-left:43px solid transparent;border-right:43px solid transparent;border-bottom:110px solid #315b4d;border-radius:0;background:transparent}
+.dialog-art[data-scene="dk"] .art-detail{width:5px;height:5px;bottom:124px;border-radius:50%;background:#f5d68f;box-shadow:0 18px 0 2px #e4c37d,0 40px 0 1px #d77f78,-18px 55px 0 1px #e4c37d,18px 55px 0 1px #e4c37d,0 0 18px #f5d68f}
+.dialog-art[data-scene="rink"]{background:linear-gradient(#627d8a 0 45%,#e9f1ef 46%,#b8d0d0 100%)}
+.dialog-art[data-scene="rink"] .art-landmark{width:76%;height:52px;bottom:26px;border:4px solid #f7f5e9;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(transparent,#c6dddd)}
+.dialog-art[data-scene="rink"] .art-detail{width:54%;height:22px;bottom:35px;border:2px solid #fff;border-top:0;border-radius:50%;background:transparent;box-shadow:none}
+.dialog-art[data-scene="lenin"]{background:linear-gradient(#344b59,#b7c9c6 70%,#e4e9df 71%)}
+.dialog-art[data-scene="lenin"] .art-landmark{width:16%;height:98px;bottom:26px;border:5px solid #d5c49e;border-radius:3px;background:linear-gradient(90deg,#526d79,#e1e8e1,#526d79);box-shadow:-120px 12px 0 -15px #d5c49e,120px 12px 0 -15px #d5c49e}
+.dialog-art[data-scene="lenin"] .art-detail{width:2px;height:110px;bottom:25px;background:#e7c789;box-shadow:0 0 15px #e7c789}
+@media(max-width:650px){.dialog-art{height:128px;margin:-8px -8px 18px}.dialog-card{padding:24px 20px}}
+
+/* The second meeting is told as four confirmed moments, not a generic location card. */
+.dialog-story-progress{margin:18px 0 0;color:#e6bd7a;font:10px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.dialog-actions{align-items:center;gap:9px;flex-wrap:wrap}
+.secondary-button{padding:11px 17px;border:1px solid #e6bd7a88;border-radius:30px;background:#ffffff0c;color:#f3eadb;font:600 12px system-ui,sans-serif;cursor:pointer}
+.secondary-button:hover,.secondary-button:focus-visible{border-color:#e6bd7a;outline:2px solid #e6bd7a55;outline-offset:2px}
+.dialog-art[data-moment="surprise"]{background:linear-gradient(180deg,#9aabb4 0%,#c4d0cf 58%,#e9ece5 59%)}
+.dialog-art[data-moment="meeting"]{background:linear-gradient(180deg,#879da5 0%,#c4d0cf 58%,#e9ece5 59%)}
+.dialog-art[data-moment="village"]{background:linear-gradient(180deg,#a6b9b8 0%,#d4ddda 58%,#e7e9e1 59%)}
+.dialog-art[data-moment="rails"]{background:linear-gradient(180deg,#101c2a 0%,#344958 58%,#59666a 59%,#263438 100%)}
+.dialog-art[data-moment="rails"] .art-sky{background:radial-gradient(circle at 78% 20%,#e7d5b277,transparent 3%),radial-gradient(circle at 18% 18%,#dce8ee88,transparent 1.5%),linear-gradient(120deg,#ffffff08,transparent 45%)}
+.dialog-art[data-moment="rails"] .art-landmark{left:50%;bottom:27px;width:78%;height:4px;border:0;border-radius:0;background:#b9c1bd;box-shadow:0 13px 0 #b9c1bd,0 0 0 1px #1b252b}
+.dialog-art[data-moment="rails"] .art-detail{left:50%;bottom:20px;width:3px;height:60px;background:#c2a77d;box-shadow:28px 0 0 #c2a77d,-28px 0 0 #c2a77d,0 0 12px #d8c39b}
+
+
+/* G-Drive Arena: four distinct visual beats ending on the first cheek kiss. */
+.dialog-art[data-moment="arena-tickets"]{background:linear-gradient(180deg,#1b2b43 0%,#536b80 56%,#dce8e8 57%,#a9c2c5 100%)}
+.dialog-art[data-moment="arena-tickets"] .art-sky{background:radial-gradient(ellipse at 50% 18%,#f1d69a66,transparent 38%),linear-gradient(90deg,#ffffff08,transparent)}
+.dialog-art[data-moment="arena-tickets"] .art-landmark{width:72%;height:54px;bottom:25px;border:4px solid #e8eeee;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(#637d8c,#344c5c);box-shadow:0 0 24px #e9d7ad44}
+.dialog-art[data-moment="arena-tickets"] .art-detail{width:4px;height:4px;bottom:100px;border-radius:50%;background:#f7d991;box-shadow:-125px 10px 0 #f7d991,-82px -3px 0 #f7d991,-40px 8px 0 #f7d991,40px 8px 0 #f7d991,82px -3px 0 #f7d991,125px 10px 0 #f7d991,0 0 18px #f7d991}
+.dialog-art[data-moment="arena-talk"]{background:linear-gradient(180deg,#26384a 0%,#718b9a 55%,#dce8e8 56%,#a9c2c5 100%)}
+.dialog-art[data-moment="arena-talk"] .art-landmark{width:76%;height:40px;bottom:27px;border:4px solid #e7efeb;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(#8099a1,#415c69)}
+.dialog-art[data-moment="arena-talk"] .art-detail{width:54%;height:8px;bottom:45px;border-radius:50%;background:#f1eee1;box-shadow:0 0 14px #e8f1ef}
+.dialog-art[data-moment="arena-look"]{background:linear-gradient(180deg,#172a40 0%,#607f91 55%,#e4eeee 56%,#a9c2c5 100%)}
+.dialog-art[data-moment="arena-look"] .art-sky{background:radial-gradient(ellipse at 75% 34%,#f8e3b655,transparent 32%),linear-gradient(115deg,#ffffff10,transparent 55%)}
+.dialog-art[data-moment="arena-look"] .art-landmark{width:78%;height:46px;bottom:26px;border:4px solid #e8f0eb;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(#8aa1a5,#3c5968)}
+.dialog-art[data-moment="arena-look"] .art-detail{width:60%;height:7px;bottom:45px;border-radius:50%;background:#f8f4df;box-shadow:0 0 20px #f8f4df}
+.dialog-art[data-moment="arena-kiss"]{background:radial-gradient(ellipse at 50% 42%,#f4d9c7 0%,#c18d83 28%,transparent 29%),linear-gradient(180deg,#1e3042 0%,#60798a 60%,#dce7e5 61%,#a9c2c5 100%)}
+.dialog-art[data-moment="arena-kiss"] .art-sky{background:radial-gradient(circle at 50% 38%,#ffe8c7aa,transparent 36%),linear-gradient(120deg,#ffffff10,transparent 55%)}
+.dialog-art[data-moment="arena-kiss"] .art-landmark{width:68%;height:38px;bottom:27px;border:3px solid #e7efeb;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(#7e98a0,#425b69);opacity:.72}
+.dialog-art[data-moment="arena-kiss"] .art-detail{width:12px;height:12px;bottom:82px;border-radius:50%;background:#e9b6a8;box-shadow:0 0 0 8px #f3d7c122,0 0 24px #f6d8c7}
+@media(prefers-reduced-motion:no-preference){.dialog-art[data-moment="arena-kiss"] .art-detail{animation:arena-kiss-glow 2.8s ease-in-out infinite}}
+@keyframes arena-kiss-glow{50%{box-shadow:0 0 0 14px #f3d7c122,0 0 32px #f6d8c7}}
+
+
+/* New Year's party at the Klyuchi culture house: satin-blue roses, reunion hug and first kiss on the lips. */
+.dialog-art[data-moment="dk-roses"]{background:radial-gradient(ellipse at 50% 34%,#8daecb66,transparent 36%),linear-gradient(180deg,#182d43 0%,#52677b 58%,#9b8776 59%,#3a3031 100%)}
+.dialog-art[data-moment="dk-roses"] .art-landmark{left:50%;bottom:24px;width:38%;height:75px;border:3px solid #d5b98d;border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(90deg,#475a69,#7b8d92 50%,#475a69);box-shadow:-120px 18px 0 -20px #c2a77b,120px 18px 0 -20px #c2a77b}
+.dialog-art[data-moment="dk-roses"] .art-detail{left:50%;bottom:45px;width:8px;height:8px;border-radius:50%;background:#8bb7dc;box-shadow:-10px -7px 0 #8bb7dc,10px -7px 0 #8bb7dc,0 10px 0 #8bb7dc,0 0 18px #9fc7eb}
+.dialog-art[data-moment="dk-hug"]{background:radial-gradient(ellipse at 50% 42%,#f4d9bb88,transparent 34%),linear-gradient(180deg,#293746 0%,#876b61 58%,#b89b78 59%,#443530 100%)}
+.dialog-art[data-moment="dk-hug"] .art-landmark{left:50%;bottom:25px;width:48%;height:80px;border:4px solid #cdb38d;border-bottom:0;border-radius:9px 9px 0 0;background:linear-gradient(90deg,#55433e,#92735f 50%,#55433e);box-shadow:0 0 26px #f1d4aa55}
+.dialog-art[data-moment="dk-hug"] .art-detail{left:50%;bottom:70px;width:17px;height:17px;border-radius:50%;background:#e7c5a5;box-shadow:0 0 0 7px #d9a58b33,0 0 28px #ffe0bf}
+.dialog-art[data-moment="dk-dance"]{background:radial-gradient(ellipse at 50% 18%,#f2d59a88,transparent 30%),linear-gradient(180deg,#26364a 0%,#78665e 58%,#9e8369 59%,#382f31 100%)}
+.dialog-art[data-moment="dk-dance"] .art-landmark{left:50%;bottom:24px;width:65%;height:35px;border:0;border-radius:50%;background:#d7b987;box-shadow:0 0 24px #e9c88a66}
+.dialog-art[data-moment="dk-dance"] .art-detail{left:50%;bottom:57px;width:6px;height:56px;background:#e7c98d;box-shadow:-75px 0 0 #e7c98d,75px 0 0 #e7c98d,0 0 22px #f6d99c}
+.dialog-art[data-moment="dk-first-kiss"]{background:radial-gradient(ellipse at 50% 45%,#e5a99b88 0%,#e5a99b00 34%),linear-gradient(180deg,#26364a 0%,#78665e 58%,#9e8369 59%,#382f31 100%)}
+.dialog-art[data-moment="dk-first-kiss"] .art-landmark{left:50%;bottom:24px;width:62%;height:36px;border:0;border-radius:50%;background:#d7b987;box-shadow:0 0 26px #e9c88a77}
+.dialog-art[data-moment="dk-first-kiss"] .art-detail{left:50%;bottom:84px;width:12px;height:12px;border-radius:50%;background:#f1c2b1;box-shadow:0 0 0 10px #f3c8b522,0 0 30px #ffd9c8}
+@media(prefers-reduced-motion:no-preference){.dialog-art[data-moment="dk-first-kiss"] .art-detail{animation:dk-kiss-glow 2.6s ease-in-out infinite}}
+@keyframes dk-kiss-glow{50%{box-shadow:0 0 0 16px #f3c8b522,0 0 38px #ffd9c8}}
+
+
+/* Lenin Street is a whole summer montage: warm evenings, festivals, mirrors and carefree time together. */
+.dialog-art[data-moment="lenin-summer"]{background:radial-gradient(ellipse at 78% 18%,#ffe0a477,transparent 30%),linear-gradient(180deg,#6f9b9a 0%,#d8c6a0 68%,#9d876a 69%,#655747 100%)}
+.dialog-art[data-moment="lenin-summer"] .art-sky{background:linear-gradient(115deg,#fff3d633,transparent 48%),radial-gradient(ellipse at 30% 30%,#f7dfb344,transparent 40%)}
+.dialog-art[data-moment="lenin-summer"] .art-landmark{width:30%;height:88px;bottom:25px;border:4px solid #c6b18a;border-bottom:0;border-radius:5px;background:linear-gradient(90deg,#718b8b,#d8dfd1 48%,#6f8885);box-shadow:-125px 14px 0 -20px #9b8a70,125px 14px 0 -20px #9b8a70}
+.dialog-art[data-moment="lenin-summer"] .art-detail{width:3px;height:86px;bottom:26px;background:#f5dfae;box-shadow:0 0 20px #f8e2b7}
+.dialog-art[data-moment="lenin-festivals"]{background:radial-gradient(circle at 18% 34%,#e9b87599 0 3px,transparent 5px),radial-gradient(circle at 78% 22%,#e7a4a099 0 4px,transparent 7px),radial-gradient(circle at 61% 46%,#d6d99c99 0 3px,transparent 6px),linear-gradient(180deg,#273d51 0%,#675f68 64%,#b28d6c 65%,#443d42 100%)}
+.dialog-art[data-moment="lenin-festivals"] .art-sky{background:radial-gradient(ellipse at 50% 20%,#f0c98566,transparent 45%)}
+.dialog-art[data-moment="lenin-festivals"] .art-landmark{width:68%;height:34px;bottom:25px;border:0;border-radius:50%;background:#c59a6d;box-shadow:0 0 24px #e7b97b66}
+.dialog-art[data-moment="lenin-festivals"] .art-detail{width:5px;height:72px;bottom:58px;background:#f2d69b;box-shadow:-90px 8px 0 #e7b97b,90px 8px 0 #dba0a0,0 0 24px #f6d9a3}
+.dialog-art[data-moment="lenin-mirrors"]{background:linear-gradient(180deg,#536f79 0%,#a9b9ad 66%,#c8b99b 67%,#66594c 100%)}
+.dialog-art[data-moment="lenin-mirrors"] .art-landmark{width:18%;height:112px;bottom:24px;border:6px solid #d5c49e;border-radius:5px;background:linear-gradient(90deg,#516d79,#e6eee5 46%,#b8c9c2 53%,#516d79);box-shadow:-116px 13px 0 -16px #b8a98d,116px 13px 0 -16px #b8a98d,0 0 25px #d8e5df66}
+.dialog-art[data-moment="lenin-mirrors"] .art-detail{width:3px;height:96px;bottom:31px;background:#f6e9ca;box-shadow:0 0 18px #f6e9ca}
+.dialog-art[data-moment="lenin-joy"]{background:radial-gradient(ellipse at 50% 22%,#f2d39a88,transparent 38%),linear-gradient(180deg,#6b8f8a 0%,#d6bc91 65%,#9c7d60 66%,#4d4741 100%)}
+.dialog-art[data-moment="lenin-joy"] .art-sky{background:linear-gradient(115deg,#ffffff18,transparent 45%),radial-gradient(ellipse at 50% 34%,#f5dfb055,transparent 48%)}
+.dialog-art[data-moment="lenin-joy"] .art-landmark{width:64%;height:30px;bottom:25px;border:0;border-radius:50%;background:#d5ae7a;box-shadow:0 0 25px #f2d39a77}
+.dialog-art[data-moment="lenin-joy"] .art-detail{width:5px;height:62px;bottom:58px;background:#f2d39a;box-shadow:-78px -4px 0 #dca29a,78px 4px 0 #e7d6a7,0 0 24px #f2d39a}
+
+
+/* Iris keepsake: two portraits, two pendants, and the joy of a thoughtful surprise. */
+.dialog-art[data-moment="iris-surprise"]{background:radial-gradient(ellipse at 50% 24%,#f2d7bd 0%,#a4b9b5 48%,#526e78 100%)}
+.dialog-art[data-moment="iris-surprise"] .art-landmark{width:46%;height:92px;bottom:24px;border:7px solid #d7c7a7;border-radius:10px;background:linear-gradient(90deg,#243c49,#d8e2d8 48%,#243c49);box-shadow:0 0 35px #d9c8a777}
+.dialog-art[data-moment="iris-surprise"] .art-detail{width:8px;height:8px;bottom:74px;border-radius:50%;background:#6f8e9b;box-shadow:-26px 0 0 #9a7890,26px 0 0 #9a7890,0 0 24px #e8d4bc}
+.dialog-art[data-moment="iris-session"]{background:radial-gradient(ellipse at 50% 20%,#f4e6d0,transparent 44%),linear-gradient(180deg,#526c78,#aab9b0 72%,#4c5960)}
+.dialog-art[data-moment="iris-session"] .art-landmark{width:54%;height:110px;bottom:20px;border:8px solid #e4d7bd;border-radius:50%;background:linear-gradient(90deg,#4d6c7a,#dbe6df 50%,#4d6c7a)}
+.dialog-art[data-moment="iris-session"] .art-detail{width:10px;height:10px;bottom:72px;border-radius:50%;background:#819bb0;box-shadow:-42px 0 0 #9a8197,42px 0 0 #9a8197,0 0 22px #e8dfce}
+.dialog-art[data-moment="iris-gift"]{background:radial-gradient(ellipse at 50% 38%,#f7dfb5,#b6c9c0 62%,#61777b)}
+.dialog-art[data-moment="iris-gift"] .art-landmark{width:70%;height:18px;bottom:28px;border-radius:20px;background:#d7c29b;box-shadow:0 0 30px #f1dfbf}
+.dialog-art[data-moment="iris-gift"] .art-detail{width:22px;height:22px;bottom:48px;border:3px solid #d9c18f;border-radius:50%;box-shadow:-54px 0 0 -2px #d9c18f,54px 0 0 -2px #d9c18f,0 0 25px #fff1d6}
+
+/* The studio is playful and handmade: the ring arrives before the camera is set. */
+.dialog-art[data-moment^="studio-"]{background:linear-gradient(135deg,#d6c4a7,#647b83 58%,#293a48)}
+.dialog-art[data-moment="studio-ring"] .art-landmark{width:24%;height:24%;bottom:26px;border:5px solid #d9bd82;border-radius:50%;background:transparent;box-shadow:0 0 24px #e9d5a5}
+.dialog-art[data-moment="studio-ring"] .art-detail{width:12px;height:12px;bottom:52px;border-radius:50%;background:#f4dfae;box-shadow:0 0 28px #fff0c9}
+.dialog-art[data-moment="studio-setup"] .art-landmark{width:20%;height:80px;bottom:25px;border:8px solid #263b48;border-radius:8px;background:#9fb6b4;box-shadow:0 0 0 12px #e6d7bd55}
+.dialog-art[data-moment="studio-setup"] .art-detail{width:8px;height:8px;bottom:66px;border-radius:50%;background:#f4d89f;box-shadow:0 0 28px #ffe6b4,-94px -22px 0 #f2d69b,94px -22px 0 #f2d69b}
+.dialog-art[data-moment="studio-fun"]{background:radial-gradient(circle at 22% 28%,#f6d38c 0 4px,transparent 6px),radial-gradient(circle at 78% 35%,#e6a6a0 0 5px,transparent 7px),linear-gradient(135deg,#9b8c82,#435f68 60%,#293b4a)}
+.dialog-art[data-moment="studio-fun"] .art-landmark{width:58%;height:24px;bottom:27px;border-radius:50%;background:#d6bd91;box-shadow:0 0 24px #f3d9a2}
+.dialog-art[data-moment="studio-fun"] .art-detail{width:5px;height:70px;bottom:55px;background:#f1d59b;box-shadow:-68px 0 0 #e7b0a6,68px 0 0 #d8c59b}
+
+/* Home scenes are warm, lived-in and deliberately ordinary rather than luxurious. */
+.dialog-art[data-moment^="home-"]{background:linear-gradient(180deg,#6c7f7e 0%,#d7c5a5 72%,#7a6958 73%,#493f38 100%)}
+.dialog-art[data-moment="home-nest"] .art-landmark{width:72%;height:112px;bottom:24px;border:5px solid #b99e7a;border-bottom:0;border-radius:9px 9px 0 0;background:linear-gradient(90deg,#9c8972 0 28%,#d7c8ae 28% 31%,#7d8b82 31% 69%,#d7c8ae 69% 72%,#9b8c78 72%);box-shadow:0 -12px 0 #c5b28e}
+.dialog-art[data-moment="home-nest"] .art-detail{width:22px;height:34px;bottom:44px;background:#e6c88e;box-shadow:-84px 5px 0 #8c9c91,84px 5px 0 #8c9c91}
+.dialog-art[data-moment="home-watercolor"]{background:linear-gradient(180deg,#a9b9b1,#e2d2b7 70%,#74685b)}
+.dialog-art[data-moment="home-watercolor"] .art-landmark{width:62%;height:22px;bottom:32px;border-radius:6px;background:#8e725d;box-shadow:0 -20px 0 -7px #d8c19a}
+.dialog-art[data-moment="home-watercolor"] .art-detail{width:14px;height:14px;bottom:56px;border-radius:50%;background:#a86f82;box-shadow:-32px 0 0 #6d8fa1,32px 0 0 #d0a36c,0 0 18px #f4dfbf}
+.dialog-art[data-moment="home-everyday"] .art-landmark{width:58%;height:78px;bottom:25px;border-radius:9px;background:linear-gradient(90deg,#8b7866,#d4c2a3 48%,#8b7866);box-shadow:0 0 0 8px #eadcc255}
+.dialog-art[data-moment="home-everyday"] .art-detail{width:8px;height:8px;bottom:70px;border-radius:50%;background:#e8cf9f;box-shadow:-56px 0 0 #a4b8aa,56px 0 0 #b9877a}
+.dialog-art[data-moment="home-holidays"]{background:radial-gradient(ellipse at 50% 22%,#f3d39a88,transparent 40%),linear-gradient(180deg,#344b55,#9a8370 70%,#443c37)}
+.dialog-art[data-moment="home-holidays"] .art-landmark{width:62%;height:18px;bottom:28px;border-radius:50%;background:#d1ae7b;box-shadow:0 0 28px #f2d39a}
+.dialog-art[data-moment="home-holidays"] .art-detail{width:5px;height:80px;bottom:50px;background:#e9d39f;box-shadow:-78px 0 0 #d9a18f,78px 0 0 #a9c4b4,0 0 20px #f4dcae}
+
+
+/* Small scene-specific actions turn memory illustrations into playable moments. */
+.scene-interactions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.scene-interactions[hidden]{display:none}
+.scene-interaction{border:1px solid #9aafaa66;background:#e9e1d2;color:#34484a;border-radius:999px;padding:9px 13px;font:inherit;font-size:.84rem;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.scene-interaction:hover{background:#f4ead6;transform:translateY(-1px)}
+.scene-interaction:focus-visible{outline:3px solid #b18b56;outline-offset:2px}
+.scene-interaction.selected{background:#526d70;color:#fff;border-color:#526d70}
+@media(max-width:560px){.scene-interactions{gap:6px}.scene-interaction{font-size:.78rem;padding:8px 11px}}
+
+/* Expanded cinematic first-meeting scene */
+.restaurant-room{min-height:clamp(430px,58vw,620px);background:linear-gradient(180deg,#1d3038 0%,#42545a 47%,#46372e 48%,#1b2224 100%);box-shadow:inset 0 0 90px #0a1419aa}
+.restaurant-room:before{inset:0 0 42%;background:radial-gradient(ellipse at 52% 12%,#f6d49b55,transparent 38%),linear-gradient(90deg,#0d1a2055,transparent 25% 75%,#0d1a2055),repeating-linear-gradient(90deg,transparent 0 118px,#101c2055 119px 123px)}
+.restaurant-room:after{height:43%;background:repeating-linear-gradient(90deg,#302823 0 4px,#49382e 5px 112px,#2c2522 114px 118px);border-top:7px solid #9b7959;box-shadow:inset 0 18px 24px #171513}
+.room-depth{position:absolute;pointer-events:none}.room-ceiling{inset:0 0 auto;height:12%;background:linear-gradient(#18262d,#26383d);clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);opacity:.8}.room-floor{inset:auto 0 0;height:24%;background:repeating-linear-gradient(90deg,transparent 0 115px,#171b1c55 116px 118px),linear-gradient(180deg,#514033,#211f1d);transform:perspective(220px) rotateX(7deg);transform-origin:bottom}
+.room-window{border-width:11px;box-shadow:0 0 55px #d6e7e766,inset 0 0 0 3px #e6d5b0,0 12px 30px #0008}.window-glow{position:absolute;inset:0;background:linear-gradient(120deg,#fff7d533,transparent 42%);pointer-events:none}
+.room-counter{height:15%;background:linear-gradient(#c09a70 0 12%,#76543c 13% 100%);box-shadow:0 12px 28px #0008}.counter-shelf{position:absolute;left:12%;right:12%;top:18%;height:5px;background:#d5b68a;box-shadow:0 22px 0 #332b26}
+.room-table{z-index:1;bottom:12%;height:20%;background:radial-gradient(ellipse at 50% 20%,#d0ad7d 0,#a57a52 48%,#513c2d 76%);box-shadow:0 18px 24px #0009,inset 0 4px 7px #f5d9a377}.room-table:after{content:"";position:absolute;left:48%;top:70%;width:4%;height:110%;background:linear-gradient(90deg,#2a211d,#765239,#2a211d)}
+.room-table .table-glint{position:absolute;inset:9% 15% auto;height:2px;background:#f5dfb6aa;border-radius:50%}.room-table .table-center{position:absolute;left:45%;top:18%;width:10%;height:12%;border-radius:50%;background:#f6e8cf;box-shadow:0 0 18px #ffe8bd}
+.room-character{position:absolute;z-index:3;bottom:15%;width:94px;height:210px;filter:drop-shadow(0 12px 10px #0008);transition:transform .65s ease,filter .65s ease}.room-character .character-head{position:absolute;left:27px;top:12px;width:42px;height:48px;border-radius:46% 46% 43% 43%;background:linear-gradient(90deg,#b87958,#e6b18b 55%,#9c624e);box-shadow:inset -5px -3px 0 #784d42}.room-character .character-body{position:absolute;left:12px;top:57px;width:72px;height:105px;border-radius:23px 23px 9px 9px;background:linear-gradient(90deg,#e7e4da,#fffdf3 45%,#b9b8b0);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}.room-character .character-legs{position:absolute;left:23px;top:150px;width:52px;height:58px;background:linear-gradient(90deg,#17191d,#35353a 50%,#101216);clip-path:polygon(8% 0,92% 0,100% 100%,55% 100%,48% 22%,42% 100%,0 100%)}.room-character .character-hair{position:absolute;z-index:2;left:23px;top:5px;width:51px;height:31px;border-radius:55% 55% 20% 20%;background:#30221f;clip-path:polygon(0 35%,20% 0,80% 0,100% 40%,86% 100%,70% 55%,50% 75%,25% 55%,12% 100%)}
+.room-character.heroine{left:30%;transform:scale(.92);transform-origin:bottom center}.room-character.heroine .character-body{background:linear-gradient(90deg,#bcbcb6,#fffdf4 48%,#d9d7cf)}.room-character.player-character{right:29%;transform:scale(.92);transform-origin:bottom center}.room-character.player-character .character-body{background:linear-gradient(90deg,#11171a,#30383b 50%,#11171a)}
+.room-character.player-character .character-hat{position:absolute;z-index:4;left:20px;top:0;width:57px;height:25px;border-radius:50% 50% 18% 18%;background:linear-gradient(#252a2d,#111619);border-bottom:4px solid #5a6262}.room-character.player-character .character-hat:before,.room-character.player-character .character-hat:after{content:"";position:absolute;top:14px;width:15px;height:20px;border-radius:0 0 8px 8px;background:#202629}.room-character.player-character .character-hat:before{left:-2px}.room-character.player-character .character-hat:after{right:-2px}
+.room-sunbeam{position:absolute;z-index:2;left:32%;top:-12%;width:38%;height:90%;background:linear-gradient(110deg,transparent,#ffe7ad18 35%,#fff1c955 50%,#ffe7ad18 65%,transparent);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);opacity:0;transition:opacity .8s ease;pointer-events:none}.restaurant-room[data-story-step="sunlight"] .room-sunbeam,.restaurant-room[data-story-step="eyes"] .room-sunbeam{opacity:1}.restaurant-room[data-story-step="blush"] .heroine{filter:drop-shadow(0 0 14px #f5a09b99) saturate(1.2)}.restaurant-room[data-story-step="hug"] .heroine{transform:translateX(30px) scale(.92)}.restaurant-room[data-story-step="hug"] .player-character{transform:translateX(-30px) scale(.92)}.restaurant-room[data-story-step="table"] .heroine{transform:translateX(23px) scale(.9)}.restaurant-room[data-story-step="table"] .player-character{transform:translateX(-23px) scale(.9)}.restaurant-room[data-story-step="eyes"] .heroine .character-head{box-shadow:0 0 0 3px #f5d69a,0 0 24px #fff0c9}
+.room-moment{position:absolute;z-index:5;left:50%;top:58%;transform:translate(-50%,-50%);width:min(440px,80%);padding:17px 20px;border:1px solid #f0d6a477;border-radius:14px;background:linear-gradient(135deg,#17262bef,#24383cef);box-shadow:0 12px 36px #0008;text-align:center;backdrop-filter:blur(8px)}.room-moment>span{display:block;color:#e9c789;font:9px system-ui,sans-serif;letter-spacing:.18em}.room-moment strong{display:block;margin:8px 0;color:#fff0d4;font:normal clamp(16px,2.2vw,22px) Georgia,serif}.room-moment p{margin:0;color:#d2ddda;font:12px/1.55 system-ui,sans-serif}
+.restaurant-story-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;color:#e8c98e;font:10px system-ui,sans-serif;letter-spacing:.06em}.restaurant-story-controls .secondary-button{flex-shrink:0}.restaurant-note{min-height:82px}.room-hotspot{z-index:6}
+@media(max-width:650px){.restaurant-room{min-height:490px}.room-character{bottom:19%;transform:scale(.68);transform-origin:bottom center}.room-character.heroine{left:19%}.room-character.player-character{right:18%}.room-moment{top:60%;width:88%;padding:13px 14px}.room-moment p{font-size:11px}.room-hotspot{z-index:7}.restaurant-story-controls{align-items:stretch;flex-direction:column}.restaurant-story-controls .secondary-button{width:100%}}
+@media(prefers-reduced-motion:reduce){.room-character,.room-sunbeam{transition:none}}
+
+
+/* Expanded illustrated memory stages: each chapter has its own layered setting. */
+.dialog-card{width:min(620px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+.dialog-art{height:238px;margin:-8px -8px 24px;border-radius:14px;box-shadow:inset 0 0 0 1px #f4dfb044,inset 0 -38px 48px #101d2488}
+.dialog-art:before{height:76px;bottom:-25px;opacity:.92;filter:drop-shadow(0 -5px 9px #15272a55)}
+.dialog-art:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%;opacity:.96}
+.dialog-art .art-landmark{filter:drop-shadow(0 8px 8px #15252a77)}
+.dialog-art small{z-index:3;bottom:12px;padding:6px 9px;border:1px solid #ffffff35;border-radius:20px;background:#17272dcc;backdrop-filter:blur(5px)}
+.dialog-card h2{font-size:clamp(25px,4vw,32px);line-height:1.15}
+.dialog-story-progress{padding-top:13px;border-top:1px solid #e6c58b33}
+.scene-interactions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.scene-interaction{padding:10px 13px;border:1px solid #d8bc8b66;border-radius:22px;background:#ffffff0c;color:#f5ead8;font:600 11px system-ui,sans-serif;cursor:pointer}
+.scene-interaction:hover,.scene-interaction:focus-visible,.scene-interaction.selected{border-color:#e8c98e;background:#e8c98e22;outline:none}
+.dialog-art[data-scene="klyuchi"]{background-image:linear-gradient(#748f9d 0%,#b6c8c7 48%,#dfe7e0 49%,#a9bcb8 100%)}
+.dialog-art[data-scene="klyuchi"]:after{background-image:linear-gradient(90deg,transparent 8%,#43545b 8.5% 10%,#d1d2c7 10.5% 23%,#53636a 23.5% 25%,transparent 25.5% 74%,#53636a 74.5% 76%,#d1d2c7 76.5% 90%,#43545b 90.5% 92%,transparent 92.5%),radial-gradient(ellipse at 18% 58%,#f6d99a 0 2%,transparent 2.6%),radial-gradient(ellipse at 83% 56%,#f6d99a 0 2%,transparent 2.6%)}
+.dialog-art[data-moment="rails"]{background-image:linear-gradient(#101c2a 0%,#344958 52%,#59666a 53%,#263438 100%)}
+.dialog-art[data-moment="rails"]:after{background-image:linear-gradient(177deg,transparent 0 72%,#c4c8bf 72.5% 73.5%,transparent 74%),linear-gradient(3deg,transparent 0 79%,#c4c8bf 79.5% 80.5%,transparent 81%),repeating-linear-gradient(90deg,transparent 0 30px,#9b9d93 31px 35px,transparent 36px 60px)}
+.dialog-art[data-scene="arena"]{background-image:linear-gradient(#182c43 0%,#536f83 46%,#e8f2ef 47%,#a9c5c7 100%),radial-gradient(ellipse at 50% 60%,#fff 0 12%,transparent 45%)}
+.dialog-art[data-scene="arena"]:after{background-image:repeating-linear-gradient(0deg,transparent 0 22px,#f2d9a633 23px 25px),linear-gradient(90deg,#172c40aa,transparent 22% 78%,#172c40aa),radial-gradient(ellipse at 50% 92%,#f7ffff99 0 24%,transparent 25%)}
+.dialog-art[data-moment="arena-kiss"]:after{background-image:radial-gradient(ellipse 15px 16px at 48% 58%,#e8b99c 0 62%,transparent 66%),radial-gradient(ellipse 15px 16px at 54% 57%,#e8c0a7 0 62%,transparent 66%),radial-gradient(ellipse 24px 46px at 48% 85%,#202d3b 0 65%,transparent 69%),radial-gradient(ellipse 24px 46px at 55% 85%,#e9e5dc 0 65%,transparent 69%)}
+.dialog-art[data-scene="dk"]{background-image:linear-gradient(#1b2c3e 0%,#566f78 56%,#a8b9b0 57%,#354b4a 100%),radial-gradient(ellipse at 50% 20%,#f1d18c55,transparent 34%)}
+.dialog-art[data-scene="dk"]:after{background-image:repeating-linear-gradient(90deg,transparent 0 12%,#f3d69b22 12.2% 12.6%,transparent 13% 25%),radial-gradient(circle at 50% 23%,#f9e2a8 0 2%,transparent 2.8%),linear-gradient(90deg,#182a36aa,transparent 18% 82%,#182a36aa)}
+.dialog-art[data-moment="dk-roses"]:after{background-image:radial-gradient(ellipse 7px 11px at 43% 73%,#79a8c8 0 70%,transparent 74%),radial-gradient(ellipse 7px 11px at 48% 70%,#9ac4df 0 70%,transparent 74%),radial-gradient(ellipse 7px 11px at 53% 73%,#6e9fbd 0 70%,transparent 74%),linear-gradient(105deg,transparent 42%,#5e8067 42.5% 43.5%,transparent 44%)}
+.dialog-art[data-moment="dk-hug"]:after{background-image:radial-gradient(ellipse 16px 17px at 47% 55%,#e8b99c 0 65%,transparent 69%),radial-gradient(ellipse 16px 17px at 55% 55%,#e8c0a7 0 65%,transparent 69%),radial-gradient(ellipse 25px 45px at 47% 83%,#172a39 0 65%,transparent 69%),radial-gradient(ellipse 25px 45px at 55% 83%,#e9e5dc 0 65%,transparent 69%)}
+.dialog-art[data-scene="rink"]{background-image:linear-gradient(#526e83 0%,#9bb9c3 43%,#e9f4f1 44%,#c4dcda 100%),radial-gradient(ellipse at 50% 75%,#fff 0 18%,transparent 58%)}
+.dialog-art[data-scene="rink"]:after{background-image:linear-gradient(0deg,transparent 0 25%,#fff 25.5% 27%,transparent 27.5%),linear-gradient(90deg,#e8f3ed 0 2%,transparent 2.5% 97%,#e8f3ed 97.5%),radial-gradient(ellipse at 32% 83%,#ffffffbb 0 12%,transparent 13%),radial-gradient(ellipse at 72% 80%,#ffffffaa 0 16%,transparent 17%)}
+.dialog-art[data-moment="rink-skating"]:after{background-image:radial-gradient(ellipse 13px 14px at 39% 53%,#e8b99c 0 65%,transparent 70%),radial-gradient(ellipse 13px 14px at 63% 50%,#e8c0a7 0 65%,transparent 70%),radial-gradient(ellipse 20px 37px at 39% 80%,#253d4c 0 65%,transparent 69%),radial-gradient(ellipse 20px 37px at 63% 77%,#e8e5dc 0 65%,transparent 69%)}
+.dialog-art[data-scene="lenin"]{background-image:linear-gradient(#6e9caa 0%,#d7c9a6 58%,#b9c5ad 59%,#6c8579 100%),radial-gradient(ellipse at 78% 24%,#f7d78c 0 8%,transparent 24%)}
+.dialog-art[data-scene="lenin"]:after{background-image:linear-gradient(90deg,#a18a6b 0 10%,transparent 10.5% 16%,#e8dfc8 16.5% 28%,transparent 28.5% 72%,#e8dfc8 72.5% 84%,transparent 84.5% 90%,#a18a6b 90.5%),linear-gradient(0deg,transparent 0 20%,#f3dfb8 20.5% 22%,transparent 22.5%)}
+.dialog-art[data-moment="lenin-festivals"]:after{background-image:repeating-linear-gradient(90deg,transparent 0 9%,#f6d88a 9.3% 9.8%,transparent 10.2% 18%),radial-gradient(circle at 50% 45%,#f4d18d 0 2%,transparent 3%),radial-gradient(circle at 30% 58%,#e7a2a0 0 3%,transparent 4%),radial-gradient(circle at 70% 55%,#9fc6d1 0 3%,transparent 4%)}
+.dialog-art[data-moment="lenin-mirrors"]:after{background-image:linear-gradient(90deg,transparent 0 21%,#e4e9df 21.5% 22.5%,#fff9df 23% 24%,#d7e1db 24.5% 25.5%,transparent 26%),linear-gradient(90deg,transparent 0 74%,#e4e9df 74.5% 75.5%,#fff9df 76% 77%,#d7e1db 77.5% 78.5%,transparent 79%)}
+.dialog-art[data-scene="iris"]{background-image:linear-gradient(#182936 0%,#425c69 48%,#243b45 49%,#101d27 100%)}
+.dialog-art[data-scene="iris"]:after{background-image:radial-gradient(ellipse 46px 35px at 35% 48%,#e6c9a9 0 60%,#b78e75 62% 68%,#263f4d 70% 75%,transparent 77%),radial-gradient(ellipse 46px 35px at 65% 48%,#e6c9a9 0 60%,#b78e75 62% 68%,#263f4d 70% 75%,transparent 77%),radial-gradient(circle at 35% 48%,#86a9a1 0 17%,#344d59 18% 28%,#172a36 29% 33%,transparent 34%),radial-gradient(circle at 65% 48%,#9b9e7b 0 17%,#344d59 18% 28%,#172a36 29% 33%,transparent 34%)}
+.dialog-art[data-moment="iris-gift"]:after{background-image:radial-gradient(circle at 43% 57%,#7d9caa 0 12px,transparent 13px),radial-gradient(circle at 57% 57%,#9eb8c1 0 12px,transparent 13px),radial-gradient(ellipse at 43% 57%,transparent 0 17px,#d9bd85 18px 20px,transparent 21px),radial-gradient(ellipse at 57% 57%,transparent 0 17px,#d9bd85 18px 20px,transparent 21px)}
+.dialog-art[data-scene="studio"]{background-image:linear-gradient(#273b4c 0%,#8298a0 58%,#d8ddd5 59%,#8d9a94 100%),radial-gradient(ellipse at 50% 35%,#f7e2b2 0 12%,transparent 40%)}
+.dialog-art[data-scene="studio"]:after{background-image:linear-gradient(90deg,transparent 0 12%,#e5dfce 12.5% 13.5%,transparent 14% 86%,#e5dfce 86.5% 87.5%,transparent 88%),radial-gradient(ellipse at 18% 28%,#fff4d5 0 6%,transparent 7%),radial-gradient(ellipse at 82% 28%,#fff4d5 0 6%,transparent 7%),linear-gradient(0deg,#24343d 0 12%,transparent 13%)}
+.dialog-art[data-moment="studio-ring"]:after{background-image:radial-gradient(circle at 50% 58%,transparent 0 17px,#e7c98f 18px 21px,transparent 22px),radial-gradient(circle at 50% 58%,#fff2cf 0 2px,transparent 3px)}
+.dialog-art[data-moment="studio-setup"]:after{background-image:radial-gradient(circle at 20% 38%,#fff4d5 0 22px,transparent 24px),linear-gradient(110deg,transparent 17%,#f7e6bd66 18% 20%,transparent 21%),radial-gradient(circle at 80% 38%,#fff4d5 0 22px,transparent 24px)}
+.dialog-art[data-scene="home"]{background-image:linear-gradient(#283a3b 0%,#796e5d 54%,#b5a58b 55%,#594d42 100%),radial-gradient(ellipse at 50% 42%,#f7dca1 0 12%,transparent 40%)}
+.dialog-art[data-scene="home"]:after{background-image:linear-gradient(90deg,#3e4b43 0 7%,transparent 7.5% 93%,#3e4b43 93.5%),linear-gradient(0deg,#594a3e 0 24%,transparent 24.5%),linear-gradient(90deg,transparent 0 28%,#b38f68 28.5% 71.5%,transparent 72%),radial-gradient(ellipse at 50% 22%,#f7dca1 0 7%,transparent 24%)}
+.dialog-art[data-moment="home-watercolor"]:after{background-image:radial-gradient(ellipse at 33% 67%,#b5a7d5 0 6%,transparent 7%),radial-gradient(ellipse at 47% 61%,#d18c99 0 7%,transparent 8%),radial-gradient(ellipse at 61% 68%,#91b6ae 0 7%,transparent 8%)}
+.dialog-art[data-moment="home-holidays"]:after{background-image:radial-gradient(circle at 22% 20%,#f5d28c 0 3px,transparent 4px),radial-gradient(circle at 78% 18%,#f5d28c 0 3px,transparent 4px),radial-gradient(circle at 50% 23%,#f5d28c 0 3px,transparent 4px),repeating-linear-gradient(90deg,transparent 0 18%,#e8c98e55 18.5% 19%,transparent 19.5% 36%)}
+@media(max-width:650px){.dialog-backdrop{padding:10px}.dialog-card{padding:24px 20px;max-height:calc(100dvh - 20px)}.dialog-art{height:190px;margin:-8px -8px 19px}.dialog-card h2{font-size:25px}.dialog-card p{font-size:13px;line-height:1.65}.scene-interaction{flex:1 1 auto;text-align:center;min-width:42%}}
+@media(prefers-reduced-motion:reduce){.scene-interaction{transition:none}}
+
+
+/* Distinct visual beats for the complete memory timelines. */
+.dialog-art{isolation:isolate;overflow:hidden;transition:background-image .35s ease,filter .35s ease}
+.dialog-art:after{transition:opacity .25s ease,background-image .35s ease}
+.dialog-art[data-moment="surprise"]:after{background-image:radial-gradient(ellipse at 48% 77%,#263b43 0 8%,transparent 8.5%),radial-gradient(ellipse at 58% 76%,#e9e4d8 0 8%,transparent 8.5%),linear-gradient(90deg,transparent 0 9%,#3b4d52 9.5% 11%,transparent 11.5% 89%,#3b4d52 89.5% 91%,transparent 91.5%),radial-gradient(ellipse at 50% 95%,#f7dfad55,transparent 38%)}
+.dialog-art[data-moment="meeting"]:after{background-image:radial-gradient(ellipse 15px 17px at 48% 54%,#e9bda5 0 65%,transparent 70%),radial-gradient(ellipse 15px 17px at 55% 54%,#edc5ad 0 65%,transparent 70%),radial-gradient(ellipse 25px 46px at 48% 84%,#263b49 0 65%,transparent 69%),radial-gradient(ellipse 25px 46px at 55% 84%,#e7e2d8 0 65%,transparent 69%),radial-gradient(ellipse at 50% 82%,#f3d59b44,transparent 24%)}
+.dialog-art[data-moment="village"]:after{background-image:linear-gradient(90deg,transparent 0 7%,#56656a 7.5% 9%,#d8d7c8 9.5% 23%,#56656a 23.5% 25%,transparent 25.5% 75%,#56656a 75.5% 77%,#d8d7c8 77.5% 91%,#56656a 91.5% 93%,transparent 93.5%),linear-gradient(0deg,transparent 0 24%,#e8e2d3 24.5% 26%,transparent 26.5%),radial-gradient(circle at 20% 45%,#f4d59c 0 4px,transparent 5px),radial-gradient(circle at 81% 48%,#f4d59c 0 4px,transparent 5px)}
+.dialog-art[data-moment="arena-tickets"]:after{background-image:repeating-linear-gradient(0deg,transparent 0 20px,#e6d8b655 21px 23px),linear-gradient(90deg,#172b40cc 0 17%,transparent 17.5% 82.5%,#172b40cc 83%),radial-gradient(ellipse at 50% 89%,#f6ffff 0 27%,transparent 28%),linear-gradient(0deg,#e6edf0aa,transparent 45%)}
+.dialog-art[data-moment="arena-talk"]:after{background-image:radial-gradient(ellipse 15px 16px at 46% 57%,#e8b99c 0 65%,transparent 70%),radial-gradient(ellipse 15px 16px at 55% 57%,#e8c0a7 0 65%,transparent 70%),radial-gradient(ellipse 23px 43px at 46% 86%,#26394a 0 65%,transparent 69%),radial-gradient(ellipse 23px 43px at 55% 86%,#e9e5dc 0 65%,transparent 69%),repeating-linear-gradient(0deg,transparent 0 23px,#f2d9a633 24px 26px)}
+.dialog-art[data-moment="arena-look"]:after{background-image:radial-gradient(ellipse at 50% 63%,#f8ffff 0 20%,transparent 45%),radial-gradient(ellipse 15px 16px at 48% 54%,#e8b99c 0 65%,transparent 70%),radial-gradient(ellipse 22px 43px at 48% 84%,#26394a 0 65%,transparent 69%),linear-gradient(0deg,#d8edf0aa,transparent 45%)}
+.dialog-art[data-moment="dk-dance"]:after{background-image:radial-gradient(ellipse 14px 15px at 43% 54%,#e8b99c 0 65%,transparent 70%),radial-gradient(ellipse 14px 15px at 58% 51%,#e8c0a7 0 65%,transparent 70%),radial-gradient(ellipse 23px 43px at 43% 84%,#1d2e3b 0 65%,transparent 69%),radial-gradient(ellipse 23px 43px at 58% 82%,#e8e4d9 0 65%,transparent 69%),repeating-linear-gradient(115deg,transparent 0 16%,#f3d28c33 16.5% 17%,transparent 17.5% 32%)}
+.dialog-art[data-moment="dk-first-kiss"]:after{background-image:radial-gradient(ellipse 15px 16px at 48% 55%,#e8b99c 0 65%,transparent 70%),radial-gradient(ellipse 15px 16px at 53% 55%,#e8c0a7 0 65%,transparent 70%),radial-gradient(ellipse 25px 45px at 48% 84%,#1d2e3b 0 65%,transparent 69%),radial-gradient(ellipse 25px 45px at 54% 84%,#e8e4d9 0 65%,transparent 69%),radial-gradient(circle at 50% 48%,#f8e2ae66 0 20%,transparent 42%)}
+.dialog-art[data-moment="rink-arrival"]:after{background-image:linear-gradient(0deg,transparent 0 28%,#f4f8f3 28.5% 31%,transparent 31.5%),linear-gradient(90deg,#e8f3ed 0 2%,transparent 2.5% 97%,#e8f3ed 97.5%),radial-gradient(ellipse at 50% 80%,#ffffffaa 0 28%,transparent 29%),radial-gradient(circle at 50% 26%,#f6e7c7 0 4px,transparent 5px)}
+.dialog-art[data-moment="rink-gift"]:after{background-image:linear-gradient(145deg,transparent 0 40%,#a87955 40.5% 59.5%,transparent 60%),linear-gradient(35deg,transparent 0 40%,#c59b70 40.5% 59.5%,transparent 60%),linear-gradient(0deg,transparent 0 58%,#ead8b8 58.5% 61%,transparent 61.5%),radial-gradient(circle at 50% 58%,#f1dfc3 0 23px,transparent 24px),radial-gradient(circle at 50% 58%,#8e6d51 0 15px,transparent 16px)}
+.dialog-art[data-moment="lenin-summer"]:after{background-image:radial-gradient(ellipse at 80% 18%,#f7dfa0 0 9%,transparent 26%),linear-gradient(90deg,#a18a6b 0 10%,transparent 10.5% 16%,#e8dfc8 16.5% 28%,transparent 28.5% 72%,#e8dfc8 72.5% 84%,transparent 84.5% 90%,#a18a6b 90.5%),linear-gradient(0deg,transparent 0 20%,#f3dfb8 20.5% 22%,transparent 22.5%)}
+.dialog-art[data-moment="lenin-joy"]:after{background-image:radial-gradient(ellipse 14px 15px at 46% 53%,#e8b99c 0 65%,transparent 70%),radial-gradient(ellipse 14px 15px at 56% 53%,#e8c0a7 0 65%,transparent 70%),radial-gradient(ellipse 22px 40px at 46% 83%,#334b50 0 65%,transparent 69%),radial-gradient(ellipse 22px 40px at 56% 83%,#e8e2d5 0 65%,transparent 69%),repeating-linear-gradient(90deg,transparent 0 17%,#f6d88a55 17.5% 18%,transparent 18.5% 34%)}
+.dialog-art[data-moment="iris-surprise"]:after{background-image:radial-gradient(ellipse at 50% 51%,#f4dfbd 0 19%,transparent 20%),radial-gradient(circle at 50% 51%,#8ba9a3 0 8%,#2d4755 9% 13%,transparent 14%),radial-gradient(ellipse at 50% 51%,transparent 0 27%,#d7bd8a 28% 29%,transparent 30%),linear-gradient(90deg,#172934aa,transparent 30% 70%,#172934aa)}
+.dialog-art[data-moment="iris-session"]:after{background-image:radial-gradient(ellipse 49px 37px at 35% 49%,#e8cfb2 0 58%,#9e7b6a 60% 68%,#263f4d 70% 76%,transparent 78%),radial-gradient(ellipse 49px 37px at 65% 49%,#e8cfb2 0 58%,#9e7b6a 60% 68%,#263f4d 70% 76%,transparent 78%),radial-gradient(circle at 35% 49%,#88aaa0 0 17%,#334d59 18% 29%,#172a36 30% 34%,transparent 35%),radial-gradient(circle at 65% 49%,#a4a17e 0 17%,#334d59 18% 29%,#172a36 30% 34%,transparent 35%)}
+.dialog-art[data-moment="studio-fun"]:after{background-image:radial-gradient(ellipse 15px 16px at 47% 53%,#e8b99c 0 65%,transparent 70%),radial-gradient(ellipse 15px 16px at 55% 53%,#e8c0a7 0 65%,transparent 70%),radial-gradient(ellipse 23px 42px at 47% 83%,#273b49 0 65%,transparent 69%),radial-gradient(ellipse 23px 42px at 55% 83%,#e8e5dc 0 65%,transparent 69%),radial-gradient(circle at 85% 22%,#f4d18d 0 3px,transparent 4px),radial-gradient(circle at 15% 22%,#f4d18d 0 3px,transparent 4px)}
+.dialog-art[data-moment="home-nest"]:after{background-image:linear-gradient(90deg,#37493f 0 9%,transparent 9.5% 90.5%,#37493f 91%),linear-gradient(0deg,#594a3e 0 22%,transparent 22.5%),linear-gradient(90deg,transparent 0 28%,#b38f68 28.5% 71.5%,transparent 72%),radial-gradient(ellipse at 50% 27%,#f8dfa8 0 9%,transparent 24%),radial-gradient(circle at 20% 32%,#e4c993 0 2px,transparent 3px),radial-gradient(circle at 80% 32%,#e4c993 0 2px,transparent 3px)}
+.dialog-art[data-moment="home-everyday"]:after{background-image:linear-gradient(90deg,transparent 0 26%,#b38f68 26.5% 73.5%,transparent 74%),radial-gradient(ellipse at 43% 57%,#e8d7ba 0 11%,transparent 12%),radial-gradient(ellipse at 58% 57%,#d7b38b 0 10%,transparent 11%),linear-gradient(0deg,#5a4b40 0 19%,transparent 20%),radial-gradient(ellipse at 50% 27%,#f7dca1 0 8%,transparent 24%)}
+@media(prefers-reduced-motion:reduce){.dialog-art,.dialog-art:after{transition:none}}
+
+/* Clickable keepsakes and environmental details inside each illustrated memory scene. */
+.dialog-art{position:relative;overflow:hidden}.scene-hotspots{position:absolute;inset:0;z-index:4;pointer-events:none}.scene-hotspots[hidden]{display:none}
+.scene-hotspot{position:absolute;left:var(--hotspot-x,50%);top:var(--hotspot-y,48%);transform:translate(-50%,-50%);max-width:clamp(74px,15%,126px);min-height:34px;padding:7px 10px;border:1px solid #f5e5c6cc;border-radius:999px;background:#172b35c9;color:#fff5df;font:600 10px/1.15 system-ui,sans-serif;box-shadow:0 4px 18px #07151b88,0 0 0 3px #f2dfbd22;backdrop-filter:blur(5px);cursor:pointer;pointer-events:auto;white-space:normal;animation:hotspot-arrive .35s ease both}
+.scene-hotspot:before{content:"";position:absolute;inset:-5px;border:1px solid #f7e8c455;border-radius:inherit;pointer-events:none}
+.scene-hotspot:hover,.scene-hotspot:focus-visible{background:#f0d8aa;color:#263b42;outline:2px solid #fff2d8;outline-offset:3px}
+.scene-hotspot:nth-child(1){--hotspot-x:20%;--hotspot-y:43%}.scene-hotspot:nth-child(2){--hotspot-x:50%;--hotspot-y:28%}.scene-hotspot:nth-child(3){--hotspot-x:78%;--hotspot-y:48%}.scene-hotspot:nth-child(4){--hotspot-x:50%;--hotspot-y:70%}
+@keyframes hotspot-arrive{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
+@media(max-width:650px){.scene-hotspot{max-width:29%;min-height:30px;padding:6px 7px;font-size:9px}.scene-hotspot:nth-child(1){--hotspot-x:17%;--hotspot-y:40%}.scene-hotspot:nth-child(2){--hotspot-x:50%;--hotspot-y:25%}.scene-hotspot:nth-child(3){--hotspot-x:83%;--hotspot-y:42%}.scene-hotspot:nth-child(4){--hotspot-x:50%;--hotspot-y:72%}}
+@media(prefers-reduced-motion:reduce){.scene-hotspot{animation:none}}
+
+/* Individually illustrated keepsake markers layered over chapter artwork. */
+.scene-hotspots{position:absolute;inset:0;z-index:5;pointer-events:none}
+.scene-hotspot{position:absolute;display:flex;align-items:center;gap:7px;max-width:min(34%,168px);min-height:38px;padding:5px 10px 5px 5px;border:1px solid #f3dfbdc9;border-radius:14px;background:linear-gradient(145deg,#1b3440ed,#10232de8);color:#fff1d8;box-shadow:0 7px 20px #06151d88,inset 0 1px #ffffff25;backdrop-filter:blur(7px);font:600 10px/1.15 system-ui,sans-serif;cursor:pointer;pointer-events:auto;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.scene-hotspot .hotspot-glyph{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:linear-gradient(145deg,#f1d9ae,#bd9369);color:#263e47;font:700 16px/1 Georgia,serif;box-shadow:0 2px 8px #06151d66}
+.scene-hotspot .hotspot-caption{text-align:left}
+.scene-hotspot:after{content:"";position:absolute;inset:-4px;border:1px solid #f3dfbd55;border-radius:17px;pointer-events:none}
+.scene-hotspot:hover,.scene-hotspot:focus-visible{transform:translateY(-3px) scale(1.04);background:linear-gradient(145deg,#f3dfbd,#d1b184);color:#263b42;outline:2px solid #fff2d8;outline-offset:3px;box-shadow:0 9px 24px #06151d99}
+.scene-hotspot:hover .hotspot-glyph,.scene-hotspot:focus-visible .hotspot-glyph{background:#294550;color:#fff0d4}
+.scene-hotspot:active{transform:scale(.96)}
+.scene-hotspot[data-object="blue-roses"] .hotspot-glyph{background:linear-gradient(145deg,#e5f1f6,#a8c8d9);color:#477b9a}
+.scene-hotspot[data-object="kiss-cheek"] .hotspot-glyph,.scene-hotspot[data-object="kiss-lips"] .hotspot-glyph,.scene-hotspot[data-object="embrace"] .hotspot-glyph{color:#a34e5d}
+.scene-hotspot[data-object="rink"] .hotspot-glyph,.scene-hotspot[data-object="skates"] .hotspot-glyph{background:linear-gradient(145deg,#f5ffff,#b9dbe3);color:#426b7b}
+.scene-hotspot[data-object="mirror"] .hotspot-glyph{background:linear-gradient(145deg,#f2f4e9,#9eb6b4);color:#41606a}
+.scene-hotspot[data-object="watercolor"] .hotspot-glyph{background:linear-gradient(145deg,#f4dce8,#c5a5ce);color:#754d73}
+.scene-hotspot:nth-child(1){left:18%;top:42%}.scene-hotspot:nth-child(2){left:50%;top:25%}.scene-hotspot:nth-child(3){left:82%;top:46%}.scene-hotspot:nth-child(4){left:50%;top:42%}
+@media(max-width:650px){.scene-hotspot{gap:4px;max-width:35%;min-height:32px;padding:4px 6px 4px 4px;border-radius:11px;font-size:9px}.scene-hotspot .hotspot-glyph{flex-basis:23px;width:23px;height:23px;font-size:14px}.scene-hotspot:nth-child(1){left:17%;top:40%}.scene-hotspot:nth-child(2){left:50%;top:25%}.scene-hotspot:nth-child(3){left:83%;top:42%}.scene-hotspot:nth-child(4){left:50%;top:73%}}
+@media(prefers-reduced-motion:reduce){.scene-hotspot{transition:none}}
+
+
+/* Richer depth for the three intimate keepsake scenes. All shapes remain symbolic:
+   no invented furniture, jewelry design, photographs, or apartment layout. */
+.dialog-art[data-scene="iris"]{
+  background-image:
+    radial-gradient(ellipse at 50% 42%,#d7b99a 0 18%,transparent 19%),
+    radial-gradient(ellipse at 50% 42%,#dce5dc 0 24%,transparent 25%),
+    linear-gradient(180deg,#132b3b 0%,#42616c 48%,#9eafa5 49%,#263e48 100%);
+}
+.dialog-art[data-scene="iris"]:after{
+  background-image:
+    radial-gradient(ellipse 58px 44px at 35% 48%,#e7d0b5 0 56%,#a78370 58% 64%,#253f4c 66% 73%,transparent 75%),
+    radial-gradient(ellipse 58px 44px at 65% 48%,#e7d0b5 0 56%,#a78370 58% 64%,#253f4c 66% 73%,transparent 75%),
+    radial-gradient(circle at 35% 48%,#91b5a8 0 12%,#3e6270 13% 22%,#152d3b 23% 28%,transparent 29%),
+    radial-gradient(circle at 65% 48%,#b1aa83 0 12%,#536c72 13% 22%,#152d3b 23% 28%,transparent 29%),
+    linear-gradient(115deg,transparent 0 16%,#f2e4c233 17% 18%,transparent 19% 81%,#f2e4c233 82% 83%,transparent 84%);
+  filter:drop-shadow(0 8px 12px #0b1a25aa);
+}
+.dialog-art[data-moment="iris-session"]:after{
+  background-image:
+    radial-gradient(ellipse 62px 48px at 35% 48%,#e7d0b5 0 55%,#a78370 57% 64%,#253f4c 66% 73%,transparent 75%),
+    radial-gradient(ellipse 62px 48px at 65% 48%,#e7d0b5 0 55%,#a78370 57% 64%,#253f4c 66% 73%,transparent 75%),
+    radial-gradient(circle at 35% 48%,#91b5a8 0 12%,#3e6270 13% 22%,#152d3b 23% 28%,transparent 29%),
+    radial-gradient(circle at 65% 48%,#b1aa83 0 12%,#536c72 13% 22%,#152d3b 23% 28%,transparent 29%),
+    radial-gradient(ellipse at 50% 88%,#f3e3c7 0 18%,transparent 19%);
+}
+.dialog-art[data-moment="iris-gift"]:after{
+  background-image:
+    radial-gradient(circle at 42% 52%,#7f9eaa 0 12px,transparent 13px),
+    radial-gradient(circle at 58% 52%,#a8b7a0 0 12px,transparent 13px),
+    radial-gradient(ellipse at 42% 52%,transparent 0 17px,#e0c48e 18px 20px,transparent 21px),
+    radial-gradient(ellipse at 58% 52%,transparent 0 17px,#e0c48e 18px 20px,transparent 21px),
+    linear-gradient(180deg,transparent 0 76%,#172c36aa 77%);
+}
+.dialog-art[data-scene="studio"]{
+  background-image:
+    linear-gradient(90deg,#273c4b 0 9%,transparent 9.5% 90.5%,#273c4b 91%),
+    radial-gradient(ellipse at 50% 28%,#fff0c7 0 9%,transparent 31%),
+    linear-gradient(180deg,#354f60 0%,#8da5a7 57%,#d8d8c8 58%,#4d5a59 100%);
+}
+.dialog-art[data-scene="studio"]:after{
+  background-image:
+    radial-gradient(ellipse at 19% 33%,transparent 0 17px,#f6e6bf 18px 21px,transparent 22px),
+    radial-gradient(ellipse at 81% 33%,transparent 0 17px,#f6e6bf 18px 21px,transparent 22px),
+    linear-gradient(105deg,transparent 18%,#263b49 18.5% 19.5%,transparent 20%),
+    linear-gradient(75deg,transparent 80%,#263b49 80.5% 81.5%,transparent 82%),
+    linear-gradient(0deg,#263944 0 12%,transparent 12.5%);
+}
+.dialog-art[data-moment="studio-setup"]:after{
+  background-image:
+    radial-gradient(circle at 18% 34%,#fff2ce 0 17px,transparent 19px),
+    radial-gradient(circle at 82% 34%,#fff2ce 0 17px,transparent 19px),
+    linear-gradient(105deg,transparent 17%,#293d49 17.5% 18.5%,transparent 19%),
+    linear-gradient(75deg,transparent 81%,#293d49 81.5% 82.5%,transparent 83%),
+    radial-gradient(ellipse at 50% 57%,#243945 0 15px,transparent 16px),
+    linear-gradient(0deg,#263944 0 12%,transparent 12.5%);
+}
+.dialog-art[data-moment="studio-ring"]:after{
+  background-image:
+    radial-gradient(circle at 50% 57%,transparent 0 19px,#e9cc91 20px 23px,transparent 24px),
+    radial-gradient(circle at 50% 57%,#fff2cf 0 3px,transparent 4px),
+    radial-gradient(ellipse at 50% 82%,#253a45 0 20%,transparent 21%);
+}
+.dialog-art[data-moment="studio-fun"]:after{
+  background-image:
+    radial-gradient(ellipse at 47% 52%,#e9c4a8 0 7%,transparent 8%),
+    radial-gradient(ellipse at 55% 52%,#e9c4a8 0 7%,transparent 8%),
+    radial-gradient(ellipse at 47% 85%,#293e4c 0 13%,transparent 14%),
+    radial-gradient(ellipse at 55% 85%,#e9e4d9 0 13%,transparent 14%),
+    radial-gradient(circle at 14% 19%,#f5d28e 0 3px,transparent 4px),
+    radial-gradient(circle at 86% 19%,#e4aaa2 0 4px,transparent 5px),
+    linear-gradient(0deg,#253a45 0 12%,transparent 13%);
+}
+.dialog-art[data-scene="home"]{
+  background-image:
+    linear-gradient(90deg,#37483f 0 8%,transparent 8.5% 91.5%,#37483f 92%),
+    radial-gradient(ellipse at 50% 29%,#f4d9a4 0 9%,transparent 28%),
+    linear-gradient(180deg,#475e5d 0%,#a99b81 57%,#665648 58%,#342f2b 100%);
+}
+.dialog-art[data-scene="home"]:after{
+  background-image:
+    linear-gradient(90deg,transparent 0 14%,#d8c6a7 14.5% 15.5%,transparent 16% 84%,#d8c6a7 84.5% 85.5%,transparent 86%),
+    linear-gradient(0deg,#493d34 0 17%,transparent 17.5%),
+    linear-gradient(90deg,transparent 0 24%,#8b7965 24.5% 75.5%,transparent 76%),
+    radial-gradient(ellipse at 50% 26%,#f5dba8 0 7%,transparent 22%);
+}
+.dialog-art[data-moment="home-watercolor"]:after{
+  background-image:
+    radial-gradient(ellipse at 31% 66%,#9c8db8 0 8%,transparent 9%),
+    radial-gradient(ellipse at 46% 60%,#cf8995 0 8%,transparent 9%),
+    radial-gradient(ellipse at 62% 67%,#86a9a1 0 8%,transparent 9%),
+    linear-gradient(0deg,#6c5545 0 18%,transparent 19%),
+    radial-gradient(ellipse at 50% 85%,#c7b18f 0 18%,transparent 19%);
+}
+.dialog-art[data-moment="home-everyday"]:after{
+  background-image:
+    linear-gradient(90deg,transparent 0 22%,#b99b78 22.5% 77.5%,transparent 78%),
+    radial-gradient(ellipse at 41% 58%,#e8d8bc 0 10%,transparent 11%),
+    radial-gradient(ellipse at 59% 58%,#c9a47c 0 10%,transparent 11%),
+    linear-gradient(0deg,#564638 0 17%,transparent 18%),
+    radial-gradient(ellipse at 50% 27%,#f4d9a2 0 7%,transparent 23%);
+}
+.dialog-art[data-moment="home-holidays"]:after{
+  background-image:
+    radial-gradient(circle at 22% 20%,#f5d28c 0 3px,transparent 4px),
+    radial-gradient(circle at 78% 18%,#f5d28c 0 3px,transparent 4px),
+    radial-gradient(circle at 50% 22%,#f5d28c 0 3px,transparent 4px),
+    repeating-linear-gradient(90deg,transparent 0 18%,#e8c98e55 18.5% 19%,transparent 19.5% 36%),
+    linear-gradient(0deg,#443a32 0 17%,transparent 18%);
+}
+@media(max-width:560px){
+  .dialog-art{height:clamp(170px,48vw,220px)}
+  .dialog-art[data-scene="iris"]:after{background-size:100% 100%}
+}
+
+
+/* Separate everyday home memories into two distinct visual beats. */
+.dialog-art[data-moment="home-cooking"]{
+  background-image:
+    radial-gradient(ellipse at 50% 40%,#e6c99c 0 9%,transparent 10%),
+    linear-gradient(180deg,#566b68 0%,#c0b096 57%,#675748 58%,#342e29 100%);
+}
+.dialog-art[data-moment="home-cooking"]:after{
+  background-image:
+    radial-gradient(ellipse at 50% 63%,#9b7860 0 15%,transparent 16%),
+    radial-gradient(ellipse at 50% 59%,#d7c5a3 0 12%,transparent 13%),
+    radial-gradient(circle at 46% 54%,#e9d9b9 0 2px,transparent 3px),
+    radial-gradient(circle at 54% 54%,#e9d9b9 0 2px,transparent 3px),
+    linear-gradient(0deg,#4d4035 0 17%,transparent 18%),
+    radial-gradient(ellipse at 50% 28%,#f3d9a5 0 7%,transparent 22%);
+}
+.dialog-art[data-moment="home-cleaning"]{
+  background-image:
+    linear-gradient(180deg,#647975 0%,#c9baa0 56%,#766453 57%,#39322d 100%),
+    radial-gradient(ellipse at 50% 25%,#f1d9a7 0 8%,transparent 24%);
+}
+.dialog-art[data-moment="home-cleaning"]:after{
+  background-image:
+    linear-gradient(112deg,transparent 0 47%,#b9a17d 47.5% 49%,transparent 49.5%),
+    linear-gradient(68deg,transparent 0 51%,#8f9d91 51.5% 53%,transparent 53.5%),
+    radial-gradient(ellipse at 47% 77%,#b5a38b 0 10%,transparent 11%),
+    radial-gradient(ellipse at 56% 77%,#d2c0a0 0 10%,transparent 11%),
+    linear-gradient(0deg,#4c4036 0 17%,transparent 18%);
+}
+
+/* Mobile memory hotspots: comfortable touch targets and predictable tap behavior. */
+@media(max-width:650px){
+  .scene-hotspot{min-width:44px;min-height:44px;max-width:min(36%,168px);padding:5px 7px 5px 5px;gap:5px;touch-action:manipulation}
+  .scene-hotspot .hotspot-glyph{flex-basis:28px;width:28px;height:28px}
+}
+
+
+/* Mobile keepsakes: stable 44px touch targets, arranged in non-overlapping rows.
+   Entry motion fades only; it never scales down the actual hit area. */
+@media(max-width:650px){
+  .scene-hotspot{
+    min-width:44px;min-height:44px;max-width:40%;padding:6px 8px 6px 6px;
+    gap:5px;touch-action:manipulation;animation:hotspot-mobile-arrive .22s ease both;
+  }
+  .scene-hotspot .hotspot-glyph{flex-basis:28px;width:28px;height:28px;font-size:15px}
+  .scene-hotspot .hotspot-caption{font-size:9px;line-height:1.15}
+  .scene-hotspots[data-count="4"] .scene-hotspot:nth-child(1){left:22%;top:30%}
+  .scene-hotspots[data-count="4"] .scene-hotspot:nth-child(2){left:78%;top:30%}
+  .scene-hotspots[data-count="4"] .scene-hotspot:nth-child(3){left:22%;top:60%}
+  .scene-hotspots[data-count="4"] .scene-hotspot:nth-child(4){left:78%;top:60%}
+  .scene-hotspots[data-count="3"] .scene-hotspot:nth-child(1){left:22%;top:30%}
+  .scene-hotspots[data-count="3"] .scene-hotspot:nth-child(2){left:78%;top:30%}
+  .scene-hotspots[data-count="3"] .scene-hotspot:nth-child(3){left:50%;top:60%}
+  .scene-hotspots[data-count="2"] .scene-hotspot:nth-child(1){left:22%;top:50%}
+  .scene-hotspots[data-count="2"] .scene-hotspot:nth-child(2){left:78%;top:50%}
+  .scene-hotspot:hover,.scene-hotspot:focus-visible,.scene-hotspot:active{transform:translate(-50%,-50%)}
+}
+@keyframes hotspot-mobile-arrive{from{opacity:0}to{opacity:1}}
+
+/* Portable progress backups: compact transfer controls in the album drawer. */
+.album-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+.album-tools .secondary-button{padding:10px 8px;font-size:11px}
+#save-transfer-status{grid-column:1/-1;min-height:16px;margin:0;color:#c0ccca;font:11px/1.45 system-ui,sans-serif}
+#save-transfer-status[data-state="error"]{color:#f0a69b}
+
+
+/* A single clear next step keeps the nine-chapter journey easy to resume. */
+.journey-resume{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}
+.journey-resume p{margin:0;flex:1}
+.journey-resume .secondary-button{flex:0 0 auto;min-height:38px;padding:8px 13px;font-size:11px}
+@media(max-width:650px){.journey-resume{align-items:stretch;flex-direction:column;gap:8px}.journey-resume .secondary-button{width:100%;min-height:42px}}
+@media(prefers-reduced-motion:reduce){.journey-resume .secondary-button{transition:none}}
+
+
+/* Chapter discoveries are persistent collectibles, separate from reading progress. */
+.album-card .album-discovery-label{margin-top:8px;color:#d8bda0;font-size:9px;letter-spacing:.07em}
+.album-discovery-track{display:block;height:4px;margin-top:6px!important;border-radius:8px;background:#ffffff14;overflow:hidden}
+.album-discovery-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8caeaa,#e2c38d);transition:width .25s ease}
+.scene-interaction.discovered{border-color:#d9bd84;background:#d9bd8418;color:#f4dfb6}
+.scene-interaction.discovered:after{content:" ✓";color:#d9bd84}
+.scene-interaction[aria-pressed="true"]:focus-visible{outline:2px solid #e6bd7a;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.album-discovery-track i{transition:none}}
+
+
+/* Art direction: premium winter-memory atlas, with tactile paper, enamel and warm light. */
+:root{
+  --bg:#101b23;--panel:#1b2a32;--gold:#e7c58b;--cream:#f6efe3;--muted:#b4c0c0;
+  --line:#d9e3dc24;
+}
+html,body{
+  background:
+    radial-gradient(ellipse at 50% -24%,#d5e0d8 0,#6f8589 22%,#253941 57%,#0c151c 100%);
+}
+body{padding:clamp(10px,2.5vw,28px)}
+.game-shell{width:min(1260px,100%);gap:16px}
+.topbar{
+  padding:8px 12px 8px 10px;border:1px solid #e5d5b45c;border-radius:18px;
+  background:linear-gradient(120deg,#21353cdd,#14242beF);
+  box-shadow:0 12px 32px #07121955,inset 0 1px #ffffff18;
+}
+.brand-mark{
+  width:46px;height:46px;border:1px solid #e5c68eaa;
+  background:radial-gradient(circle at 35% 28%,#f7e5bf55,#b28a5a18 62%,#17272c);
+  box-shadow:0 0 0 4px #e6bd7a0d,0 0 25px #f0d6a344,inset 0 0 12px #f7e5bf20;
+}
+.brand strong{font-size:clamp(17px,2vw,21px);letter-spacing:.035em}
+.brand small{color:#d0d8d1;letter-spacing:.09em}
+.icon-button{
+  width:44px;height:44px;border:1px solid #d8c59b55;
+  background:linear-gradient(145deg,#ffffff1c,#ffffff06);
+  box-shadow:inset 0 1px #ffffff18,0 4px 12px #0003;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.icon-button:hover,.icon-button:focus-visible{
+  transform:translateY(-2px);border-color:#e9c98f;background:#e9c98f1b;outline:2px solid #e9c98f44;outline-offset:2px;
+}
+.scene-wrap{
+  border:1px solid #e8d3a58c;border-radius:22px;
+  background:#9eafb0;box-shadow:0 28px 85px #0009,0 0 0 5px #f0dfc40b,0 0 45px #dce9e633;
+}
+.scene-wrap:before{
+  content:"";position:absolute;z-index:1;inset:7px;border:1px solid #ffffff4d;border-radius:15px;
+  pointer-events:none;box-shadow:inset 0 0 55px #162b3325;
+}
+canvas{position:relative;z-index:0}
+.scene-vignette{
+  z-index:1;
+  background:linear-gradient(180deg,#0e202a3b 0%,transparent 18%,transparent 73%,#10242d66 100%),
+    radial-gradient(ellipse at 50% 48%,transparent 52%,#182b3433 100%);
+}
+.location-chip,.hint-chip{
+  z-index:3;border:1px solid #f1e1c17a;background:linear-gradient(135deg,#1c343beF,#13242bdc);
+  box-shadow:0 7px 24px #07121955,inset 0 1px #ffffff1c;
+}
+.location-chip{font-size:12px;letter-spacing:.02em}
+.hint-chip{font-size:11px;color:#e8e9df}
+.map-guide{
+  z-index:3;border:1px solid #f1dfbf77;border-radius:13px;
+  background:linear-gradient(145deg,#20373deF,#12252ddd);
+  box-shadow:0 12px 28px #08151c66,inset 0 1px #ffffff22;
+}
+.map-guide-title{font-size:9px;letter-spacing:.17em}
+.interact-button,.primary-button{
+  background:linear-gradient(135deg,#f5dfb3,#dfb879 55%,#c8945d);
+  box-shadow:0 8px 22px #101b235c,inset 0 1px #fff8df;
+  transition:transform .18s,filter .18s;
+}
+.interact-button:hover,.primary-button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.secondary-button{
+  border-color:#d9bd8499;background:linear-gradient(135deg,#ffffff12,#ffffff05);
+  box-shadow:inset 0 1px #ffffff14;transition:transform .18s,border-color .18s;
+}
+.secondary-button:hover{transform:translateY(-1px)}
+.affection-button{
+  z-index:3;border-color:#f2c8b8;background:linear-gradient(135deg,#fff5e8f2,#f4d8c9ed);
+  box-shadow:0 9px 24px #13252d66,inset 0 1px #fff;
+}
+.bottom-bar{
+  padding:12px 15px;border:1px solid #d9c49b3d;border-radius:16px;
+  background:linear-gradient(115deg,#1c3038d9,#13232bd9);
+  box-shadow:0 12px 28px #07121945,inset 0 1px #ffffff12;
+}
+.progress-copy{color:#c5d0cb;letter-spacing:.11em}
+.progress-track{height:6px;background:#ffffff20}
+.progress-track i{background:linear-gradient(90deg,#b47e66,#f0d29a);box-shadow:0 0 12px #e6bd7a66}
+.bottom-bar p{color:#d2d9d2}
+.side-panel{
+  width:min(440px,94vw);padding:clamp(22px,4vw,34px);
+  background:
+    radial-gradient(ellipse at 100% 0,#d2b17b12,transparent 38%),
+    linear-gradient(155deg,#20343bfa,#101d24fa);
+  border-left:1px solid #e6c78d66;box-shadow:-24px 0 85px #000a;
+}
+.panel-head h2{font-size:clamp(25px,3vw,32px)}
+.place-row{
+  position:relative;overflow:hidden;min-height:76px;padding:13px 14px;
+  border:1px solid #e4d1a52c;border-radius:14px;
+  background:linear-gradient(115deg,#ffffff0d,#ffffff03 65%,#d9bd840b);
+  box-shadow:inset 0 1px #ffffff0c;transition:transform .18s,border-color .18s,background .18s;
+}
+.place-row:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#e8cb91,#9c7560);
+  opacity:.65;
+}
+.place-row:hover,.place-row:focus-visible{
+  transform:translateX(-3px);border-color:#e5c68c99;background:linear-gradient(115deg,#e6bd7a1c,#ffffff08);
+  outline:2px solid #e6bd7a44;outline-offset:2px;
+}
+.place-number{
+  width:38px;height:38px;border:1px solid #e2c58f99;
+  background:radial-gradient(circle at 35% 30%,#f0d6a533,#a27c4d12);
+  box-shadow:0 0 14px #e6bd7a12;font-weight:700;
+}
+.place-row strong{font-size:15px;color:#f5ead8}
+.place-row small{color:#c0cbc5}
+.place-row .place-route-label{color:#e3c38b;letter-spacing:.05em}
+.panel-note{padding:12px 13px;border-left:2px solid #d9bd84;background:#ffffff08}
+.dialog-backdrop{backdrop-filter:blur(10px);background:#071219d9}
+.dialog-card{
+  width:min(540px,100%);padding:clamp(22px,4vw,36px);
+  border:1px solid #e4c68d88;border-radius:22px;
+  background:
+    radial-gradient(ellipse at 100% 0,#d9b77c19,transparent 38%),
+    linear-gradient(145deg,#354a4d,#1a2b32 72%,#14232a);
+  box-shadow:0 30px 100px #000c,inset 0 1px #ffffff20;
+}
+.dialog-art{
+  height:190px;border-color:#e6c58b88;border-radius:15px;
+  box-shadow:inset 0 0 35px #14242b44,0 8px 20px #07121944;
+}
+.dialog-art:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,#ffffff25,transparent 28%,transparent 72%,#0b1a222e);
+}
+.dialog-card h2{font-size:clamp(26px,4vw,33px);line-height:1.15}
+.dialog-card p{font-size:14px;line-height:1.85;color:#e5e8df}
+.scene-interaction{
+  border:1px solid #e3c78f55;border-radius:11px;
+  background:linear-gradient(120deg,#ffffff12,#ffffff05);color:#f2e7d4;
+  transition:transform .16s,border-color .16s,background .16s;
+}
+.scene-interaction:hover{transform:translateY(-1px);border-color:#e7c98f;background:#e7c98f15}
+.scene-interaction.discovered{border-color:#d9bd84;background:linear-gradient(120deg,#d9bd8423,#ffffff08)}
+.album-card{
+  border-color:#e1c58c55;border-radius:15px;
+  background:linear-gradient(135deg,#ffffff11,#ffffff04 60%,#d9bd840b);
+  box-shadow:inset 0 1px #ffffff13,0 5px 18px #07121924;
+}
+.album-card:hover,.album-card:focus-visible{transform:translateY(-2px);box-shadow:0 9px 22px #07121955}
+.album-card strong{font-size:17px;color:#f7ead8}
+.album-card span{color:#d1d9d2;line-height:1.65}
+.album-reading-track{height:6px;background:#ffffff1c}
+.album-discovery-track{height:5px;background:#ffffff17}
+@media(max-width:650px){
+  body{padding:8px}
+  .game-shell{gap:9px}
+  .topbar{padding:7px 8px;border-radius:14px}
+  .brand{gap:8px}.brand-mark{width:36px;height:36px;font-size:19px}
+  .brand strong{font-size:14px}.brand small{font-size:8px}
+  .top-actions{gap:5px}.icon-button{width:36px;height:36px;font-size:18px}
+  .scene-wrap{border-radius:14px}
+  .scene-wrap:before{inset:5px;border-radius:10px}
+  .map-guide{top:49px;right:8px}
+  .location-chip{top:9px;left:8px;max-width:54%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .affection-button{right:9px;bottom:58px}
+  .interact-button{right:9px;bottom:9px}
+  .bottom-bar{padding:10px 12px;border-radius:13px}
+  .dialog-art{height:180px}
+  .place-row{min-height:70px;padding:11px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .icon-button,.place-row,.interact-button,.primary-button,.secondary-button,.album-card,.scene-interaction{transition:none}
+}
+
+
+/* Dimensional memory paintings: bespoke canvas environments replace the old CSS slideshow. */
+.dialog-art{height:clamp(250px,38vw,390px);background:#172631;overflow:hidden;isolation:isolate}
+.dialog-art:before,.dialog-art:after{display:none!important}
+.dialog-art>.art-sky,.dialog-art>.art-landmark,.dialog-art>.art-detail{display:none!important}
+.dialog-art>.scene-renderer{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;object-fit:cover}
+.dialog-art-caption,.dialog-art>small{z-index:4}
+.dialog-art .scene-hotspots{z-index:5}
+.dialog-art .scene-hotspot{box-shadow:0 8px 22px #07131a99,inset 0 1px #ffffff30;backdrop-filter:blur(9px);border-color:#f5dfb477}
+.dialog-art .scene-hotspot:hover,.dialog-art .scene-hotspot:focus-visible{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 28px #000b,0 0 20px #f4d49a66}
+.dialog-card{width:min(760px,100%);max-height:min(94dvh,980px);overflow:auto;padding:clamp(18px,3vw,34px);background:linear-gradient(145deg,#293e46f5,#111e27fa);box-shadow:0 35px 110px #000e,0 0 0 1px #f1d49b22,inset 0 1px #ffffff12}
+.dialog-card h2{font-size:clamp(23px,3vw,32px);text-shadow:0 3px 16px #0007}
+.dialog-card>p{max-width:68ch;font-size:clamp(13px,1.5vw,15px);line-height:1.8}
+.scene-interactions{gap:8px}
+.scene-interaction{box-shadow:0 4px 12px #0003,inset 0 1px #ffffff20}
+
+/* The Japanese-house scene: perspective, material response, practical light and living characters. */
+.restaurant-room{background:linear-gradient(180deg,#1a2c34 0%,#34474a 43%,#5a4939 44%,#171d20 100%);box-shadow:inset 0 0 120px #070f15cc,0 25px 65px #0009}
+.restaurant-room:before{z-index:0;inset:0 0 42%;background:
+ radial-gradient(ellipse at 72% 28%,#f4c87b30,transparent 28%),
+ linear-gradient(90deg,#0b171e99,transparent 18% 82%,#0b171e88),
+ repeating-linear-gradient(90deg,transparent 0 112px,#101b2044 114px 118px),
+ linear-gradient(180deg,#172830,#405157 72%,#29373a)}
+.restaurant-room:after{z-index:0;height:44%;background:
+ repeating-linear-gradient(90deg,#211e1b 0 4px,#3a2e27 5px 104px,#29221e 106px 110px),
+ linear-gradient(180deg,#6c513a,#211c19);border-top:8px solid #b18b61;box-shadow:inset 0 20px 30px #0b1115aa}
+.room-depth{z-index:1}
+.room-ceiling{height:15%;background:linear-gradient(180deg,#101b22,#283b40);clip-path:polygon(0 0,100% 0,91% 100%,9% 100%);box-shadow:0 14px 28px #0008}
+.room-floor{z-index:1;height:31%;background:
+ repeating-linear-gradient(90deg,transparent 0 112px,#171a1c66 113px 116px),
+ repeating-linear-gradient(0deg,transparent 0 38px,#d3b28a12 39px 41px),
+ linear-gradient(180deg,#70553d,#302720 90%);transform:perspective(360px) rotateX(10deg);transform-origin:bottom;filter:drop-shadow(0 -9px 14px #0a1115aa)}
+.room-window{z-index:2;border:12px solid #594334;background:linear-gradient(145deg,#9ab5c0,#e5e8dd 70%,#b3c4c2);box-shadow:0 0 65px #d6e7e766,inset 0 0 0 3px #dfcda8,0 18px 35px #000a}
+.room-window:before,.room-window:after{z-index:2;box-shadow:0 2px 8px #0008}
+.window-snow{box-shadow:inset 0 10px 18px #fff9}
+.window-glow{background:linear-gradient(125deg,#fff9df88,transparent 38%,#d4e8ee33 72%,transparent)}
+.room-lantern{z-index:3;background:linear-gradient(90deg,#813e35,#d18b60 35%,#f0bc7c 52%,#a64f40);border:4px solid #e6c58e;box-shadow:0 0 55px #f4b96aaa,0 12px 20px #0008,inset 0 0 16px #ffe7b877}
+.room-lantern:after{content:"";position:absolute;inset:8px;border:1px solid #ffe2aa99;border-radius:12px;background:repeating-linear-gradient(0deg,transparent 0 12px,#4a252533 13px 14px)}
+.room-garland{z-index:2;color:#f1d18d;text-shadow:0 0 12px #f6d99b,0 0 28px #efc27a;filter:drop-shadow(0 5px 4px #0008)}
+.room-wall-art{z-index:2;box-shadow:0 12px 28px #0009,inset 0 0 0 4px #b99b70;background:linear-gradient(135deg,#e2d4b5,#b8a17e);text-shadow:0 2px 3px #fff8}
+.room-counter{z-index:2;height:17%;background:linear-gradient(180deg,#d0aa7a 0 8%,#8a6245 10%,#49362b 100%);border-top:8px solid #d2ad7d;box-shadow:0 16px 32px #000a,inset 0 4px 10px #f5d5a044}
+.counter-shelf{background:linear-gradient(#e1c59b,#805d43);box-shadow:0 22px 0 #211c19,0 25px 12px #0009}
+.room-table{z-index:3;bottom:11%;height:21%;background:radial-gradient(ellipse at 50% 12%,#dfbd8c 0,#b58a5d 38%,#745039 72%,#33251d 100%);border:6px solid #d5b184;box-shadow:0 22px 35px #000b,inset 0 5px 10px #fff5b877}
+.room-table:after{background:linear-gradient(90deg,#241b16,#79563a 45%,#251c17);box-shadow:8px 10px 15px #0008}
+.room-table .table-glint{height:3px;background:linear-gradient(90deg,transparent,#fff9dfcc,transparent);box-shadow:0 0 12px #ffe5b5}
+.room-chair{z-index:2;background:linear-gradient(90deg,#533b2e,#a77950 48%,#493225);box-shadow:0 15px 22px #0008,inset 5px 0 8px #d6aa7555}
+.room-plant{z-index:2;filter:drop-shadow(0 12px 9px #0008)}
+.room-character{z-index:4;filter:drop-shadow(0 18px 14px #000a);transform-style:preserve-3d;animation:character-breathe 4.8s ease-in-out infinite}
+.room-character .character-head{background:radial-gradient(ellipse at 35% 27%,#e8bd9b 0,#c58d6e 48%,#875843 100%);box-shadow:inset -7px -5px 0 #754a3d,inset 4px 3px 7px #f5d0b0}
+.room-character .character-body{box-shadow:inset 8px 0 12px #ffffff28,inset -8px 0 14px #0003,0 8px 12px #0005}
+.room-character.heroine .character-body{background:linear-gradient(90deg,#a8aaa7 0,#e8e7df 22%,#fffdf5 48%,#e5e2d8 78%,#a5a6a2)}
+.room-character.player-character .character-body{background:linear-gradient(90deg,#080d11,#222a2e 30%,#343b3d 50%,#171e22 78%,#070c10)}
+.room-character .character-legs{filter:drop-shadow(0 5px 3px #0008);background:linear-gradient(90deg,#090d11,#303034 48%,#080b0e)}
+.room-character .character-hair{filter:drop-shadow(0 3px 3px #0007)}
+.room-character.player-character .character-hat{box-shadow:0 6px 10px #0008,inset 0 4px 7px #ffffff20;background:linear-gradient(90deg,#11171b,#353b3d 50%,#101518);border-bottom:4px solid #697174}
+.room-sunbeam{z-index:4;mix-blend-mode:screen;filter:blur(3px);background:linear-gradient(110deg,transparent,#ffe7ad22 35%,#fff1c977 50%,#ffe7ad22 65%,transparent)}
+.room-moment{z-index:6;box-shadow:0 18px 48px #000b,inset 0 1px #ffffff20;border-color:#f0d6a488;background:linear-gradient(135deg,#111f29eF,#263c43ed)}
+.room-hotspot{z-index:7;box-shadow:0 8px 20px #0009,inset 0 1px #ffffff2b}
+.room-caption{z-index:6;text-shadow:0 2px 8px #000}
+@keyframes character-breathe{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@media(max-width:650px){.dialog-art{height:clamp(235px,62vw,330px)}.dialog-card{width:min(100%,620px);padding:18px 16px}.restaurant-room{min-height:clamp(430px,118vw,560px)}}
+@media(prefers-reduced-motion:reduce){.room-character{animation:none!important}}
+
+
+/* Cinematic no-generation visual pass: richer materials, depth and character detail. */
+:root{
+  --gold:#efd09a;
+  --cream:#f6efe3;
+  --muted:#b9c4c4;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% 0%,#8ca2a0 0,#344b52 30%,#17272e 66%,#080f15 100%);
+  background-attachment:fixed;
+}
+.game-shell{
+  gap:clamp(11px,1.5vw,18px);
+  filter:drop-shadow(0 24px 34px #0005);
+}
+.topbar{
+  padding:5px 3px 8px;
+}
+.brand-mark{
+  border-color:#f1d7a988;
+  background:radial-gradient(circle at 35% 25%,#fff3d522,#ffffff05 65%);
+  box-shadow:0 0 26px #f2d5a833,inset 0 1px #fff5;
+}
+.icon-button{
+  border-color:#f4e4ca35;
+  background:linear-gradient(145deg,#ffffff1c,#ffffff06);
+  box-shadow:inset 0 1px #ffffff20,0 5px 14px #0003;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.icon-button:hover{transform:translateY(-2px);border-color:#f0d39c99;background:#ffffff18}
+.scene-wrap{
+  border:1px solid #f1dfbd88;
+  border-radius:20px;
+  background:#263b43;
+  box-shadow:0 28px 85px #000a,0 0 0 5px #ffffff08,inset 0 1px #fff7;
+}
+.scene-wrap:before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,#dce9e91a,transparent 18%,transparent 75%,#07141b35),
+    radial-gradient(ellipse at 50% 45%,transparent 48%,#101f2b35 100%);
+  mix-blend-mode:soft-light;
+}
+.scene-wrap:after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+  background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 4px);
+  mask-image:linear-gradient(180deg,#000,transparent 25%,transparent 80%,#000);
+}
+canvas{
+  filter:saturate(1.08) contrast(1.035);
+}
+.location-chip,.hint-chip,.map-guide{
+  border-color:#f7e5c955;
+  background:linear-gradient(145deg,#172a31eF,#101d25d9);
+  box-shadow:0 8px 25px #07131a55,inset 0 1px #ffffff20;
+}
+.interact-button,.primary-button{
+  background:linear-gradient(145deg,#fff0c9,#e7c58d 48%,#bd8958);
+  box-shadow:0 8px 22px #0006,inset 0 1px #fff9,inset 0 -2px #815b3d33;
+  transition:transform .18s,filter .18s,box-shadow .18s;
+}
+.interact-button:hover,.primary-button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+  box-shadow:0 12px 26px #0007,inset 0 1px #fff9;
+}
+.secondary-button{
+  border:1px solid #e8c99577;
+  background:linear-gradient(145deg,#ffffff18,#ffffff08);
+  box-shadow:inset 0 1px #ffffff20,0 5px 16px #0003;
+}
+.bottom-bar{
+  padding:7px 5px 2px;
+}
+.progress-track{
+  height:6px;
+  background:#ffffff20;
+  box-shadow:inset 0 1px 3px #0007;
+}
+.progress-track i{
+  background:linear-gradient(90deg,#a9775c,#f0d19a 70%,#fff0c7);
+  box-shadow:0 0 12px #edca8a99;
+}
+.dialog-backdrop{
+  background:radial-gradient(ellipse at 50% 35%,#20343bd9,#050b11f2 75%);
+  backdrop-filter:blur(9px);
+}
+.dialog-card{
+  border:1px solid #f0d39c88;
+  background:
+    radial-gradient(ellipse at 10% 0%,#62736b44,transparent 42%),
+    linear-gradient(145deg,#344b50f7,#17272ffb 72%);
+  box-shadow:0 38px 110px #000e,0 0 0 1px #fff1,inset 0 1px #ffffff20;
+}
+.dialog-card .eyebrow{color:#f1d29a}
+.dialog-card p{color:#e9e8df}
+
+/* More dimensional illustrated chapter frames; the artwork remains procedural CSS/canvas. */
+.dialog-art{
+  height:clamp(230px,34vw,390px);
+  border:1px solid #f0d39c88;
+  border-radius:14px;
+  box-shadow:0 16px 38px #0007,inset 0 1px #fff7;
+  background-color:#263a43;
+}
+.dialog-art>.scene-renderer{
+  filter:saturate(1.12) contrast(1.06) brightness(1.015);
+  transform:scale(1.006);
+}
+.dialog-art:after{
+  display:block!important;
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,#08141b55,transparent 22%,transparent 70%,#07121966),
+    radial-gradient(ellipse at 50% 45%,transparent 48%,#07131b55 100%);
+}
+.dialog-art>small{
+  left:16px;
+  bottom:14px;
+  padding:7px 10px;
+  border:1px solid #ffffff35;
+  border-radius:20px;
+  background:#10212ac9;
+  backdrop-filter:blur(8px);
+  letter-spacing:.1em;
+}
+
+/* Japanese House: stronger perspective, practical light and tactile surfaces. */
+.restaurant-scene{
+  border-color:#f0d39c88;
+  background:
+    radial-gradient(ellipse at 50% 0%,#53676a55,transparent 50%),
+    linear-gradient(145deg,#263b40,#101b22 78%);
+  box-shadow:0 28px 85px #000a,inset 0 1px #ffffff1c;
+}
+.restaurant-room{
+  min-height:clamp(390px,58vw,600px);
+  border-color:#efd5a477;
+  background:
+    radial-gradient(ellipse at 76% 24%,#f8d99b35,transparent 24%),
+    linear-gradient(180deg,#172b34 0%,#40565a 42%,#554537 43%,#171c20 100%);
+  box-shadow:inset 0 0 130px #071016d9,0 24px 65px #000a;
+  perspective:1100px;
+}
+.restaurant-room:before{
+  background:
+    radial-gradient(ellipse at 72% 28%,#f4c87b40,transparent 26%),
+    linear-gradient(90deg,#0b171eaa,transparent 17% 83%,#0b171e99),
+    repeating-linear-gradient(90deg,transparent 0 112px,#101b204d 114px 118px),
+    linear-gradient(180deg,#172830,#405157 72%,#29373a);
+}
+.restaurant-room:after{
+  background:
+    repeating-linear-gradient(90deg,#211e1b 0 4px,#49372a 5px 104px,#29221e 106px 110px),
+    repeating-linear-gradient(0deg,transparent 0 35px,#d7b58a10 36px 38px),
+    linear-gradient(180deg,#795b40,#211c19);
+  box-shadow:inset 0 20px 36px #0b1115bb,0 -7px 20px #e5c18a20;
+}
+.room-window{
+  border-width:11px;
+  box-shadow:0 0 0 2px #d9bd91,0 0 42px #c7e3ed55,inset 0 0 30px #fff8;
+  transform:perspective(700px) rotateY(-3deg);
+}
+.room-window:after{
+  box-shadow:0 0 0 1px #d9c7a4;
+}
+.room-lantern{
+  box-shadow:0 0 55px #f4b96a99,0 12px 22px #0007,inset 0 0 12px #ffe9c655;
+}
+.room-table{
+  background:
+    radial-gradient(ellipse at 38% 22%,#e0bd8e 0,#a47b53 38%,#624632 74%,#30251e 100%);
+  box-shadow:0 18px 25px #0009,inset 0 4px 8px #fff3,inset 0 -10px 15px #1c1511aa;
+  transform:perspective(700px) rotateX(8deg);
+}
+.room-chair{
+  box-shadow:0 12px 18px #0008,inset 0 5px 8px #ffffff20;
+}
+.room-counter{
+  background:linear-gradient(180deg,#b08a63 0 8%,#76543c 10%,#49372d 100%);
+  box-shadow:0 16px 26px #0009,inset 0 8px 10px #fff2;
+}
+.room-character{
+  filter:drop-shadow(0 15px 12px #0009);
+  transform-style:preserve-3d;
+  translate:0 0;
+  animation:character-idle 4.8s ease-in-out infinite;
+}
+.room-character.player-character{animation-delay:-2.2s}
+.room-character .character-head{
+  background:
+    radial-gradient(ellipse at 34% 25%,#f1c8a5 0,#d8a27f 38%,#b77d60 72%,#875744 100%);
+  box-shadow:inset -6px -5px 0 #784d4238,inset 4px 3px 8px #fff4,0 5px 9px #0003;
+}
+.room-character .character-head:before{
+  content:"";
+  position:absolute;
+  left:7px;right:7px;top:19px;height:5px;
+  background:radial-gradient(ellipse at 22% 50%,#332a28 0 2px,transparent 3px),
+             radial-gradient(ellipse at 78% 50%,#332a28 0 2px,transparent 3px);
+  opacity:.9;
+}
+.room-character .character-head:after{
+  content:"";
+  position:absolute;
+  left:17px;top:34px;width:9px;height:4px;
+  border-bottom:1px solid #89574d;
+  border-radius:50%;
+  transform:rotate(-3deg);
+}
+.room-character .character-body{
+  box-shadow:inset 8px 0 12px #ffffff22,inset -9px 0 12px #0002,0 8px 12px #0003;
+}
+.room-character .character-body:before{
+  content:"";
+  position:absolute;
+  left:23%;right:23%;top:0;height:18px;
+  border-top:2px solid #ffffff55;
+  border-radius:50%;
+  opacity:.85;
+}
+.room-character .character-body:after{
+  content:"";
+  position:absolute;
+  left:50%;top:25px;bottom:10px;width:1px;
+  background:linear-gradient(transparent,#ffffff45 25%,#00000018 80%,transparent);
+}
+.room-character .character-legs{
+  filter:drop-shadow(0 4px 3px #0004);
+}
+.room-character .character-legs:after{
+  content:"";
+  position:absolute;
+  left:-2px;right:-2px;bottom:0;height:9px;
+  border-radius:50%;
+  background:linear-gradient(90deg,#080b0e,#44464a 48%,#0a0d10);
+  box-shadow:0 2px 4px #0008;
+}
+.room-character .character-hair{
+  background:linear-gradient(110deg,#171719,#4b3631 42%,#211b1a 75%,#100f10);
+  box-shadow:inset 0 4px 5px #ffffff18,0 3px 5px #0005;
+}
+.room-character.heroine .character-hair:after{
+  content:"";
+  position:absolute;
+  left:10px;top:4px;width:24px;height:3px;
+  border-radius:50%;
+  background:#8c6b5d88;
+  transform:rotate(-12deg);
+}
+.room-character.player-character .character-hat{
+  box-shadow:inset 0 4px 7px #ffffff20,0 4px 8px #0006;
+  border-bottom-color:#697272;
+}
+.room-sunbeam{
+  filter:blur(1px);
+  mix-blend-mode:screen;
+}
+.room-moment{
+  border:1px solid #f1d39b66;
+  background:linear-gradient(145deg,#17272de8,#101a20d9);
+  box-shadow:0 14px 35px #0007,inset 0 1px #ffffff20;
+  backdrop-filter:blur(12px);
+}
+.room-hotspot{
+  border-color:#f1d39b99;
+  background:linear-gradient(145deg,#243b42ed,#111e25e8);
+  box-shadow:0 8px 22px #0008,inset 0 1px #ffffff28,0 0 18px #f2d39a22;
+  transition:transform .18s,filter .18s,box-shadow .18s;
+}
+.room-hotspot:hover{
+  transform:translateY(-3px);
+  filter:brightness(1.12);
+  box-shadow:0 12px 26px #0009,0 0 24px #f2d39a55;
+}
+.restaurant-note{
+  border-left-color:#f0d39c;
+  background:linear-gradient(90deg,#f0d39c12,#ffffff06);
+  box-shadow:inset 0 1px #ffffff0d;
+}
+@keyframes character-idle{
+  0%,100%{translate:0 0}
+  50%{translate:0 -2px}
+}
+@media(max-width:650px){
+  .scene-wrap{border-radius:15px}
+  .restaurant-room{min-height:500px}
+  .dialog-art{height:clamp(210px,56vw,300px)}
+  .map-guide{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .room-character{animation:none}
+  .icon-button,.interact-button,.primary-button,.room-hotspot{transition:none}
+}
+
+
+/* Compact, reliable touch layout: hotspots stay fully inside the artwork. */
+@media(max-width:650px){
+  .scene-hotspots{
+    box-sizing:border-box;
+    width:auto;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-content:center;
+    justify-items:stretch;
+    gap:10px;
+    padding:12px;
+  }
+  .scene-hotspots .scene-hotspot{
+    box-sizing:border-box;
+    position:relative;
+    inset:auto;
+    left:auto;
+    top:auto;
+    transform:none;
+    width:100%;
+    max-width:none;
+    min-width:0;
+    min-height:48px;
+    padding:6px 7px;
+    gap:6px;
+    justify-content:flex-start;
+    animation:hotspot-mobile-arrive .22s ease both;
+  }
+  .scene-hotspots .scene-hotspot .hotspot-glyph{
+    flex:0 0 28px;
+    width:28px;
+    height:28px;
+  }
+  .scene-hotspots .scene-hotspot:hover,
+  .scene-hotspots .scene-hotspot:focus-visible,
+  .scene-hotspots .scene-hotspot:active{
+    transform:none;
+  }
+}
+
+
+/* Real-time 3D room. The old CSS-drawn set remains only as a graceful fallback
+   when WebGL or the external Three.js module is unavailable. */
+.restaurant-room.has-3d-room{background:#34434a}
+.restaurant-room.has-3d-room:before,.restaurant-room.has-3d-room:after{display:none}
+.goat-three-scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.goat-three-scene:active{cursor:grabbing}
+.restaurant-room.has-3d-room>.room-window,
+.restaurant-room.has-3d-room>.room-lantern,
+.restaurant-room.has-3d-room>.room-garland,
+.restaurant-room.has-3d-room>.room-wall-art,
+.restaurant-room.has-3d-room>.room-counter,
+.restaurant-room.has-3d-room>.room-table,
+.restaurant-room.has-3d-room>.room-chair,
+.restaurant-room.has-3d-room>.room-plant,
+.restaurant-room.has-3d-room>.room-character,
+.restaurant-room.has-3d-room>.room-sunbeam{display:none}
+.restaurant-room.has-3d-room>.room-moment{z-index:8;pointer-events:none;top:auto;bottom:16px;transform:translateX(-50%);background:#17262be8}
+.restaurant-room.has-3d-room>.room-hotspot{z-index:9}
+@media(max-width:650px){.restaurant-room.has-3d-room{min-height:490px}.restaurant-room.has-3d-room>.room-moment{bottom:12px;width:90%}}
